@@ -40,6 +40,19 @@ That sentence is your own dominant failure, stated about a model. If you remembe
 
 ---
 
+## And if they ask how you would *show* it
+
+Clever Hans says a number cannot explain itself. The obvious reply is *"use a saliency map"* — **and your own deck is the place that argues against it**, which makes this a strong answer rather than a safe one.
+
+> **Say it like this:** *"Occlusion is black-box — cover a region, watch the class probability move. The gradient method is white-box and cheaper, but it measures a **local, infinitesimal** sensitivity, not what the model actually relies on: a pixel can have near-zero gradient and still be indispensable if the score has saturated.*
+> *And the benchmark is brutal. **ROAR** deletes the top-attributed pixels and **retrains** — the retraining is the point, because otherwise you are measuring distribution shift rather than attribution. Under it, the deck says plainly that the **plain gradient map does slightly worse than deleting pixels at random**. The fix is to average gradients over many noisy copies of the image."*
+
+**The sentence that makes it yours:** *"The maps still look like the object — but looking right is not the test. A map that traces the object agrees with **my** prior about what should matter, and ROAR asks the **model**, which disagrees. That is how a method survives being useless."*
+
+*(Occlusion's own sanity check, worth a clause: run it on a randomly initialised network and confirm it produces nothing. It does.)*
+
+---
+
 ## The two answers you can reuse on almost anything
 
 **1. The aliasing chain — and the lecturer builds it himself.** `03_FourierTransforms` opens *"Observation 1 — From lecture 02: down-sampling leads to aliasing."* So this is his link, not your construction:
