@@ -82,6 +82,33 @@ It is the horse-watermark slide from `09`, **cropped above the deck's own answer
 
 **How to make more:** `pdftoppm -f N -l N -r 150 -png -x X -y Y -W W -H H <pdf> <out>` crops at render time, which is how the answer line was removed. **Always render the full page, read it yourself, then crop** — the crop box cannot be guessed from the text layer.
 
+## "Mined" has meant "mined the prose" — found 2026-11-30
+
+A deck counts as mined when its name appears in an item header. **Every one of the 15 so marked was mined from `study/cache/` text only.** Deck `19` exposed this: its CLIP slide is a title, a citation and a figure, so a text pass saw nothing and would have ticked the deck off.
+
+Applying the under-20-words rule **retroactively** to the eight decks whose PDFs are to hand found titled concept-figures in all of them. `03_FourierTransforms` alone — mined 21 Nov, marked done — hid **six**, including **magnitude vs phase**, one of the most examinable facts in the subject, and three slides where **the deck states its own answer** (*"inverse effect for the magnitude"*, *"rotates the same way"*). Also unmined by the text pass: `09`'s occlusion / gradient / ROAR saliency methods, and `10`'s whole detector line — HOG, R-CNN, RoI pooling, RPN, the YOLO loss, DETR.
+
+**So the coverage claim was true in letter and misleading in substance.** The count of mined decks is no longer the right measure.
+
+**Figure sweep — the second pass each deck needs:**
+```
+n=$(pdfinfo <pdf> | awk '/^Pages/{print $2}')
+for p in $(seq 1 $n); do w=$(pdftotext -f $p -l $p <pdf> - | wc -w);
+  [ "$w" -lt 20 ] && [ "$w" -gt 2 ] && echo "p$p: $(pdftotext -f $p -l $p <pdf> - | tr '\n' ' ')"; done
+```
+Titles with no body are figures. Render them, **look**, and mine. Dividers and title slides fall out by eye.
+
+| deck | prose | figures |
+|---|---|---|
+| 03 | ✅ 21 Nov | ✅ 30 Nov (6 found, 4 items) |
+| 19 | ✅ 30 Nov | ✅ 30 Nov (CLIP; 4 items) |
+| 09 | ✅ 23 Nov | **outstanding** — occlusion, gradient, ROAR |
+| 10 | ✅ 28 Nov | **outstanding** — HOG, R-CNN, RoI, RPN, YOLO loss, DETR |
+| 04 · 06 · 08 · 16 | ✅ | **outstanding** — scanned, hits present, not yet read |
+| 02 · 05 · 07 · 11 · 17 · 18 · 20 | ✅ | **outstanding** — PDFs not yet pulled |
+
+Background work, never urgent, but **it is where the remaining value is**: the five unmined decks are worth less than the figures inside the fifteen already "done".
+
 ## Artefact states
 
 | Artefact | State |

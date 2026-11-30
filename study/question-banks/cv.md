@@ -363,3 +363,35 @@ The deck lists two ways to ground language in an image — *"Region as Text"* (w
 **What does "verification beyond metrics" mean here, and why would you want it?**
 > A metric gives you **one number over a test set**, and this course has shown repeatedly that a number cannot tell you *why* it is high — the horse classifier in `09` scored well off a **copyright watermark**. **Grounding makes the model say *where* it is looking as part of its answer**, so a wrong reason becomes visible on a single example rather than invisible behind a good average.
 > *This closes a loop the course opened twice. The metric family says **pick the metric by what it cannot see**; Clever Hans says **a number without a mechanism is worthless**; grounding is the constructive answer to both — **stop asking the metric to carry the explanation, and make the model emit one.***
+
+## Mined 2026-11-30 (D75, S2) — batch 11: `03_FourierTransforms` again, because "mined" had meant "mined the prose"
+
+*Deck `03` was mined on 21 Nov and marked done. Applying the new under-20-words rule retroactively found **six titled concept-figures in it that no text pass could see** — including magnitude-versus-phase, one of the most examinable facts in Fourier analysis. **The deck states its own answers on three of them**, so these are forced-choice direction items, his strongest format, written from the lecturer's own words.*
+
+### QB-CV-0051 · [OXFORD] · **forced-choice direction ×2 — the deck's own answers** · `03_FourierTransforms` — "Examples – Image Transformations", slides 23–24 · **✅ VERIFIED 2026-11-30** · not yet asked
+Two slides, each posing its own question over an image/magnitude pair.
+**(a)** *"What happens when we **scale** the image?"* — what happens to the magnitude spectrum, and which direction?
+**(b)** *"What happens when we **rotate** the image?"*
+> **(a)** The deck's answer: **"inverse effect for the magnitude."** Make the image **bigger** and its spectrum gets **smaller/more compact** — stretching in space compresses in frequency, and vice versa. *Intuition: a feature spread over more pixels varies more slowly, which is a lower frequency.* **(b)** The deck's answer: **"rotates the same way."** Rotation is the one that does **not** invert.
+> *Both are one-word answers and both are directions, which is exactly the shape that catches FP-5. **Scale inverts, rotation does not** — and knowing which of two similar-looking transforms flips is worth more than being able to define either.*
+
+### QB-CV-0052 · [OXFORD] · forced-choice direction, reading a spectrum · `03_FourierTransforms` — "Interpreting DFTs", slides 28–29 · **✅ VERIFIED 2026-11-30** · not yet asked
+The deck gives two reading rules. Slide 29: *"Away from the centre: high-frequency details. Close to the centre: low frequencies."* Slide 28 pairs an image of **horizontal lines** with its magnitude, annotated *"horizontal (!) lines → vertical (!) lines"*.
+**(a)** A spectrum with almost all its energy packed near the centre — what does the image look like?
+**(b)** An image of horizontal stripes produces what in the magnitude image, and why the exclamation marks?
+> **(a)** **Smooth / blurry.** Little energy away from the centre means little high-frequency content, so no sharp edges or fine texture. **(b)** A **vertical** streak. The exclamation marks flag the thing people get backwards: **the spectrum is rotated 90° relative to the structure**, because horizontal stripes vary *vertically* — you walk down the image to cross them — and frequency measures the direction of **variation**, not the direction the lines point.
+> *Say "the direction of variation", not "the direction of the lines". That one phrase is the whole item.*
+
+### QB-CV-0053 · [OXFORD] · **picture question** · `03_FourierTransforms` — "Real Images", slide 26 · **✅ VERIFIED — figure rendered and inspected 2026-11-30** · not yet asked
+**Figure:** `study/figures/qb-cv-0053-magnitude-phase.png` — the slide shows one photo and its two spectral components side by side, labelled **image · magnitude · phase**. Send inline. *(The slide gives no answer, so no crop is needed — and note it states nothing in text at all, which is why this was missed for nine days.)*
+**(a)** The magnitude panel is mostly dark with a bright centre and a faint cross. The phase panel looks like structured noise. **Which of the two would you rather keep, if you had to reconstruct the photo from one of them?**
+**(b)** Say why, in terms of what each one encodes.
+> **(a)** **The phase.** Reconstructing from magnitude alone gives an unrecognisable mess; reconstructing from phase alone (with flat magnitude) still shows the scene's edges and layout. **(b)** Magnitude says **how much** of each frequency is present — the overall energy distribution, which is broadly similar across natural photographs. Phase says **where** those frequencies sit relative to one another, and **alignment is what makes an edge**: structure lives in the phase.
+> *Worth having because it is counter-intuitive — the magnitude panel is the one that **looks** informative, and it is the one you could throw away.*
+
+### QB-CV-0054 · [OXFORD] · applied, "why does this work" · `03_FourierTransforms` — "Removing periodic patterns", slide 36 · **✅ VERIFIED 2026-11-30** · not yet asked
+The deck takes a **lunar orbital image from 1966** marred by scanning **join lines**, shows its magnitude image, **removes isolated peaks** from the spectrum, and transforms back: *"join lines removed."*
+**(a)** Why do the join lines show up as a few **isolated peaks** rather than being spread through the spectrum?
+**(b)** So why can a blur not do this job?
+> **(a)** Because they are **periodic** — a repeating pattern at one spatial frequency, and the Fourier transform puts all the energy of a single frequency into a single location. **Regular structure is compact in frequency precisely because it is spread out in space.** **(b)** A blur is a **low-pass**: it removes everything above a cutoff, so it would take the join lines out only by also taking out every genuine fine detail of the lunar surface. **Peak removal is surgical because the artefact is isolated in frequency** — you delete the few bins that are the artefact and keep everything else.
+> *This is the chain's best advertisement: the frequency domain is not just a different view, it is the domain where **this particular problem is easy** — and the reason is that the artefact is periodic.*
