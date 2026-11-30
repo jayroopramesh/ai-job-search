@@ -331,3 +331,35 @@ A detector gives every box a **confidence**. You sweep the confidence threshold.
 **Lower the threshold. Which of precision and recall goes up, which goes down — and why?** Then say it for raising the threshold.
 > **Lower threshold → more boxes reported → recall UP, precision DOWN.** You catch more of what is really there (recall's denominator TP+FN is fixed, and TP rises), but you also emit many wrong boxes (precision's denominator TP+FP grows faster than TP). **Raise it → fewer boxes, more likely correct → precision UP, recall DOWN.**
 > *The deck's own wording: *"lower confidence threshold gives us more objects but many will be wrong (high recall, low precision)."* **The knob does not improve the detector — it only slides you along a curve the detector already fixed.** That is why the honest summary is the area under it, not a point on it.*
+
+## Mined 2026-11-30 (D75) — batch 10: `19_VisionLanguage`, and a slide that cannot be mined from text at all
+
+*Slide 40 is **the word "CLIP", a citation, and a figure** — nothing else. The cache therefore contains none of it, which is the clearest case yet for the rule that the cache is not the source: **the only way to mine this deck was to render the page and look at it.** Doing so produced the ninth cross-course link, four items, and a second picture question.*
+
+### QB-CV-0047 · [OXFORD] · **picture question — FP-2 re-attack** · `19_VisionLanguage` — "CLIP", slide 40 (Radford et al. 2021) · **✅ VERIFIED — figure rendered and inspected 2026-11-30** · not yet asked
+**Figure:** `study/figures/qb-cv-0047-clip.png` — the slide's three panels, sent whole (it states no answer, so no crop is needed). Send with the image **inline in the email body**.
+Panel (1) *Contrastive pre-training*: a **Text Encoder** turns captions into `T₁…T_N`, an **Image Encoder** turns images into `I₁…I_N`, and the grid holds every pairing `Iᵢ·Tⱼ`. **The diagonal is shaded and the rest is not.**
+**(a)** What makes the diagonal special — what do those `N` cells have in common?
+**(b)** So what are the other `N² − N` cells being used as, and why is that a good deal?
+**(c)** The cells are **dot products**. Which earlier idea in this course does that make CLIP's similarity?
+> **(a)** They are the **true pairs** — image `i` with *its own* caption. **(b)** Every off-diagonal cell is a **negative**: image `i` against someone else's caption. So one batch of `N` pairs yields `N` positives and **`N² − N` negatives at no extra labelling cost** — the supervision is the pairing itself, which is why it can train on captions scraped from the web rather than a labelled dataset. **(c)** It is a **similarity in an embedding space** — the same object as the Bag-of-Visual-Words retrieval in `05`, where *direction, not magnitude* is what should decide. (CLIP normalises the embeddings, so the dot product **is** cosine.)
+> *Ninth cross-course link: `05` recast retrieval as nearest-in-embedding, and CLIP recasts **classification** as the same thing.*
+
+### QB-CV-0048 · [OXFORD] · mechanism, "what does this buy" · `19_VisionLanguage` — "CLIP", slide 40 panels (2) and (3) · **✅ VERIFIED 2026-11-30** · not yet asked
+Panel (2) takes the label list — *plane, car, dog, bird* — through **"A photo of a {object}."** into the Text Encoder, giving `T₁…T_N`. Panel (3) embeds one image as `I₁`, scores `I₁·Tⱼ` against each, and returns the best.
+**(a)** A normal classifier ends in a layer with one output per class. What has replaced that here?
+**(b)** So what can you do at test time that you could not do with the normal classifier?
+> **(a)** The classifier head is gone. The class is represented by **the embedding of a sentence describing it**, and prediction is **nearest-neighbour against those sentence embeddings.** **(b)** **Change the classes without retraining anything** — write a new list of names, embed them, and the model classifies into categories it was never trained on. *That is what "zero-shot" means here, and the structural reason is that the class now lives in the **input** space rather than in the weights.*
+> *Say the relocation, not the label: **the class moved out of the network and into a sentence.***
+
+### QB-CV-0049 · [OXFORD] · "why this detail" · `19_VisionLanguage` — "CLIP", slide 40 panel (2) · **✅ VERIFIED 2026-11-30** · not yet asked
+Panel (2) does not embed the bare word `dog`. It embeds **"A photo of a `dog`."**
+**Why the sentence template rather than the word?**
+> Because the Text Encoder was trained on **captions**, not on isolated nouns, so a bare word sits outside the distribution it learned. Wrapping it in a caption-shaped sentence puts the class **back into the distribution the encoder understands**, and the embedding lands where comparable image embeddings actually are.
+> *The general shape, worth saying out loud: **a model's input distribution is part of its interface.** Feeding it something structurally unlike its training data degrades it even when the content is right — and the fix costs nothing.*
+
+### QB-CV-0050 · [OXFORD] · links the metric family to Clever Hans · `19_VisionLanguage` — "Visual Grounding", slide 41 · **✅ VERIFIED 2026-11-30** · not yet asked
+The deck lists two ways to ground language in an image — *"Region as Text"* (write coordinates into the sentence: `"A cat [10, 25, 204, 400] on a chair [120, 359, 200, 300]"`) and *"Region as Embedding"* (learn special embeddings for regions) — then gives the reason: ***"Increases trust, allows verification beyond metrics."***
+**What does "verification beyond metrics" mean here, and why would you want it?**
+> A metric gives you **one number over a test set**, and this course has shown repeatedly that a number cannot tell you *why* it is high — the horse classifier in `09` scored well off a **copyright watermark**. **Grounding makes the model say *where* it is looking as part of its answer**, so a wrong reason becomes visible on a single example rather than invisible behind a good average.
+> *This closes a loop the course opened twice. The metric family says **pick the metric by what it cannot see**; Clever Hans says **a number without a mechanism is worthless**; grounding is the constructive answer to both — **stop asking the metric to carry the explanation, and make the model emit one.***

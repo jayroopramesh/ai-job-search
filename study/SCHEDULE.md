@@ -74,7 +74,7 @@ Every file in `study/cache/` carries this header, from September: *"lossy text e
 
 ## Picture questions — the first one has shipped
 
-**QB-CV-0042 was sent 2026-11-27 (D72), inline in the email body.** Figure: `study/figures/qb-cv-0042-horse-heatmap.png` — send with `SendUserFile` **and** in the email body. Prepared at D71 S3 and held one window because that day's email was spent. *Built early, delivered near: "near" meant the next window that could ring the bell, not a month out.* **Make more of these** — it is the cheapest instrument in the campaign for a student who has gone quiet, and the only format where the figure carries the question.
+**QB-CV-0042 was sent 2026-11-27 (D72), inline in the email body.** **QB-CV-0047 (the CLIP figure, `study/figures/qb-cv-0047-clip.png`) is built and queued** — it needs no crop, since slide 40 states no answer. *Held under the serving posture above; it goes when that lifts, or sooner if he answers anything.* Figure: `study/figures/qb-cv-0042-horse-heatmap.png` — send with `SendUserFile` **and** in the email body. Prepared at D71 S3 and held one window because that day's email was spent. *Built early, delivered near: "near" meant the next window that could ring the bell, not a month out.* **Make more of these** — it is the cheapest instrument in the campaign for a student who has gone quiet, and the only format where the figure carries the question.
 
 **Gmail gotcha, two failed sends:** attaching a file *by reference* requires **`replyToMessageId` + an explicit `to`**, never `replyThreadId`, or the call refuses and sends nothing. It still threads correctly. The reference is `sha256:<64 hex>:<absolute path>` with the digest actually computed (`sha256sum`).
 
@@ -96,6 +96,20 @@ It is the horse-watermark slide from `09`, **cropped above the deck's own answer
 ---
 
 ## Standing decisions
+
+- **Serving posture, set 2026-11-30 (D75) — named rather than re-derived.** Six questions stand, none answered, 44 days of silence. Four consecutive windows declined to post; the tripwire says **four declines is a policy, not four judgement calls**, so here it is as one.
+
+  **Do not add a question to the pile merely because the cap permits it.** Six unanswered is already the wall the cap exists to prevent, and a seventh buys nothing from someone drawing none of them down. Windows keep running — sync, verification, mining, artefact upkeep — and the dated deliveries below are unaffected.
+
+  **Three things release it, and any one is enough:**
+  1. **He answers anything.** Then serve normally again, graded against the flags.
+  2. **The pile drains to ≤3** by the 14-day rule — the 11-24 batch of three ages out on **8 Dec**, so this lifts on its own then even in total silence.
+  3. **A dated delivery comes due** — `ANCHORS-CV.md` ~21 Dec, `mock-03-cv-oral.md` ~22 Dec. These go regardless; they are not questions and not subject to this.
+
+  **Unconditional release: 8 Dec**, per the rule that a conditional hold whose condition may never occur is a permanent hold in disguise. *(A freeze declared 14 Nov ran "until after the debrief" and the debrief never came.)*
+
+  **Why this is not me answering his scope question.** He was asked on 20 Nov to pick keep / lighter / pause and has not replied, so **the default stands: keep.** The windows keep their cadence. What this governs is only **how many unanswered questions sit in his inbox**, which is a serving judgement the cap already encodes — *6 of 8 used is the cap doing its job, and "slots free" was never the same as "should post."* It stays a default, never his choice.
+
 
 - **Scope.** A question went to him on **20 Nov**: (a) keep as is · (b) lighter · (c) pause. **No reply.** The campaign runs on **(a) as a stated default** — call it a default, **never "his choice"**.
 - **Cadence.** Three windows a day, 15 min hard cap each. Set by Jayroop 2026-10-17 — *given, not derived.*
