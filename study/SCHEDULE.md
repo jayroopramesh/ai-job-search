@@ -102,7 +102,7 @@ Titles with no body are figures. Render them, **look**, and mine. Dividers and t
 |---|---|---|
 | 03 | ✅ 21 Nov | ✅ 30 Nov (6 found, 4 items) |
 | 19 | ✅ 30 Nov | ✅ 30 Nov (CLIP; 4 items) |
-| 09 | ✅ 23 Nov | **outstanding** — occlusion, gradient, ROAR |
+| 09 | ✅ 23 Nov | ✅ 30 Nov (occlusion, gradient, ROAR; 4 items) |
 | 10 | ✅ 28 Nov | **outstanding** — HOG, R-CNN, RoI, RPN, YOLO loss, DETR |
 | 04 · 06 · 08 · 16 | ✅ | **outstanding** — scanned, hits present, not yet read |
 | 02 · 05 · 07 · 11 · 17 · 18 · 20 | ✅ | **outstanding** — PDFs not yet pulled |

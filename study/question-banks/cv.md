@@ -395,3 +395,36 @@ The deck takes a **lunar orbital image from 1966** marred by scanning **join lin
 **(b)** So why can a blur not do this job?
 > **(a)** Because they are **periodic** — a repeating pattern at one spatial frequency, and the Fourier transform puts all the energy of a single frequency into a single location. **Regular structure is compact in frequency precisely because it is spread out in space.** **(b)** A blur is a **low-pass**: it removes everything above a cutoff, so it would take the join lines out only by also taking out every genuine fine detail of the lunar surface. **Peak removal is surgical because the artefact is isolated in frequency** — you delete the few bins that are the artefact and keep everything else.
 > *This is the chain's best advertisement: the frequency domain is not just a different view, it is the domain where **this particular problem is easy** — and the reason is that the artefact is periodic.*
+
+## Mined 2026-11-30 (D75, S3) — batch 12: `09`'s saliency methods, which the prose pass left behind
+
+*I mined `09` on 23 Nov and took **Clever Hans** and the taxonomy. I left the techniques — and the deck's sustained, cited critique of them, which is better than anything I would have written from assumption. All four below are **✅ VERIFIED against the PDF 2026-11-30**, and the random-init figure was rendered and inspected.*
+
+### QB-CV-0055 · [OXFORD] · mechanism + what a control proves · `09_VisualizationUnderstanding` — "Black-Box Visualisations" / "Occlusion Method", slides 28–31 · **✅ VERIFIED 2026-11-30** · not yet asked
+The deck: *"No access to the model itself, observe only input/output… **Occlude a part of the image and measure the change in response. The bigger the change, the more important the occluded region was.** Measure the change in target/predicted class probability."* (Zeiler & Fergus)
+It then runs the same method on a trained **ResNet50** and **ResNet18** (both say *"Dingo"*), and on a **randomly initialised ResNet18**, which says *"spiny lobster"*.
+**(a)** Why is occlusion called **black-box** — what does it never touch?
+**(b)** The random-init run is a **control**. What would it have meant if that map had looked clean and object-shaped?
+> **(a)** The weights. It only perturbs **inputs** and watches **outputs**, so it works on anything you can query — including a model you did not train and cannot see inside. The price is cost: one forward pass per occluded position. **(b)** It would have meant **the map is a property of the method, not of the model** — that the procedure manufactures plausible-looking structure regardless of whether anything was learned, so a convincing heatmap would be no evidence at all. *(Here the control passes: the random-init map is near-uniformly dark with one isolated hot cell, and the label is nonsense.)*
+> **The transferable move: before believing an explanation method, run it on a model that knows nothing and check that it says nothing.**
+
+### QB-CV-0056 · [OXFORD] · compare, "what does each one need" · `09_VisualizationUnderstanding` — "White-Box Visualisations", slide 33 · **✅ VERIFIED 2026-11-30** · not yet asked
+The gradient method: *"we **do** have access to the weights and computations inside the model… use the gradient magnitude `∇ₓ f(x)`"*, glossed by the deck as **"in which direction does the input need to change to affect the output the most."**
+**(a)** What does the gradient method need that occlusion does not, and what does it get in return?
+**(b)** Both produce a heatmap over pixels. Are they measuring the same thing?
+> **(a)** It needs **the inside of the model** — weights and a backward pass — and in return it is **one pass instead of hundreds**, at full pixel resolution rather than the coarse grid occlusion gives you. **(b)** **No.** The gradient is a **local, infinitesimal** sensitivity: how the score moves for a *tiny* change at this exact input. Occlusion is a **large, finite** intervention: what happens when a whole region is actually removed. *A pixel can have a near-zero gradient and still be indispensable — if the score has saturated, nudging it changes nothing while deleting it changes everything.*
+> *Say which question each one answers. "They both show importance" is the FP-9 answer.*
+
+### QB-CV-0057 · [OXFORD] · mechanism, "why the extra step" · `09_VisualizationUnderstanding` — "ROAR: Remove and Retrain", slide 39 · **✅ VERIFIED 2026-11-30** · not yet asked
+**ROAR** benchmarks an attribution method: *"run your attribution method on the train & test set. For each image, sort all pixels by attribution. Delete X% of most important pixels. **Retrain your network on this new data.** Measure performance change."* The deck gives its reason in one line: *"need for re-training: **images look very different after deletion**."*
+**Why is retraining essential? What would you be measuring without it?**
+> **Distribution shift, not attribution quality.** Delete 50% of pixels and the images no longer resemble anything the network was trained on, so accuracy collapses **whichever** pixels you removed — the drop would measure how alien the images became, not how important those pixels were. Retraining lets the model adapt to the new look, so what remains is **whether the information it needed is still there.**
+> *This is the metric family arriving one level up: **ROAR is a metric for explanations**, and it earns its keep by removing a confound the obvious version cannot see. Same question as always — what can this measurement not distinguish?*
+
+### QB-CV-0058 · [OXFORD] · **interview-style with a follow-up chain — the deck's own verdict** · `09_VisualizationUnderstanding` — "ROAR", slide 41 (Hooker et al., 2019) · **✅ VERIFIED 2026-11-30** · not yet asked
+The deck states the benchmark's result plainly: ***"Gradient Image works even slightly worse than randomly deleting pixels."*** And the fix: *"ensemble approaches are much better: **average the gradients over many small perturbations** (add noise to the image)."*
+**(a)** Say what "worse than random" means for the gradient saliency map, as bluntly as you can.
+**(b)** *Follow-up:* the maps still **look** like the object. How do you square that with the result?
+**(c)** *Follow-up:* why would averaging over noisy copies help?
+> **(a)** The pixels it ranks most important are **no more load-bearing than pixels picked at random** — so as a guide to what the model actually uses, the plain gradient map carries essentially no information. **(b)** **Looking right is not the test.** A map that traces the object agrees with *your* prior about what matters; ROAR asks the model, and the model disagrees. *The map was being validated by whether a human found it plausible — which is exactly how a method survives being useless.* **(c)** Because a single gradient is a **knife-edge local** quantity, sensitive to the exact point and to noise in the loss surface. Averaging over many small perturbations asks *"what matters in this **neighbourhood**"* instead of *"at this one point"*, which is a more stable and more honest question.
+> *This is the course's deepest version of its own recurring theme. Clever Hans says **a number without a mechanism is worthless**; ROAR says **an explanation without a benchmark is worthless too** — and your own slides show the most popular one failing.*
