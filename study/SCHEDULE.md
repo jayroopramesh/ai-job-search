@@ -104,7 +104,9 @@ Titles with no body are figures. Render them, **look**, and mine. Dividers and t
 | 19 | ✅ 30 Nov | ✅ 30 Nov (CLIP; 4 items) |
 | 09 | ✅ 23 Nov | ✅ 30 Nov (occlusion, gradient, ROAR; 4 items) |
 | 10 | ✅ 28 Nov | ✅ **1 Dec — closed** (prose 4 items + figures 3 items = 7). p11, p49, p56 rendered and mined. **p44 rendered and deliberately yields nothing**: it is a bare 8×8 grid of feature values, a build-up frame whose only natural question is *"compute the pooled output"* — **arithmetic, which he has ruled out.** Recorded rather than padded. |
-| 04 · 06 · 08 · 16 | ✅ | **outstanding** — scanned, hits present, not yet read |
+| 04 | ✅ | **partial 1 Dec** — p12/p15/p18 read, 1 item (the Wiener arc; the text layer mangles p18 completely). **Unread: p6, p9, p11, p17, p19, p20, p22, p31, p32** |
+| 16 | ✅ | **partial 1 Dec** — p18 read, 1 item (PixelCNN blind spot). **Unread: p14, p25, p29, p31, p36, p40, p41** |
+| 06 · 08 | ✅ | **outstanding** — scanned, slides named so the next window can go straight to them: **06** p18, p33, p39 · **08** p18, p32, p35, p39, p41, p42, p43, p44 |
 | 02 · 05 · 07 · 11 · 17 · 18 · 20 | ✅ | **outstanding** — PDFs not yet pulled |
 
 Background work, never urgent, but **it is where the remaining value is**: the five unmined decks are worth less than the figures inside the fifteen already "done".
