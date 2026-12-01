@@ -103,11 +103,15 @@ Titles with no body are figures. Render them, **look**, and mine. Dividers and t
 | 03 | ✅ 21 Nov | ✅ 30 Nov (6 found, 4 items) |
 | 19 | ✅ 30 Nov | ✅ 30 Nov (CLIP; 4 items) |
 | 09 | ✅ 23 Nov | ✅ 30 Nov (occlusion, gradient, ROAR; 4 items) |
-| 10 | ✅ 28 Nov | **outstanding** — HOG, R-CNN, RoI, RPN, YOLO loss, DETR |
+| 10 | ✅ 28 Nov | **prose ✅ 1 Dec** (HOG, multi-task loss, RoI pooling, YOLO loss; 4 items) · **figures still outstanding — p11 HOG examples, p44 RoIPool diagram, p49 RPN anchors, p56 DETR. RPN and DETR have no items at all.** |
 | 04 · 06 · 08 · 16 | ✅ | **outstanding** — scanned, hits present, not yet read |
 | 02 · 05 · 07 · 11 · 17 · 18 · 20 | ✅ | **outstanding** — PDFs not yet pulled |
 
 Background work, never urgent, but **it is where the remaining value is**: the five unmined decks are worth less than the figures inside the fifteen already "done".
+
+## Open on the record (mine, not his)
+
+- **The masthead carries two numbers I cannot derive: `40/29/31` and `AUS:DL4H 58/42`** (`student_progress.md`, banked-questions line). Neither has a denominator stated anywhere, no script computes either, and the banked counts do not reproduce them under any reading I tried. **Derive them or delete them** — a number nobody can recompute is not a measurement, it is decoration that survives every check because nothing can contradict it. *Noticed 1 Dec while updating the counts around them; deliberately left standing rather than quietly "corrected" to something invented.*
 
 ## Artefact states
 
