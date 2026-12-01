@@ -103,7 +103,7 @@ Titles with no body are figures. Render them, **look**, and mine. Dividers and t
 | 03 | ✅ 21 Nov | ✅ 30 Nov (6 found, 4 items) |
 | 19 | ✅ 30 Nov | ✅ 30 Nov (CLIP; 4 items) |
 | 09 | ✅ 23 Nov | ✅ 30 Nov (occlusion, gradient, ROAR; 4 items) |
-| 10 | ✅ 28 Nov | **prose ✅ 1 Dec** (HOG, multi-task loss, RoI pooling, YOLO loss; 4 items) · **figures still outstanding — p11 HOG examples, p44 RoIPool diagram, p49 RPN anchors, p56 DETR. RPN and DETR have no items at all.** |
+| 10 | ✅ 28 Nov | ✅ **1 Dec — closed** (prose 4 items + figures 3 items = 7). p11, p49, p56 rendered and mined. **p44 rendered and deliberately yields nothing**: it is a bare 8×8 grid of feature values, a build-up frame whose only natural question is *"compute the pooled output"* — **arithmetic, which he has ruled out.** Recorded rather than padded. |
 | 04 · 06 · 08 · 16 | ✅ | **outstanding** — scanned, hits present, not yet read |
 | 02 · 05 · 07 · 11 · 17 · 18 · 20 | ✅ | **outstanding** — PDFs not yet pulled |
 
