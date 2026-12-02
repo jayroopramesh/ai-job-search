@@ -107,7 +107,7 @@ Titles with no body are figures. Render them, **look**, and mine. Dividers and t
 | 04 | ✅ | **partial 1 Dec** — p12/p15/p18 read, 1 item (the Wiener arc; the text layer mangles p18 completely). **Unread: p6, p9, p11, p17, p19, p20, p22, p31, p32** |
 | 16 | ✅ | **partial 1 Dec** — p18 read, 1 item (PixelCNN blind spot). **Unread: p14, p25, p29, p31, p36, p40, p41** |
 | 08 | ✅ | **partial 2 Dec** — p32 read, 1 item (the four-cube normalisation figure; slide is title + citation + figure only). **Unread: p18, p35, p39, p41, p42, p43, p44** |
-| 06 | ✅ | **outstanding** — scanned, slides named: p18, p33, p39 |
+| 06 | ✅ | ✅ **2 Dec — closed** (p18, p33, p39 all rendered, read and mined; 3 items). *p18 looked elementary from its text — "Linearly separable / Not linearly separable" — and was not: the right panel is one class split across both flanks, which makes it a picture of slide 17's two directions. **Rendered before being written off, and the write-off would have been wrong.*** |
 | 02 · 05 · 07 · 11 · 17 · 18 · 20 | ✅ | **outstanding** — PDFs not yet pulled |
 
 Background work, never urgent, but **it is where the remaining value is**: the five unmined decks are worth less than the figures inside the fifteen already "done".
