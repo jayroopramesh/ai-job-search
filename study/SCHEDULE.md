@@ -106,7 +106,7 @@ Titles with no body are figures. Render them, **look**, and mine. Dividers and t
 | 10 | ✅ 28 Nov | ✅ **1 Dec — closed** (prose 4 items + figures 3 items = 7). p11, p49, p56 rendered and mined. **p44 rendered and deliberately yields nothing**: it is a bare 8×8 grid of feature values, a build-up frame whose only natural question is *"compute the pooled output"* — **arithmetic, which he has ruled out.** Recorded rather than padded. |
 | 04 | ✅ | **partial 1 Dec** — p12/p15/p18 read, 1 item (the Wiener arc; the text layer mangles p18 completely). **Unread: p6, p9, p11, p17, p19, p20, p22, p31, p32** |
 | 16 | ✅ | **partial 1 Dec** — p18 read, 1 item (PixelCNN blind spot). **Unread: p14, p25, p29, p31, p36, p40, p41** |
-| 08 | ✅ | **partial 2 Dec** — p32 read, 1 item (the four-cube normalisation figure; slide is title + citation + figure only). **Unread: p18, p35, p39, p41, p42, p43, p44** |
+| 08 | ✅ | **partial 2 Dec** — p18, p32, p35 read; 3 items (normalisation cubes, ViT, Bahdanau alignment). **Unread: p39, p41, p42, p43, p44** (p41–p44 are the encoder-block build sequence, likely one item between them) |
 | 06 | ✅ | ✅ **2 Dec — closed** (p18, p33, p39 all rendered, read and mined; 3 items). *p18 looked elementary from its text — "Linearly separable / Not linearly separable" — and was not: the right panel is one class split across both flanks, which makes it a picture of slide 17's two directions. **Rendered before being written off, and the write-off would have been wrong.*** |
 | 02 · 05 · 07 · 11 · 17 · 18 · 20 | ✅ | **outstanding** — PDFs not yet pulled |
 
