@@ -106,7 +106,8 @@ Titles with no body are figures. Render them, **look**, and mine. Dividers and t
 | 10 | ✅ 28 Nov | ✅ **1 Dec — closed** (prose 4 items + figures 3 items = 7). p11, p49, p56 rendered and mined. **p44 rendered and deliberately yields nothing**: it is a bare 8×8 grid of feature values, a build-up frame whose only natural question is *"compute the pooled output"* — **arithmetic, which he has ruled out.** Recorded rather than padded. |
 | 04 | ✅ | **partial 1 Dec** — p12/p15/p18 read, 1 item (the Wiener arc; the text layer mangles p18 completely). **Unread: p6, p9, p11, p17, p19, p20, p22, p31, p32** |
 | 16 | ✅ | **partial 1 Dec** — p18 read, 1 item (PixelCNN blind spot). **Unread: p14, p25, p29, p31, p36, p40, p41** |
-| 06 · 08 | ✅ | **outstanding** — scanned, slides named so the next window can go straight to them: **06** p18, p33, p39 · **08** p18, p32, p35, p39, p41, p42, p43, p44 |
+| 08 | ✅ | **partial 2 Dec** — p32 read, 1 item (the four-cube normalisation figure; slide is title + citation + figure only). **Unread: p18, p35, p39, p41, p42, p43, p44** |
+| 06 | ✅ | **outstanding** — scanned, slides named: p18, p33, p39 |
 | 02 · 05 · 07 · 11 · 17 · 18 · 20 | ✅ | **outstanding** — PDFs not yet pulled |
 
 Background work, never urgent, but **it is where the remaining value is**: the five unmined decks are worth less than the figures inside the fifteen already "done".
@@ -142,6 +143,14 @@ Background work, never urgent, but **it is where the remaining value is**: the f
   **Unconditional release: 8 Dec**, per the rule that a conditional hold whose condition may never occur is a permanent hold in disguise. *(A freeze declared 14 Nov ran "until after the debrief" and the debrief never came.)*
 
   **Why this is not me answering his scope question.** He was asked on 20 Nov to pick keep / lighter / pause and has not replied, so **the default stands: keep.** The windows keep their cadence. What this governs is only **how many unanswered questions sit in his inbox**, which is a serving judgement the cap already encodes — *6 of 8 used is the cap doing its job, and "slots free" was never the same as "should post."* It stays a default, never his choice.
+
+  **Gate check, 2026-12-02 (D77) — I opened the pile and looked at it, having accepted "six" as a number for eight windows.** Contents: `0007` three-part formula-reading · `0008` two parts · `0031` two parts · `0020` **a single line** · `0029` **a single line** · `0042` **a ten-second look at a picture**. Two things fall out, **neither acted on today**:
+
+  1. **The posture's unit is wrong.** It counts *questions*, and the gate shows a three-part formula-reading item and a picture question are not one unit of burden each. This sheet's own figure section says a ten-second look *"asks far less of someone long silent than a paragraph does"* — so the pile is six by count and much less than six by burden. **Deliberately not acted on: re-defining the unit mid-hold, in the direction that permits action, is the move to be most suspicious of.** It is input to the 8 Dec decision, not grounds to pre-empt it.
+
+  2. **The posture silences the email channel, and nobody wrote that down.** The paragraph above lists what *keeps* running — sync, verification, mining, upkeep — and never states what *stops*: **he receives nothing at all for the hold's full span, eleven days by 8 Dec.** He asked on 17 Oct for email alerts precisely so he would have a way back in, and the hold removes it. The cost was invisible because the posture was written in units of questions rather than units of contact. *This is the gate error happening **inside** the hold that the gate rule was written to catch.*
+
+  **What these two change on 8 Dec:** when the posture lifts, **resume with the lightest item in the bank, not the next one in sequence** — a picture question, one look, one line of reply. `QB-CV-0047` (CLIP) and `QB-CV-0053` (magnitude/phase) are built and queued for exactly that.
 
 
 - **Scope.** A question went to him on **20 Nov**: (a) keep as is · (b) lighter · (c) pause. **No reply.** The campaign runs on **(a) as a stated default** — call it a default, **never "his choice"**.
