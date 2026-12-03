@@ -577,3 +577,27 @@ An alignment matrix. English source across the top (*"The agreement on the Europ
 > **(a)** **"European Economic Area" → "zone économique européenne".** Across those three rows the bright cells run **against** the diagonal: `zone`←`Area`, `économique`←`Economic`, `européenne`←`European`. The model has learned a **local reversal**, because English puts its adjectives before the noun and French puts them after.
 > **(b)** Anything that assumes target word *i* comes from near source word *i* — a monotonic aligner, a fixed window — gets *"européenne économique zone"*, or else has to carry the whole phrase inside one fixed-size state and hope it survives. ***This single picture is the argument for attention: the alignment is learned, non-monotonic, and nobody specified it.*** *Note what the figure is really showing — not that the model is accurate, but **that it reorders**, which a BLEU score could never tell you. (Same shape as the metric family: the number cannot show the mechanism.)*
 > **(c)** Plausibly because French makes the article agree with the noun it introduces, and `L'` is the elided form used before a vowel — so choosing it depends on **`accord`**, not just on `The`. The row is the model looking ahead to the noun before committing to the determiner. *Flagged as my reading of the picture, not a claim the slide makes.*
+
+### QB-CV-0074 · [OXFORD] · **formula-reading, "why that exponent" — the two square roots the text layer throws away** · figure `study/figures/qb-cv-0074-noise-schedule.png` · `16_GenerativeModels` — "Noise Schedule", slide 29 · **✅ VERIFIED 2026-12-03 (rendered and read; `pdftotext` drops both radicals)** · not yet asked
+The deck's closed form for the forward process, with two plots beneath it over `t = 0…1000`:
+
+> **x_t = √(ᾱ_t) · x₀ + √(1 − ᾱ_t) · ε**
+
+The left plot is **√ᾱ_t**, falling from 1 to 0 in an S-curve; the right is **√(1 − ᾱ_t)**, rising from 0 to 1. The deck's whole commentary is four words: ***"Not exactly linear interpolation."***
+**(a)** Linear interpolation would be `(1−λ)x₀ + λε`. Say exactly what is different here.
+**(b)** What does that difference buy? Name the quantity it protects.
+**(c)** There is a check you can run on the two plots to confirm it. What is it?
+> **(a)** The coefficients are **square roots**, so they satisfy **a² + b² = 1** rather than **a + b = 1.** *Linear interpolation walks along a straight line between x₀ and ε; this walks around a **circle**. That is the whole content of "not exactly".*
+> **(b)** **The variance.** x₀ and ε are independent, so variances add with the **squares** of the coefficients: Var(x_t) = ᾱ·Var(x₀) + (1−ᾱ)·1, which is **1 at every t** when x₀ is unit-variance. So the network sees inputs of **the same scale at every timestep**. With linear coefficients the midpoint would have variance ½ — *the halfway image would be quieter than both ends, and the model would have to cope with a magnitude that changes with t for no reason.* *(The name for this, "a variance-preserving schedule", is standard terminology rather than something the slide says.)*
+> **(c)** **Read both curves at the same t and check a² + b² ≈ 1.** At roughly t = 400 the left curve is about 0.45 and the right about 0.89 — and 0.45² + 0.89² ≈ 1. *Do it at one more t and you have confirmed the circle from the pictures alone.*
+
+### QB-CV-0075 · [OXFORD] · **picture question — the lecturer contradicts your eye on purpose, and he is right** — `study/figures/qb-cv-0075-steps-500.png` · `16_GenerativeModels` — "Noise Schedule", slide 30 · **✅ VERIFIED 2026-12-03 (rendered and read)** · not yet asked
+The same formula over a strip of eleven images, **Step 0** (a car) through **Step 1000** (colour noise). The car is still visible at 100 and 200, arguably at 300. From 500 onward the panels look like uniform static. Underneath, the deck says:
+> ***"It* looks *like steps > 500 are pure noise, but they are not. These are very important for the model to learn."***
+
+**(a)** Settle it with the formula rather than the eye. At t = 500, what does slide 29's left-hand curve give for **√ᾱ_t**, and what does that mean?
+**(b)** Why would the high-t steps be *"very important"* — more so, arguably, than the ones where you can still see the car?
+**(c)** Name the habit this slide is training.
+> **(a)** Reading the curve, **√ᾱ₅₀₀ is roughly 0.3 — small, but nowhere near zero.** So about 30% of the original image survives *by amplitude* (around 9% by variance). **The signal is invisible, not absent.** *Your eye has a noise floor; the loss function does not.*
+> **(b)** Because generation runs the chain **backwards from t = 1000**. The high-t steps are where the model commits to **global structure** — whether this is going to be a car at all — long before any detail exists. Get those wrong and nothing downstream recovers: **the model will denoise beautifully toward the wrong image.** *The steps where you can still see the car are the easy ones; they refine something already decided.*
+> **(c)** **Not trusting perception as a measurement.** *"It looks like noise" is a fact about human vision, not about information content* — and the course keeps making this move: **ROAR** says a saliency map that *looks* right is not thereby right; **Clever Hans** says a number that *looks* good need not mean what you think; and here, an image that *looks* empty is not. **Three different subjects, one habit: name the instrument before you trust the reading.**
