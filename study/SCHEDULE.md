@@ -143,7 +143,7 @@ Background work, never urgent, but **it is where the remaining value is**: the f
 | `ANCHORS-CV.md` | **live.** Coverage is an explicit list on its face: covered FP-9/1/2/4/5/6/7 · omitted on purpose FP-3, FP-8 (IntroML-only, assessment past). **Not delivered — see the date above.** |
 | `mocks/mock-01-aus-oral.md` | **WITHDRAWN UNRUN 17 Nov** (assessment had passed). Available on request, **not owed, not to be re-offered.** |
 | `mocks/mock-02-dl4h-oral.md` | **WITHDRAWN UNRUN 24 Nov** (same reasoning, applied four days late, during which it was the whole live queue and blocked all CV serving). Same terms. |
-| `mocks/mock-03-cv-oral.md` | **BUILT 27 Nov (D72), unrun, held.** Post self-timed ~22 Dec on the honour system. Cold-set verified against the served list; item 9 shares the COMPAS case with served QB-CV-0029 and is flagged on its face as weaker evidence. |
+| `mocks/mock-03-cv-oral.md` | **BUILT 27 Nov (D72), unrun, ship-ready.** **Post ~20 Dec, BEFORE the anchor sheet — order reversed 4 Dec.** *Cold-set had been verified against the served list, which is the wrong reference set: **`ANCHORS-CV.md` teaches eight of the ten items** and was scheduled to land the day before, so in that order the mock would have measured whether he read the sheet.* **Test first, then teach to the gaps**; the per-item reading also says which parts of the sheet matter most for him. Neither artefact waits on the other. Drawn from the 36 items unserved *as of 27 Nov* — the bank is now 77, so it samples the first half; noted on its face. Item 9 shares the COMPAS case with served QB-CV-0029. **Open option, not yet taken:** swap one prose item for a picture question — the mock contains none, and eight picture items now exist. Deliberately deferred so the ordering fix is the only change this window. |
 
 ---
 
@@ -156,7 +156,7 @@ Background work, never urgent, but **it is where the remaining value is**: the f
   **Three things release it, and any one is enough:**
   1. **He answers anything.** Then serve normally again, graded against the flags.
   2. **The pile drains to ≤3** by the 14-day rule — the 11-24 batch of three ages out on **8 Dec**, so this lifts on its own then even in total silence.
-  3. **A dated delivery comes due** — `ANCHORS-CV.md` ~21 Dec, `mock-03-cv-oral.md` ~22 Dec. These go regardless; they are not questions and not subject to this.
+  3. **A dated delivery comes due** — `mock-03-cv-oral.md` **~20 Dec**, then `ANCHORS-CV.md` **~21 Dec** (order reversed 4 Dec; see the mock's row). These go regardless; they are not questions and not subject to this.
 
   **Unconditional release: 8 Dec**, per the rule that a conditional hold whose condition may never occur is a permanent hold in disguise. *(A freeze declared 14 Nov ran "until after the debrief" and the debrief never came.)*
 

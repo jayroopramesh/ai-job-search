@@ -1,7 +1,7 @@
 # Mock #3 — [OXFORD] Computer Vision oral dress rehearsal
 
 **Built 2026-11-27 (D72), unattended — 16 days before its own build-by date of 13 Dec, and 25 before the assessment.**
-Target: post self-timed ~22 Dec · Assessment: Fri 25 Dec (**unconfirmed — it is Christmas Day; asked 16 and 20 Nov, no reply**)
+Target: post self-timed **~20 Dec, before `ANCHORS-CV.md`** (see the correction under Protocol) · Assessment: Fri 25 Dec (**unconfirmed — it is Christmas Day; asked 16 and 20 Nov, no reply, and the course materials contain no document that states it. Please check the date.**) · **Ship-ready: this can go earlier within one window on any new information about the date.**
 
 **Why it exists this early.** Mock #1 was discussed across nine Saturdays and never written; Mocks #1 and #2 were both withdrawn unrun once their assessments passed. The lesson taken was *build early*, and the lesson taken after that was that **building early and delivering early are different decisions** — so this is written now and **held for ~22 Dec**.
 
@@ -10,7 +10,13 @@ Target: post self-timed ~22 Dec · Assessment: Fri 25 Dec (**unconfirmed — it 
 
 **Honour system, stated plainly when posted:** set a timer, look nothing up, short answers, *write "pass" and move on if you blank — that is real information and costs you nothing*, stop at 8 minutes even if unfinished. **Nobody times it but you, so the score is softer evidence than a supervised sitting.** What it keeps: the items are genuinely cold, and it yields a score plus a per-item reading.
 
-**Cold-set discipline — this is the whole value.** Avoids every CV item already served: **QB-CV-0007, 0008, 0020, 0029, 0031, 0042** (the unscaled-axis embedding, undefined precision, which-domain-to-convolve, the COMPAS impossibility, Clever Hans, and the horse-heatmap picture). Drawn instead from the 36 unserved items.
+**Cold-set discipline.** Avoids every CV item already served: **QB-CV-0007, 0008, 0020, 0029, 0031, 0042** (the unscaled-axis embedding, undefined precision, which-domain-to-convolve, the COMPAS impossibility, Clever Hans, and the horse-heatmap picture). Drawn from the **36 items unserved as of 27 Nov** — *the bank has since grown to 77, so this samples the first half of the material; that is a limit on how representative it is, not on whether it is cold.*
+
+> **⚠️ Corrected 2026-12-04 — "cold" was checked against the wrong reference set.** The contaminant that matters is not the served list. **It is `ANCHORS-CV.md`**, which teaches **eight of these ten items** (1–3 the aliasing chain and `g = f ∗ d + n`, 4 cosine vs Euclidean, 5 L2 from both sides, 6 IoU's size bias, 7 q/K/V, 9 mechanism-not-label) and which the schedule had delivering **the day before this mock**. Sat in that order, **this measures whether he read the sheet yesterday, not what he knows.**
+>
+> **Fix: the order is reversed — mock first, sheet after.** Test, then teach to the gaps. The per-item reading then also says which parts of the sheet matter most for *him*, before he reads it. **Neither waits on the other:** the sheet goes on its own date whether or not the mock comes back.
+>
+> *Items 8 (equivariance → invariance) and 10 (geometric verification) are the two the sheet no longer covers at all, having been cut from it on 4 Dec — so they are cold in both senses. Keep them.*
 
 **One honest caveat about "cold".** Item 9 is a different question from the served QB-CV-0029, but it uses **the same COMPAS case**, so he arrives with the setup already in mind. That is not a flaw — it is closer to how an oral actually runs, where one case carries several questions — but **a pass on item 9 is weaker evidence than a pass on the other nine**, for the same reason two items sharing an answer are one measurement rather than two. Score it, note it, do not count it as an independent reading of FP-9 alongside a Clever Hans pass.
 
