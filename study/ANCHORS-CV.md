@@ -2,7 +2,7 @@
 
 **For the [OXFORD] Computer Vision oral — recorded as Fri 25 Dec, but that date is *unconfirmed*: it is Christmas Day, you were asked twice, and the course materials contain no administrative document that states it. Please check it.**
 
-**What this is.** Nine failure patterns measured from your own IntroML and DL4H answers, each paired with a handle from your CV decks. **Covered:** FP-9/1/2/4/5/6/7. **Not covered:** FP-3, FP-8 — IntroML-only, that assessment is past.
+**What this is.** Nine failure patterns measured from your own IntroML and DL4H answers, each paired with a handle from your CV decks. **Covered, and each one is a tagged section below so you can check this rather than trust it:** FP-9/1/2/4/5/6/7. **Not covered:** FP-3, FP-8 — IntroML-only, that assessment is past.
 
 ---
 
@@ -22,7 +22,7 @@
 
 ---
 
-## 1–2 · Mechanism, not label — your dominant failure
+## 1–2 · Mechanism, not label — **FP-9**, your dominant failure
 
 `09` opens with **Clever Hans**, the horse that read involuntary cues from a trainer *who did not know he was giving them*. The next slide: a horse classifier scoring high on PASCAL VOC whose heatmap lights up a **copyright watermark**.
 
@@ -34,7 +34,7 @@
 
 ---
 
-## 3 · Denominators, and where they have stakes
+## 3 · Denominators, and where they have stakes — **FP-4**
 
 > **Precision = TP/(TP+FP)** — *everything I flagged.* **Recall = TP/(TP+FN)** — *everything that was really there.*
 
@@ -46,7 +46,7 @@ On always-predict-0 with 90% class 0: recall on class 1 is **0**, precision **0/
 
 ---
 
-## 4 · L2, from both sides
+## 4 · L2, from both sides — **FP-6**
 
 `18`, under its own heading *"Inherent Ambiguity"*: colorization comes out washed-out. A grey car could have been red *or* blue, so the truth is one sample from a **multimodal** distribution and squared error returns the **conditional mean** — red and blue average to grey-brown.
 
@@ -56,7 +56,7 @@ But `16` trains diffusion with what it calls a **"simple L2 loss."** Resolving t
 
 ---
 
-## 5 · The aliasing chain — the lecturer builds it, not you
+## 5 · The aliasing chain — the lecturer builds it, not you *(reusable answer, not a flag)*
 
 `03` opens *"From lecture 02: down-sampling leads to aliasing."* So the link is his:
 
@@ -67,7 +67,7 @@ But `16` trains diffusion with what it calls a **"simple L2 loss."** Resolving t
 
 ---
 
-## 6 · Direction or magnitude
+## 6 · Direction or magnitude — **FP-2**
 
 `05` builds **Bag of Visual Words** — SIFT features, K-means into `K` classes, then a histogram of which classes an image contains — and says it itself: *"This is similar to classic text-based retrieval systems: count how often each word appears in a document."* **His analogy, not yours, which makes it examinable.**
 
@@ -77,7 +77,7 @@ Pick by whether magnitude is information or nuisance.
 
 ---
 
-## 7 · The metric family
+## 7 · The metric family *(reusable answer, not a flag)*
 
 Accuracy → precision/recall → Dice → IoU → FID. **Each exists because the previous one could not see something.**
 
@@ -91,13 +91,13 @@ Accuracy → precision/recall → Dice → IoU → FID. **Each exists because th
 
 ---
 
-## Three more, briefly
+## Three more, briefly — **FP-1, FP-5, FP-7**
 
-**Unscaled features.** `06`'s toy embedding counts blue and green pixels — shared scale — *until one axis becomes image width.* Then its squared difference dominates `(x₁−y₁)² + (x₂−y₂)²` and size decides the neighbour. **You already said this unprompted in IntroML** — *"income decides, it's several magnitudes higher, age gets drowned out"* — reuse it, do not re-derive it.
+**Unscaled features — FP-1.** `06`'s toy embedding counts blue and green pixels — shared scale — *until one axis becomes image width.* Then its squared difference dominates `(x₁−y₁)² + (x₂−y₂)²` and size decides the neighbour. **You already said this unprompted in IntroML** — *"income decides, it's several magnitudes higher, age gets drowned out"* — reuse it, do not re-derive it.
 
-**Arrows.** Subsample without a low-pass → **aliasing** · heavy-tailed noise → **L1** · impurity goes **down** in children · small object → Dice/IoU **down** for a fixed boundary error.
+**Arrows — FP-5.** Subsample without a low-pass → **aliasing** · heavy-tailed noise → **L1** · impurity goes **down** in children · small object → Dice/IoU **down** for a fixed boundary error.
 
-**Naming vs mechanism.** On q/K/V: *"query and key **must** share a width — their dot product is the relevance score. The value is never compared, only weighted and summed, so its width is free."* **Say which one you could change alone.** And `17` on "learned beats hand-designed": *fusing hand-designed factors is itself comparably hard* — **hand-design relocated the problem; learning wins because it learns the fusion.**
+**Naming vs mechanism — FP-7.** On q/K/V: *"query and key **must** share a width — their dot product is the relevance score. The value is never compared, only weighted and summed, so its width is free."* **Say which one you could change alone.** And `17` on "learned beats hand-designed": *fusing hand-designed factors is itself comparably hard* — **hand-design relocated the problem; learning wins because it learns the fusion.**
 
 ---
 
