@@ -116,6 +116,16 @@ Background work, never urgent, but **it is where the remaining value is**: the f
 
 - **The masthead carries two numbers I cannot derive: `40/29/31` and `AUS:DL4H 58/42`** (`student_progress.md`, banked-questions line). Neither has a denominator stated anywhere, no script computes either, and the banked counts do not reproduce them under any reading I tried. **Derive them or delete them** — a number nobody can recompute is not a measurement, it is decoration that survives every check because nothing can contradict it. *Noticed 1 Dec while updating the counts around them; deliberately left standing rather than quietly "corrected" to something invented.*
 
+## Anchor sheet — cut brought forward from 17 Dec, 2026-12-04
+
+**Why early.** The cut was scheduled for 17 Dec on the assumption that mining should finish first. **Today's finding kills that ordering.** With the assessment date unconfirmable from any source but him, holding a finished artefact until a fixed date is **not neutral — it is a wager on that date.** If the real oral is earlier than 25 Dec, a 21 Dec delivery misses entirely and the sheet's whole value is lost.
+
+**So the hedge is to make it ship-ready now rather than to move the date.** `ANCHORS-CV.md` can now go out within one window on any new information. **The ~21 Dec target stands** — bringing delivery forward on pure uncertainty would be lurching, and the recorded date is his own September statement. What changed is that delivery is now a decision, not a project.
+
+**State: cut from 2,764 words to 1,348. The target was ≤1,200 and I missed it by 148.** The long version is kept at `/tmp/claude-0/-home-user-ai-job-search/ad8207f3-3296-55c3-bc69-03a7ae8f764d/scratchpad/ANCHORS-CV.long.bak`. What came out was campaign bookkeeping that helps him nothing in an exam room — build dates, the "stronger than DL4H / weaker than AUS" evidence essay, flag scores like *"reset to 0/3"*, and a note-to-self about derived lists drifting. What is left is seven lines plus one evidence block each.
+
+**The remaining 148 words can only come out of verified, deck-cited content.** *Deliberately not resolved in the same window that produced the miss: "I missed my target, so the target was wrong" is the exact shape of motivated reasoning this campaign keeps catching, and I cannot recover the reasoning that set 1,200.* **Next window: either finish the cut or revise the target with a stated reason — but decide it, do not let it sit at 1,348 by default.**
+
 ## Artefact states
 
 | Artefact | State |
@@ -166,6 +176,6 @@ Background work, never urgent, but **it is where the remaining value is**: the f
 | Asked | Question | Status |
 |---|---|---|
 | 8 Nov, re-asked 16 Nov | Which course was 16 Nov? | **closed by events** — both assessments have happened, so the inference can no longer mis-aim anything |
-| 16 + 20 Nov | **Is the CV assessment really Fri 25 Dec?** It is Christmas Day. | **open — and everything above hangs on it** |
+| 16 + 20 Nov | **Is the CV assessment really Fri 25 Dec?** It is Christmas Day. | **open — and everything above hangs on it.** **2026-12-04: searched the source materials and the answer is not there.** `fullText contains 'assessment'` across all four Drive folders returns four files — two problem-sheet answer keys, a DL4H lecture, an IntroML clustering deck. **There is no handbook, syllabus or exam-schedule document in the Drive at all**; the folders hold lecture PDFs and problem sheets only. *So this is exhausted on my side: the date is confirmable only by him, and he has been asked twice.* The sheet now carries the warning on its own first line. |
 | 16 + 20 Nov | Debrief from either assessment: what was asked, where did you trail off, anything surprising | **open · never received for either** |
 | 20 Nov | Scope: keep / lighter / pause | **open · running on (a) as a default** |
