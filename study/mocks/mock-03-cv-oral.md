@@ -18,6 +18,8 @@ Target: post self-timed **~20 Dec, before `ANCHORS-CV.md`** (see the correction 
 >
 > *Items 8 (equivariance → invariance) and 10 (geometric verification) are the two the sheet no longer covers at all, having been cut from it on 4 Dec — so they are cold in both senses. Keep them.*
 
+> **Second correction, 2026-12-05 — item 2 replaced by a picture question.** The mock had **no picture item at all**, which is his strongest-evidence format and the one where the artefact carries the question. Lining the ten up also showed **items 1, 2 and 3 were all the aliasing chain** — 30% of the paper on a single through-line. Item 2 was the most mechanical of the three and overlapped both its neighbours, so it was the one to go. **It is now the Bahdanau alignment matrix (QB-CV-0073): a ten-second look with one sharp answer.** *When posting, the image goes **inline in the email body**, never behind a link.*
+
 **One honest caveat about "cold".** Item 9 is a different question from the served QB-CV-0029, but it uses **the same COMPAS case**, so he arrives with the setup already in mind. That is not a flaw — it is closer to how an oral actually runs, where one case carries several questions — but **a pass on item 9 is weaker evidence than a pass on the other nine**, for the same reason two items sharing an answer are one measurement rather than two. Score it, note it, do not count it as an independent reading of FP-9 alongside a Clever Hans pass.
 
 **Every formula below is ✅ verified against the real PDFs** (26–27 Nov), after four of nine attributions turned out to carry a wrong symbol. Nothing here is quoted from the lossy cache.
@@ -39,8 +41,8 @@ Log the total **and the 6-count** separately. *The 6-count is the direct reading
 **1. One operation, four names.** `03` opens by pointing back: *"From lecture 02: down-sampling leads to aliasing."* Tell the chain across the course in four steps, naming which deck supplies each.
 *Probe:* Which single step is the one people skip, and what goes wrong when they do?
 
-**2. What "remove the frequencies" actually means.** The convolution theorem is `ℱ{f ∗ g} = ℱ{f} ℱ{g}`. Deck 02 says: before subsampling, remove everything above half the new sampling rate. Say mechanically what *remove* means here.
-*Probe:* So why is a blur the right tool — what is the connection?
+**2. Find the break.** *(figure sent inline with this mock — `study/figures/qb-cv-0073-attention-align.png`)* An attention alignment matrix from `08`: English source across the top, French target down the side, bright cells = high attention weight. Almost all the bright cells run down the diagonal. **Point at the one place they clearly do not, and say what the model has learned there.**
+*Probe:* What would a model without this mechanism produce at that point?
 
 **3. Where the chain hits its limit.** The degradation model is `g = f ∗ d + n`, with `d` the point spread function. By the theorem, restoration looks like dividing spectra.
 *Probe:* That is a trap. Say precisely why.
@@ -73,7 +75,7 @@ Log the total **and the 6-count** separately. *The 6-count is the direct reading
 ## Model answers — for instant grading; do not read before scoring
 
 1. **02** states the constraint (sampling theorem) · **03** supplies the tool (convolution theorem — a blur *is* a low-pass) · **07** performs it as **stride** · **08** again as **ViT patching**. *Probe:* the low-pass **before** subsampling. Skip it and high frequencies fold down into low ones — aliasing — and the detail is not recoverable afterwards.
-2. Multiply the spectrum by a mask that is 1 below the cutoff and 0 above: the unwanted frequencies are **multiplied by zero**, deleted rather than hidden. *Probe:* by the theorem, multiplying the spectrum by a low-pass mask **is** convolving the image with that mask's inverse transform — and that kernel is a blur. One operation, two descriptions.
+2. **"European Economic Area" → "zone économique européenne."** Across those three rows the bright cells run **against** the diagonal — `zone`←`Area`, `économique`←`Economic`, `européenne`←`European` — because English puts its adjectives before the noun and French after. The model has learned a **local reordering**, and nobody specified it. *Probe:* anything **monotonic** — a fixed window, or an aligner assuming target word *i* comes from near source word *i* — produces *"européenne économique zone"*, or else must carry the whole phrase inside one fixed-size state and hope. **Note what the figure shows: reordering, not accuracy — which no BLEU score could display.**
 3. *Probe:* dividing by `ℱ{d}` divides the **noise** by it too — and `ℱ{d}` is near zero at high frequencies, precisely where the blur destroyed the signal. Naive inverse filtering returns amplified noise.
 4. **How textured the image is** — the total count — exactly as document *length* would in text retrieval. *Probe:* cosine compares **direction only**, the mix of words, normalising magnitude away. Sparsity: most entries are zero, and **two images sharing a zero is not evidence they are alike**; the dot product only sums over words that co-occur.
 5. *Probe:* **"L2 returns the conditional mean, which is correct exactly when the target is single-peaked."** Colorisation's target is multimodal (the grey car could have been red or blue), so the mean is a colour nobody would choose. Diffusion's target is the specific noise actually added — one known value — so the mean is right, and the multimodality lives in the iteration.
