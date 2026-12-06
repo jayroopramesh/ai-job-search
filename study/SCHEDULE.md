@@ -24,15 +24,15 @@ Day numbers are computed against D1, never stored. **The 25 Dec date is the one 
 | Date | Item | State |
 |---|---|---|
 | ~~Sun 13 Dec (BUILD BY)~~ | **CV oral mock — BUILT 27 Nov, 16 days early.** `study/mocks/mock-03-cv-oral.md` — 10 items, 8 minutes, every formula ✅ verified, avoids all six served items. | **DONE** |
-| **~Tue 22 Dec** | CV oral mock **POSTED** self-timed (honour system; say plainly that unsupervised means softer evidence) | — |
-| **Thu 17 Dec (CUT BY)** | **`ANCHORS-CV.md` down to ≤1,200 words.** It stands at ~2,530 — **2.9× the AUS sheet that actually worked (874)** — having grown across five sessions on individually-justified edits. *Content is not final until the last mining, so the cut is dated rather than attempted early; but it is dated, because length only moves one way unless someone measures it.* | **not started** |
-| **~Mon 21 – Tue 22 Dec** | **Deliver `ANCHORS-CV.md`** in the **email body** (no link, no attachment) | **written 24 Nov · formulas verified 26–27 Nov · seven-line core moved to the front 28 Nov · HELD on purpose** |
+| **~Sun 20 Dec** | **CV oral mock POSTED** self-timed, honour system (say plainly that unsupervised means softer evidence). **Goes BEFORE the anchor sheet — order reversed 4 Dec**, because the sheet teaches eight of the mock's ten items and would otherwise turn it into a test of yesterday's reading. | **written, ship-ready** |
+| ~~Thu 17 Dec (CUT BY)~~ | **`ANCHORS-CV.md` cut — DONE 4 Dec, thirteen days early.** 2,764 → **1,385** words. Brought forward because an unconfirmable assessment date makes holding a finished artefact a **wager on that date**; the ≤1,200 word ceiling was replaced the same day by a **content bound** (one evidence block per flag claimed, nothing that is not sayable in the room), with a falsifiable guard at ~1,500. | **DONE** |
+| **~Mon 21 Dec** | **Deliver `ANCHORS-CV.md`** in the **email body** (no link, no attachment) — the day **after** the mock | **written 24 Nov · formulas verified 26–27 Nov · cut 4 Dec · every section tagged with the flag it carries so the coverage claim is checkable · ship-ready, can go earlier on one word about the date** |
 | **Thu 24 Dec** | **T-1** — light confidence pass, no grilling, stop early, read **only** from `ANCHORS-CV.md` | — |
 | **Fri 25 Dec** | Assessment · then debrief ask | — |
 | **After 25 Dec** | Final campaign retro, then **disable all three tutor tasks** | — |
 
 ### Build early, deliver near — these are two different decisions
-- **Building late** means the artefact does not exist when it is needed. The mock was discussed across nine Saturdays and never written. **Fix: build early.** This is where *"before 22 Dec, not on it"* belongs.
+- **Building late** means the artefact does not exist when it is needed. The mock was discussed across nine Saturdays and never written. **Fix: build early.** This is where *"before the date, not on it"* belongs.
 - **Delivering early** means it exists but is not at hand when it is needed. **Fix: deliver near.** The two anchor sheets that landed went out **4 days** (`ANCHORS.md`) and **1 day** (`ANCHORS-DL4H.md`) before their assessments. A 2,245-word T-1 sheet mailed a month out sinks down the thread.
 - **So: `ANCHORS-CV.md` is finished and must NOT be sent before ~21 Dec.** Sending it early is not keenness, it is burying it.
 

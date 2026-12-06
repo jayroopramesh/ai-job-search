@@ -40,3 +40,62 @@ patch "Ledger items"     "$ledger"
 patch "Waiting on you"   "$live"
 patch "Flags open"       "$flags"
 patch "Flags moving"     "$moving"
+
+# --- Day markers: derive, patch, then GUARD -------------------------------
+# Added 2026-12-06 after the Sunday claim check. The six tiles above had been
+# correct in every window since 29 Nov while the PROSE around them sat thirteen
+# days stale: the page carried two different present days (68 and 75), a bank
+# count of 37 against a real 77, and a five-question panel for two assessments
+# that had already happened. Cause: this script existed, ran, reported success,
+# and that was taken as the page being fine. Automating part of a check can
+# retire the whole check. So the script now owns the day markers too, and FAILS
+# LOUDLY on any it could not reach rather than leaving one to rot quietly.
+python3 - "$D" study/SCHEDULE.md <<'PY'
+import re, sys, io, datetime
+d, sched = sys.argv[1], sys.argv[2]
+sc = io.open(sched, encoding='utf-8').read()
+
+m = re.search(r'D1 — campaign start \|\s*\*\*(\d{4}-\d{2}-\d{2})\*\*', sc)
+assert m, 'FATAL: D1 not found in SCHEDULE.md — refusing to guess'
+D1 = datetime.date.fromisoformat(m.group(1))
+
+m = re.search(r'CV assessment\*\*\s*\|\s*\*\*\w+\s+(\d{1,2})\s+(\w+)\*\*', sc)
+assert m, 'FATAL: CV assessment date not found in SCHEDULE.md — refusing to guess'
+MON = dict(Jan=1,Feb=2,Mar=3,Apr=4,May=5,Jun=6,Jul=7,Aug=8,Sep=9,Oct=10,Nov=11,Dec=12)
+exam = datetime.date(D1.year, MON[m.group(2)[:3]], int(m.group(1)))
+
+today = datetime.date.today()
+day   = (today - D1).days + 1
+left  = (exam - today).days
+stamp = today.strftime('%a %-d %b')
+
+s = io.open(d, encoding='utf-8').read()
+before = s
+s = re.sub(r'<b>\d+ days</b>', f'<b>{left} days</b>', s, count=1)
+s = re.sub(r'<span>Day \d+ — CV only · \d+ days to the one assessment left</span><span class="mono">\d+ / 100 days</span>',
+           f'<span>Day {day} — CV only · {left} days to the one assessment left</span><span class="mono">{day} / 100 days</span>', s)
+s = re.sub(r'(<h2>Where things stand · )[^<]*?( · CV only</h2>)', rf'\g<1>{stamp} — Day {day}\g<2>', s)
+s = re.sub(r'(Updated <span class="mono">)\d{4}-\d{2}-\d{2} · Day \d+',
+           rf'\g<1>{today.isoformat()} · Day {day}', s)
+if s != before:
+    io.open(d, 'w', encoding='utf-8').write(s)
+print(f'  {"Day markers":<18} Day {day} · {left} days to {exam} · {stamp}')
+
+# GUARD — anything the patches could not reach
+bad = []
+for n in set(re.findall(r'Day (\d+)', s)):
+    if int(n) not in (1, day):
+        bad.append(f'stale "Day {n}" (today is Day {day})')
+for n in set(re.findall(r'(\d+) / 100 days', s)):
+    if int(n) != day:
+        bad.append(f'stale progress "{n} / 100 days"')
+for iso in set(re.findall(r'(\d{4}-\d{2}-\d{2}) · Day', s)):
+    if iso != today.isoformat():
+        bad.append(f'stale footer date {iso}')
+if bad:
+    print('\n  !! STALE DAY MARKERS THE PATCHES COULD NOT REACH:')
+    for b in bad: print(f'     - {b}')
+    print('  !! Fix them by hand, then run again. A dated panel is rewritten or deleted, never left.\n')
+    sys.exit(1)
+print(f'  {"Staleness guard":<18} clean')
+PY
