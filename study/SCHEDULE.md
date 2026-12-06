@@ -134,6 +134,22 @@ Background work, never urgent, but **it is where the remaining value is**: the f
 
 **A falsifiable guard replaces the ceiling: if the sheet ever exceeds ~1,500 words, something has crept back in — go and find it.** Current: **1,385**.
 
+## 8 Dec re-entry — decided 2026-12-06, so that window executes rather than deliberates
+
+**The posture lifts on 8 Dec** when the 11-24 batch ages out and the live count drops to 3. **Deciding the re-entry now, because a decision made at 07:48 under a prompt is the one that defaults to "post the next three items", which is how the pile was built.**
+
+**Serve exactly one item: `QB-CV-0053`** — the magnitude-versus-phase picture from `03`, figure inline in the email body. Chosen against the whole unlocked pool on four criteria: **a genuine ten-second look · one sharp answer · self-contained, needing no recall of earlier material · and counter-intuitive enough to be worth opening** — *the magnitude panel is the one that looks informative and is the one you could throw away.* The alternatives each fail one: `0075` needs `0074`'s curve, `0067` needs the factorisation, `0068` means reading four diagrams and their axes, `0047` and `0063` are multi-part.
+
+**Ask part (a) only — the forced choice, answerable in one word — and say that the mechanism comes back from me if he answers.** *That inverts the usual direction: he gets something for replying instead of being asked for more.* Part (b) is not dropped (FP-9 is exactly the habit of stopping at the label, so the mechanism must still arrive) — it arrives as the reply rather than as a demand.
+
+**Say plainly in the email:** six questions are outstanding, **nothing is owed**, none will be re-sent, and **one line is a complete answer**.
+
+**Serving rate after release — this is an override of the cap and is logged as one.** The cap would permit five more once the live count drops to 3. **Do not fill it.** Post **at most one item every ~3 days until he answers something**; the cap is a ceiling on the pile, not a target, **and the pile is what silenced the channel in the first place.** *Reason: between 24 and 27 Nov six items went out in four days and not one came back; repeating that pattern faster is not a new experiment.* **Review date: ~20 Dec, when the mock posts** — so this cannot quietly become permanent, which is the failure mode of every hold in this campaign's history.
+
+**Release in full:** if he answers anything, resume normal serving graded against the flags, and this rate limit ends the same day.
+
+**The email body is drafted and committed at `study/outbox/reentry-8dec.md`** — written 6 Dec so Tuesday is one call rather than a composition. *It was first written into the scratchpad, which a restart can clear and which already lost a rendered PDF this week; **a dated deliverable does not live in volatile storage**, so it moved into the repo.* Send with the figure **inline in the body** (`study/figures/qb-cv-0053-magnitude-phase.png`), not as a link or an attachment, and remember the Gmail gotcha above: a file by reference needs `replyToMessageId` plus an explicit `to`, never `replyThreadId`.
+
 ## Mock reservation locks — added 2026-12-06
 
 **The problem.** `mock-03-cv-oral.md` draws its ten items from the bank, and **the bank did not know it.** The constraint lived only inside the mock, whose own protocol spends a paragraph defending its cold set — while a serving window reads the *bank*, where nothing marked those items. **Serving resumes 8 Dec; the risk stops being theoretical then.**
