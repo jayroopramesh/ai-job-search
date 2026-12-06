@@ -134,6 +134,22 @@ Background work, never urgent, but **it is where the remaining value is**: the f
 
 **A falsifiable guard replaces the ceiling: if the sheet ever exceeds ~1,500 words, something has crept back in — go and find it.** Current: **1,385**.
 
+## Mock reservation locks — added 2026-12-06
+
+**The problem.** `mock-03-cv-oral.md` draws its ten items from the bank, and **the bank did not know it.** The constraint lived only inside the mock, whose own protocol spends a paragraph defending its cold set — while a serving window reads the *bank*, where nothing marked those items. **Serving resumes 8 Dec; the risk stops being theoretical then.**
+
+**The fix, both directions.** Each mock item now **cites its source** `*(source: QB-CV-NNNN)*`, and each source carries **🔒 RESERVED** in the bank. Also locked are items that are not sources but **hand over a mock item's answer** — `0066` and `0077` both give away item 3's *"ℱ{d} is near zero exactly where the blur destroyed the signal"*, `0076` points at item 5's source, and `0072` covers the ViT-patching step of item 1. *Two items sharing an answer are one measurement, so the lock has to cover the answer, not just the source.*
+
+**Locked (14 of 77, leaving 63 servable):** sources `0011 0021 0023 0025 0030 0035 0038 0039 0041 0073` · answer-sharers `0066 0072 0076 0077`.
+
+**Check it, never trust it** — every source cited in the mock must be locked in the bank; empty output passes:
+```
+comm -23 <(grep -oE 'source: QB-CV-[0-9]+' study/mocks/mock-03-cv-oral.md | grep -oE '[0-9]+$' | sort -u) \
+         <(grep -oE '^### QB-CV-[0-9]+ · 🔒' study/question-banks/cv.md | grep -oE '[0-9]{4}' | sort -u)
+```
+
+**Release — unconditional, so this is not another hold with no end: the locks come off the moment the mock is posted** (~20 Dec). After he has sat it the items are not merely free, they are the right review material. **If the mock is ever withdrawn unrun, as #1 and #2 were, the locks come off in the same breath.**
+
 ## Artefact states
 
 | Artefact | State |

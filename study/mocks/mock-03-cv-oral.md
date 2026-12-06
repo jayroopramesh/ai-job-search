@@ -38,36 +38,36 @@ Log the total **and the 6-count** separately. *The 6-count is the direct reading
 
 ## The items
 
-**1. One operation, four names.** `03` opens by pointing back: *"From lecture 02: down-sampling leads to aliasing."* Tell the chain across the course in four steps, naming which deck supplies each.
+**1. One operation, four names.** *(source: QB-CV-0021)* `03` opens by pointing back: *"From lecture 02: down-sampling leads to aliasing."* Tell the chain across the course in four steps, naming which deck supplies each.
 *Probe:* Which single step is the one people skip, and what goes wrong when they do?
 
-**2. Find the break.** *(figure sent inline with this mock — `study/figures/qb-cv-0073-attention-align.png`)* An attention alignment matrix from `08`: English source across the top, French target down the side, bright cells = high attention weight. Almost all the bright cells run down the diagonal. **Point at the one place they clearly do not, and say what the model has learned there.**
+**2. Find the break.** *(source: QB-CV-0073)* *(figure sent inline with this mock — `study/figures/qb-cv-0073-attention-align.png`)* An attention alignment matrix from `08`: English source across the top, French target down the side, bright cells = high attention weight. Almost all the bright cells run down the diagonal. **Point at the one place they clearly do not, and say what the model has learned there.**
 *Probe:* What would a model without this mechanism produce at that point?
 
-**3. Where the chain hits its limit.** The degradation model is `g = f ∗ d + n`, with `d` the point spread function. By the theorem, restoration looks like dividing spectra.
+**3. Where the chain hits its limit.** *(source: QB-CV-0025)* The degradation model is `g = f ∗ d + n`, with `d` the point spread function. By the theorem, restoration looks like dividing spectra.
 *Probe:* That is a trap. Say precisely why.
 
-**4. Size or mix.** Bag of Visual Words describes an image by a histogram of visual-word counts, and `05` says outright that this is *"similar to classic text-based retrieval systems."* A heavily-textured photo yields far more keypoints. Under Euclidean distance, what ends up deciding retrieval?
+**4. Size or mix.** *(source: QB-CV-0038)* Bag of Visual Words describes an image by a histogram of visual-word counts, and `05` says outright that this is *"similar to classic text-based retrieval systems."* A heavily-textured photo yields far more keypoints. Under Euclidean distance, what ends up deciding retrieval?
 *Probe:* What does cosine remove from the decision, and why does the vectors' **sparsity** strengthen the argument?
 
-**5. Both verdicts are right.** Colorisation under squared error comes out washed-out, and the deck calls that *inherent ambiguity*. Diffusion trains with what its deck calls a *"simple L2 loss"*. Both are true.
+**5. Both verdicts are right.** *(source: QB-CV-0035)* Colorisation under squared error comes out washed-out, and the deck calls that *inherent ambiguity*. Diffusion trains with what its deck calls a *"simple L2 loss"*. Both are true.
 *Probe:* Resolve it in one sentence that works for both.
 
 — *clock check: you should be around 4 minutes* —
 
-**6. What a metric cannot see.** `11` warns that IoU is *"favourable to large objects."* A model segments a small tumour and scores badly.
+**6. What a metric cannot see.** *(source: QB-CV-0023)* `11` warns that IoU is *"favourable to large objects."* A model segments a small tumour and scores badly.
 *Probe:* Before concluding the model is bad, what else could that score mean — and what does that imply about choosing a metric at all?
 
-**7. Forced or free.** Attention uses a query, a key and a value function. Your slide writes all three as `ℝ^d → ℝ^d`; the original Transformer gives the value its own width.
+**7. Forced or free.** *(source: QB-CV-0011)* Attention uses a query, a key and a value function. Your slide writes all three as `ℝ^d → ℝ^d`; the original Transformer gives the value its own width.
 *Probe:* One of those dimension choices is forced and one is free. Which, and what forces it?
 
-**8. Two routes to the same place.** SIFT edge directions are *equivariant* to rotation, and the next step rotates every patch so its dominant orientation points up.
+**8. Two routes to the same place.** *(source: QB-CV-0039)* SIFT edge directions are *equivariant* to rotation, and the next step rotates every patch so its dominant orientation points up.
 *Probe:* Name the DL4H operation that reaches invariance by the opposite route, and say how the two differ.
 
-**9. Not an alibi.** A model is accused of racial bias; the defence is *"it isn't biased, it just learns from the data."*
+**9. Not an alibi.** *(source: QB-CV-0030)* A model is accused of racial bias; the defence is *"it isn't biased, it just learns from the data."*
 *Probe:* "The data is biased" is a label, not a mechanism. Give the mechanism.
 
-**10. Evidence of a different kind.** Matching takes the lowest descriptor distance and the top N, then runs **geometric verification** against a homography.
+**10. Evidence of a different kind.** *(source: QB-CV-0041)* Matching takes the lowest descriptor distance and the top N, then runs **geometric verification** against a homography.
 *Probe:* Could a better descriptor remove the need for it? Answer yes or no and say why.
 
 ---
