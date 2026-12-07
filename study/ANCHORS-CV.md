@@ -30,7 +30,9 @@
 
 **If they ask how you would show it**, your own deck argues against the easy answer:
 
-> *"Occlusion is black-box; the gradient method is white-box and cheaper but measures a **local, infinitesimal** sensitivity — a pixel can have near-zero gradient and still be indispensable if the score saturated. **ROAR** deletes the top-attributed pixels and **retrains**, or you measure distribution shift rather than attribution — and under it the plain gradient map does **slightly worse than random deletion**. The maps still look like the object, but looking right is not the test: a map that traces the object agrees with **my** prior, and ROAR asks the **model**, which disagrees."*
+> *"Occlusion is black-box; the gradient method is white-box and cheaper but measures a **local, infinitesimal** sensitivity — a pixel can have near-zero gradient and still be indispensable if the score saturated. **ROAR** deletes the top-attributed pixels and **retrains** — the retraining is the point, or you are measuring distribution shift rather than attribution — and under it the plain gradient map does **slightly worse than random deletion**. The maps still look like the object, but looking right is not the test: a map that traces the object agrees with **my** prior, and ROAR asks the **model**, which disagrees."*
+
+**If you remember one thing from this page:** *you are the horse's trainer.* **The accuracy was real and the explanation was wrong.**
 
 ---
 
