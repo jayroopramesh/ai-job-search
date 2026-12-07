@@ -3,26 +3,28 @@
 **Built 2026-11-27 (D72), unattended — 16 days before its own build-by date of 13 Dec, and 25 before the assessment.**
 Target: post self-timed **~20 Dec, before `ANCHORS-CV.md`** (see the correction under Protocol) · Assessment: Fri 25 Dec (**unconfirmed — it is Christmas Day; asked 16 and 20 Nov, no reply, and the course materials contain no document that states it. Please check the date.**) · **Ship-ready: this can go earlier within one window on any new information about the date.**
 
-**Why it exists this early.** Mock #1 was discussed across nine Saturdays and never written; Mocks #1 and #2 were both withdrawn unrun once their assessments passed. The lesson taken was *build early*, and the lesson taken after that was that **building early and delivering early are different decisions** — so this is written now and **held for ~22 Dec**.
+**Why it exists this early.** Mock #1 was discussed across nine Saturdays and never written; Mocks #1 and #2 were both withdrawn unrun once their assessments passed. The lesson taken was *build early*, and the lesson taken after that was that **building early and delivering early are different decisions** — so this is written now and **held** — for ~22 Dec when that was written, **now ~20 Dec**, since the order was reversed on 4 Dec. *(Two target dates sat five lines apart in this file from 4 to 7 Dec: the reorder reached the header and not the paragraph explaining it.)*
 
 ## Protocol
 **10 items · ~8 minutes · cold · timed · scored /100**, each item plus one follow-up probe. Read the clock aloud at item 5. **No arithmetic anywhere** — the oral will not ask for calculation, so neither does this.
 
 **Honour system, stated plainly when posted:** set a timer, look nothing up, short answers, *write "pass" and move on if you blank — that is real information and costs you nothing*, stop at 8 minutes even if unfinished. **Nobody times it but you, so the score is softer evidence than a supervised sitting.** What it keeps: the items are genuinely cold, and it yields a score plus a per-item reading.
 
-**Cold-set discipline.** Avoids every CV item already served: **QB-CV-0007, 0008, 0020, 0029, 0031, 0042** (the unscaled-axis embedding, undefined precision, which-domain-to-convolve, the COMPAS impossibility, Clever Hans, and the horse-heatmap picture). Drawn from the **36 items unserved as of 27 Nov** — *the bank has since grown to 77, so this samples the first half of the material; that is a limit on how representative it is, not on whether it is cold.*
+**Cold-set discipline.** Avoids every CV item already served: **QB-CV-0007, 0008, 0020, 0029, 0031, 0042** (the unscaled-axis embedding, undefined precision, which-domain-to-convolve, the COMPAS impossibility, Clever Hans, and the horse-heatmap picture). Drawn from the **36 items unserved as of 27 Nov** (except item 2, swapped in on 5 Dec from QB-CV-0073, written 2 Dec) — *the bank has since grown to 77, so this samples the first half of the material; that is a limit on how representative it is, not on whether it is cold.*
 
 > **⚠️ Corrected 2026-12-04 — "cold" was checked against the wrong reference set.** The contaminant that matters is not the served list. **It is `ANCHORS-CV.md`**, which teaches **eight of these ten items** (1–3 the aliasing chain and `g = f ∗ d + n`, 4 cosine vs Euclidean, 5 L2 from both sides, 6 IoU's size bias, 7 q/K/V, 9 mechanism-not-label) and which the schedule had delivering **the day before this mock**. Sat in that order, **this measures whether he read the sheet yesterday, not what he knows.**
 >
 > **Fix: the order is reversed — mock first, sheet after.** Test, then teach to the gaps. The per-item reading then also says which parts of the sheet matter most for *him*, before he reads it. **Neither waits on the other:** the sheet goes on its own date whether or not the mock comes back.
 >
 > *Items 8 (equivariance → invariance) and 10 (geometric verification) are the two the sheet no longer covers at all, having been cut from it on 4 Dec — so they are cold in both senses. Keep them.*
+>
+> **[Updated 7 Dec — the correction below it made the count above it wrong.]** The next day's change replaced item 2 with the Bahdanau alignment matrix, which **the sheet does not teach**. So the sheet-taught count is **seven, not eight** — items **1, 3, 4, 5, 6, 7, 9** — and **items 2, 8 and 10** are now the three that are cold in both senses. *The figures above are left as written rather than edited, because they were true on 4 Dec; but note what happened: **a correction block containing a count is not a historical record, it is a live claim**, and this one rotted within twenty-four hours of being written.*
 
 > **Second correction, 2026-12-05 — item 2 replaced by a picture question.** The mock had **no picture item at all**, which is his strongest-evidence format and the one where the artefact carries the question. Lining the ten up also showed **items 1, 2 and 3 were all the aliasing chain** — 30% of the paper on a single through-line. Item 2 was the most mechanical of the three and overlapped both its neighbours, so it was the one to go. **It is now the Bahdanau alignment matrix (QB-CV-0073): a ten-second look with one sharp answer.** *When posting, the image goes **inline in the email body**, never behind a link.*
 
 **One honest caveat about "cold".** Item 9 is a different question from the served QB-CV-0029, but it uses **the same COMPAS case**, so he arrives with the setup already in mind. That is not a flaw — it is closer to how an oral actually runs, where one case carries several questions — but **a pass on item 9 is weaker evidence than a pass on the other nine**, for the same reason two items sharing an answer are one measurement rather than two. Score it, note it, do not count it as an independent reading of FP-9 alongside a Clever Hans pass.
 
-**Every formula below is ✅ verified against the real PDFs** (26–27 Nov), after four of nine attributions turned out to carry a wrong symbol. Nothing here is quoted from the lossy cache.
+**Every formula below is ✅ verified against the real PDFs** (26–27 Nov; item 2 carries no formula and its figure was rendered and read 2 Dec), after four of nine attributions turned out to carry a wrong symbol. Nothing here is quoted from the lossy cache.
 
 ## Scoring — 10 points per item
 | Score | Meaning |
