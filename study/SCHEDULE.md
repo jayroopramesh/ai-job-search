@@ -134,11 +134,37 @@ Background work, never urgent, but **it is where the remaining value is**: the f
 
 **A falsifiable guard replaces the ceiling: if the sheet ever exceeds ~1,500 words, something has crept back in — go and find it.** Current: **1,385**.
 
+## Read-state check, 2026-12-07 — the first hard data about him in seven weeks
+
+**I have asserted "no reply since 17 Oct" in every window for weeks and had never once opened the thread.** Did it today, as a pre-flight for tomorrow's send. Two results, and the second is the important one.
+
+**Confirmed: no reply.** All **17** messages in thread `1a14aafa8148eca4` are campaign sends, their dates matching the log exactly. Last message `1a2238113799f54d` (28 Nov), which is what this file already recorded — that pre-flight passes.
+
+**New, and it changes the premise: the read flags.**
+
+| sent | state |
+|---|---|
+| everything up to **24 Nov** | **read** |
+| **24 Nov** — the first three CV questions | **read and ⭐ STARRED** |
+| **26 Nov** — QB-CV-0020, 0029 | **UNREAD** |
+| **27 Nov** — QB-CV-0042, the picture question | **UNREAD** |
+| **28 Nov** | **UNREAD** |
+
+**What this means, carefully.**
+1. **He is not ignoring this.** He read every message for five weeks and **starred** the one carrying the first CV questions — an act of intent, *come back to this*.
+2. **The picture question was never opened.** The campaign's best instrument, the "ten-second look", **has never actually been tested on him.** It is untested, not failed — and I had been reasoning as though it had been tried and ignored.
+3. **The pile he has actually seen is three, not six.** The posture's framing — *"six unanswered is the wall the cap exists to prevent"* — described a pile only I could see.
+4. **Three consecutive unopened messages at the bottom of a seventeen-deep thread is a delivery signal, not only a content one.** *I cannot distinguish "busy" from "stopped noticing", but the one thing I can change is whether the next message looks like the eighteenth reply in an old chain.*
+
+**So tomorrow's send changes in one respect: it goes as a NEW THREAD, not threaded into `1a14aafa8148eca4`.** Fresh subject that stands alone in an inbox list. *Checked the mechanics rather than assuming: a new message takes `attachments` directly, so the inline figure works without any threading parameter — and the recorded gotcha (`replyToMessageId` + explicit `to`, never `replyThreadId`) applies only to threaded sends with files, so starting fresh removes that constraint instead of fighting it.*
+
+**Pre-computed so tomorrow is one call:** figure `study/figures/qb-cv-0053-magnitude-phase.png`, 599,811 bytes, `sha256:0c0493bf79539bb2ec8c0eb31bbe2d22847b7a23afe945839f8ec5bfe6935b4a`. Attachment content is that digest with the absolute path appended after a second colon; set `inline: true` and reference it as `<img src="cid:att0">` in `htmlBody`.
+
 ## 8 Dec re-entry — decided 2026-12-06, so that window executes rather than deliberates
 
 **The posture lifts on 8 Dec** when the 11-24 batch ages out and the live count drops to 3. **Deciding the re-entry now, because a decision made at 07:48 under a prompt is the one that defaults to "post the next three items", which is how the pile was built.**
 
-**Serve exactly one item: `QB-CV-0053`** — the magnitude-versus-phase picture from `03`, figure inline in the email body. Chosen against the whole unlocked pool on four criteria: **a genuine ten-second look · one sharp answer · self-contained, needing no recall of earlier material · and counter-intuitive enough to be worth opening** — *the magnitude panel is the one that looks informative and is the one you could throw away.* The alternatives each fail one: `0075` needs `0074`'s curve, `0067` needs the factorisation, `0068` means reading four diagrams and their axes, `0047` and `0063` are multi-part.
+**Serve exactly one item: `QB-CV-0053`, in a NEW THREAD** (see the read-state check above — the last three messages in the old thread were never opened) — the magnitude-versus-phase picture from `03`, figure inline in the email body. Chosen against the whole unlocked pool on four criteria: **a genuine ten-second look · one sharp answer · self-contained, needing no recall of earlier material · and counter-intuitive enough to be worth opening** — *the magnitude panel is the one that looks informative and is the one you could throw away.* The alternatives each fail one: `0075` needs `0074`'s curve, `0067` needs the factorisation, `0068` means reading four diagrams and their axes, `0047` and `0063` are multi-part.
 
 **Ask part (a) only — the forced choice, answerable in one word — and say that the mechanism comes back from me if he answers.** *That inverts the usual direction: he gets something for replying instead of being asked for more.* Part (b) is not dropped (FP-9 is exactly the habit of stopping at the label, so the mechanism must still arrive) — it arrives as the reply rather than as a demand.
 

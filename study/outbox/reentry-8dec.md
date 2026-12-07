@@ -1,4 +1,8 @@
 DRAFT email body for 8 Dec — held, not sent. One item, figure inline.
+SEND AS A NEW THREAD (no replyThreadId / replyToMessageId).
+Figure: study/figures/qb-cv-0053-magnitude-phase.png
+  sha256:0c0493bf79539bb2ec8c0eb31bbe2d22847b7a23afe945839f8ec5bfe6935b4a
+  inline: true, referenced as <img src="cid:att0"> in htmlBody.
 
 Subject: One picture, one word
 
@@ -17,11 +21,15 @@ which would you keep — magnitude or phase?
 That's the whole question. Reply with one word and I'll send back
 why, which is the interesting half and the counter-intuitive one.
 
-Where things stand, so you're not guessing: six questions from late
-November are still open. Nothing is owed on any of them, none will be
-re-sent, and they're listed in the dashboard if you ever want one.
-I've not sent anything new since, on purpose — a pile doesn't become
-more answerable by growing.
+Where things stand, so you're not guessing: I sent six questions in
+late November. Nothing is owed on any of them, none will be re-sent,
+and they're all in the dashboard if you ever want one. I stopped
+sending after the 28th on purpose — a pile doesn't get more
+answerable by growing.
+
+This is a new thread rather than a reply, because the old one had got
+long and the last few went by unopened. If that was the problem
+rather than the questions, this should fix it.
 
 Two things are written and waiting for the oral: a one-page anchor
 sheet and a 10-item, 8-minute self-timed mock. The mock goes first,
