@@ -110,7 +110,17 @@ Titles with no body are figures. Render them, **look**, and mine. Dividers and t
 | 06 | ✅ | ✅ **2 Dec — closed** (p18, p33, p39 all rendered, read and mined; 3 items). *p18 looked elementary from its text — "Linearly separable / Not linearly separable" — and was not: the right panel is one class split across both flanks, which makes it a picture of slide 17's two directions. **Rendered before being written off, and the write-off would have been wrong.*** |
 | 02 · 05 · 07 · 11 · 17 · 18 · 20 | ✅ | **outstanding** — PDFs not yet pulled |
 
-Background work, never urgent, but **it is where the remaining value is**: the five unmined decks are worth less than the figures inside the fifteen already "done".
+**⚠️ That judgement inverted on 2026-12-08 — see below.** ~~Background work, never urgent, but it is where the remaining value is: the five unmined decks are worth less than the figures inside the fifteen already "done".~~
+
+## The coverage hole, found 2026-12-08
+
+**Every coverage number this campaign has reported was measured over decks already opened.** *"15 of 20 mined"*, then the figure sweep's per-deck table — both describe the fifteen. **Nothing ever asked what fraction of the lecture series has zero coverage.** The answer was **five decks of twenty**: `01_Introduction`, `12_Videos`, `13_Tracking`, `14_CameraModels`, `15_MVG` — **8,030 words, a quarter of the course, with not one bank item.** *And they are not thin: deck 03 is 864 words and produced ten items; `14_CameraModels` is 1,235 and `01_Introduction` 2,807.*
+
+**The 30 Nov judgement was right then and is wrong now.** It said the unmined five were worth less than the figures inside the mined fifteen — a claim about **marginal item quality**, and true at the time: that sweep produced the Wiener gate, DETR, the blind spot. **But serving now runs at one item per ~3 days against 63 servable items — roughly half a year of material.** *Another figure from deck 04 adds to a pile nobody will reach; the first item from `14` closes a hole nothing else can.* **A judgement about marginal value does not survive the supply changing underneath it.**
+
+**And both deliverables inherit the hole.** `ANCHORS-CV.md` states its coverage in **flags**; `mock-03` draws from the **bank**. Neither is wrong, and **neither would notice if the oral opened on the pinhole model or the fundamental matrix.**
+
+**Closing it, most-examinable first.** `14_CameraModels` **done 8 Dec** — the projection formula, single-view ambiguity, the units of 𝑓. **Remaining: `15_MVG` next** (deck 14's sequel, the epipolar material), **then `12_Videos`, `13_Tracking`, `01_Introduction` last** — a course overview and the likeliest of the five to be low-yield, *but that is a prediction, and the deck-06 p18 lesson says render before writing anything off*.
 
 ## Open on the record (mine, not his)
 

@@ -619,3 +619,32 @@ Six panels. Top row, spatial: **Blurred Image** (potted cacti, visibly soft) · 
 > **(b)** Because "noisy" would mean the signal is still present with noise on top. Here the **amplified noise is orders of magnitude larger than the recovered signal**, so on any fixed display scale the real content is squashed into nothing and you are left with flat grey. **The image is not degraded, it is destroyed** — which is what the quotation marks around *"deblurred"* are doing.
 > **(c)** **The division has turned the spectrum inside out.** `FT(Blurred Image)` is the ordinary natural-image shape — bright at the centre, falling away outward. `FT(deblurred image)` is a **bright regular waffle filling the entire frame**: large amplitude at high frequencies in both directions. ***The energy that should be smallest is now the largest***, because those are precisely the frequencies where the denominator was closest to zero.
 > *Say the two-panel comparison out loud in an oral. "It amplifies noise" is the FP-9 answer; **"the output spectrum is inverted relative to a natural image, because the denominator is near zero exactly where natural images have least energy"** is the one that shows you read the picture.*
+
+### QB-CV-0078 · [OXFORD] · **formula-reading, "which term decides"** · `14_CameraModels` — "Perspective Projection", slide 13 · **✅ VERIFIED 2026-12-08 (`pdftotext`; the cache renders this formula as `ð ð¦ð¦′ \= ð ð¦ð§`)** · not yet asked · **first item ever from this deck**
+The deck's projection, with **𝑓** labelled *focal length*:
+> **𝑦′ = 𝑓 · 𝑦/𝑧**, and in full: **(𝑥, 𝑦, 𝑧) → ( 𝑓·𝑥/𝑧 , 𝑓·𝑦/𝑧 )**, labelled *3D point → 2D point*.
+
+**(a)** Which symbol is doing the work that makes this a **perspective** projection rather than a scaling?
+**(b)** A fixed object recedes: 𝑧 doubles. What happens to its image, and why is that relationship not a straight line?
+**(c)** The map takes three numbers to two. What is lost — and can it be got back?
+> **(a)** **𝑧, and specifically that it is in the denominator.** 𝑓 and the numerator only scale; **dividing by depth is the whole content of perspective.** Remove the division and you have orthographic projection, where distant things do not shrink.
+> **(b)** The image **halves** — it falls off as **1/𝑧**, a hyperbola, not a line. *And that non-linearity is exactly why homogeneous coordinates arrive a few slides later: **division is not a linear operation**, so perspective cannot be written as a matrix multiply on Euclidean coordinates — but it can on homogeneous ones, where the division is deferred to the final de-homogenisation.*
+> **(c)** **Depth.** And **no — not from one image**, which is the next item.
+
+### QB-CV-0079 · [OXFORD] · **picture question — why the course has a multi-view lecture at all** — `study/figures/qb-cv-0079-single-view-ambiguity.png` · `14_CameraModels` — "Single-view ambiguity" slide 6, with slide 15 · **✅ VERIFIED 2026-12-08 (rendered and read)** · not yet asked
+An eye at the optical centre, a ray through the image-plane point **𝒙**, and three red candidates **𝑿?** spaced along that ray — **with the arrow continuing past the third.** Slide 15 states it: *"From a single image, there is an inherent ambiguity about the **scale** of the observed object."*
+**(a)** Say precisely what is ambiguous. *(Not "the 3D position" — be exact.)*
+**(b)** Point at where this is visible in the projection formula.
+**(c)** What does it tell you about why a whole later lecture exists?
+> **(a)** **The position along the ray, and the ray is unbounded** — the figure's arrow keeps going. Every 3D point on the line through the optical centre and **𝒙** lands on the same pixel, so **the image fixes a direction and says nothing whatever about distance along it.** Hence scale and depth are entangled: **a small object nearby and a large one far away are not merely hard to tell apart, they are identical in the image.**
+> **(b)** In **𝑦′ = 𝑓·𝑦/𝑧** only the **ratio 𝑦/𝑧** appears. Multiply 𝑦 and 𝑧 by the same factor and 𝑦′ does not move. ***The ambiguity is not a quirk of pinhole cameras — it is sitting in the formula.***
+> **(c)** Because **a single view is a measurement that cannot see scale**, and no better camera, lens or descriptor fixes a thing the measurement does not encode. The remedy is **a second view from somewhere else — evidence of a different kind.** *Same shape as the metric family (choose by what it cannot see) and as geometric verification in `05` (a global constraint, not a better descriptor). Three different lectures, one move.*
+
+### QB-CV-0080 · [OXFORD] · **the deck asks its own exam question** · `14_CameraModels` — "Intrinsic parameters: Principal point" slide 34, "Scaling factors" slide 35 · **✅ VERIFIED 2026-12-08** · not yet asked
+Slide 34 poses it outright: ***"What are the units of the focal length 𝑓 and principal point coordinates (𝑝𝑥, 𝑝𝑦)?"*** — and answers *"Same as world units – likely metric units"*, then asks what units we want for image coordinates (*"Pixel units"*) and concludes *"thus, we need to introduce scaling factors."* Slide 35 supplies them: **𝑚𝑥 pixels/m horizontally, 𝑚𝑦 pixels/m vertically.**
+**(a)** Answer the deck's question, and say why those units are the natural ones.
+**(b)** What exactly do 𝑚𝑥 and 𝑚𝑦 convert, and what do the entries of **𝑲** become?
+**(c)** **Why two scaling factors and not one?** This is the part worth having ready.
+> **(a)** **Metres** — world units. 𝑓 is a physical distance from the optical centre to the image plane, and the principal point is a physical offset across the sensor. *They are lengths on a piece of hardware, so of course they are in metres.*
+> **(b)** **Metres → pixels**, at 𝑚 pixels per metre. The calibration matrix in metric units becomes one in pixel units: **𝛼 = 𝑚·𝑓** and **𝛽 = 𝑚·𝑝**, separately in each direction. *Hence the familiar "focal length in pixels" is not a focal length at all — it is 𝑓 times a sensor property.*
+> **(c)** **Because pixels need not be square.** If the sensor's horizontal and vertical element spacing differ then 𝑚𝑥 ≠ 𝑚𝑦, and you get **two different focal lengths in pixels** from one physical lens. ***Quoting a single "focal length in pixels" quietly assumes square pixels*** — and naming that assumption unprompted is exactly the move that separates knowing the pinhole model from understanding what 𝑲 contains.
