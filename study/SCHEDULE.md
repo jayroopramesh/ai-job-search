@@ -120,7 +120,7 @@ Titles with no body are figures. Render them, **look**, and mine. Dividers and t
 
 **And both deliverables inherit the hole.** `ANCHORS-CV.md` states its coverage in **flags**; `mock-03` draws from the **bank**. Neither is wrong, and **neither would notice if the oral opened on the pinhole model or the fundamental matrix.**
 
-**Closing it, most-examinable first.** `14_CameraModels` **done 8 Dec** — the projection formula, single-view ambiguity, the units of 𝑓. **Remaining: `15_MVG` next** (deck 14's sequel, the epipolar material), **then `12_Videos`, `13_Tracking`, `01_Introduction` last** — a course overview and the likeliest of the five to be low-yield, *but that is a prediction, and the deck-06 p18 lesson says render before writing anything off*.
+**Closing it, most-examinable first.** `14_CameraModels` **done 8 Dec** — the projection formula, single-view ambiguity, the units of 𝑓. `15_MVG` **done 8 Dec** — the epipolar constraint's necessary-not-sufficient caveat, and E vs F with the degrees-of-freedom count. **Remaining: `12_Videos`, `13_Tracking`, `01_Introduction` last** — a course overview and the likeliest of the five to be low-yield, *but that is a prediction, and the deck-06 p18 lesson says render before writing anything off*.
 
 ## Open on the record (mine, not his)
 
@@ -169,6 +169,16 @@ Titles with no body are figures. Render them, **look**, and mine. Dividers and t
 **So tomorrow's send changes in one respect: it goes as a NEW THREAD, not threaded into `1a14aafa8148eca4`.** Fresh subject that stands alone in an inbox list. *Checked the mechanics rather than assuming: a new message takes `attachments` directly, so the inline figure works without any threading parameter — and the recorded gotcha (`replyToMessageId` + explicit `to`, never `replyThreadId`) applies only to threaded sends with files, so starting fresh removes that constraint instead of fighting it.*
 
 **Pre-computed so tomorrow is one call:** figure `study/figures/qb-cv-0053-magnitude-phase.png`, 599,811 bytes, `sha256:0c0493bf79539bb2ec8c0eb31bbe2d22847b7a23afe945839f8ec5bfe6935b4a`. Attachment content is that digest with the absolute path appended after a second colon; set `inline: true` and reference it as `<img src="cid:att0">` in `htmlBody`.
+
+## Re-entry signal, 2026-12-08 evening
+
+**`QB-CV-0053` went out at 06:49 in a new thread (`1a2546a6424d0e0b`). Checked twelve hours later, at a time fixed in advance at midday so it would be a check and not an itch.**
+
+**One message in the thread — so no reply — and it carries no `UNREAD` label.** *That is worth something precisely because it is comparable: the 26, 27 and 28 Nov messages are self-sends in the same mailbox under the same mechanism, and they have held `UNREAD` for eleven days. This one lost it within twelve hours.*
+
+**Read it as evidence, not proof.** I cannot separate "he opened it" from "some other action cleared the flag", and one observation is one observation. **But it is the first movement in that mailbox since 24 Nov, and it is consistent with the new-thread change being the thing that mattered.**
+
+**Nothing changes as a result. Opened is not answered**, and the rate limit exists so that a flicker of engagement does not become a reason to rebuild the pile. **Next item still not before ~11 Dec.** *If this had arrived as a reply the plan would change; it did not.*
 
 ## 8 Dec re-entry — decided 2026-12-06, so that window executes rather than deliberates
 
