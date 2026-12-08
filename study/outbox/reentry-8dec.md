@@ -1,4 +1,7 @@
-DRAFT email body for 8 Dec — held, not sent. One item, figure inline.
+SENT 2026-12-08 (S1 window) — new thread 1a2546a6424d0e0b, message 1a2546a6424d0e0b.
+Kept as the record of what went out.
+
+(was: DRAFT email body for 8 Dec.) One item, figure inline.
 SEND AS A NEW THREAD (no replyThreadId / replyToMessageId).
 Figure: study/figures/qb-cv-0053-magnitude-phase.png
   sha256:0c0493bf79539bb2ec8c0eb31bbe2d22847b7a23afe945839f8ec5bfe6935b4a

@@ -162,7 +162,7 @@ Background work, never urgent, but **it is where the remaining value is**: the f
 
 ## 8 Dec re-entry — decided 2026-12-06, so that window executes rather than deliberates
 
-**The posture lifts on 8 Dec** when the 11-24 batch ages out and the live count drops to 3. **Deciding the re-entry now, because a decision made at 07:48 under a prompt is the one that defaults to "post the next three items", which is how the pile was built.**
+**The posture lifted on 8 Dec** on its unconditional date. *(Not on the drain: the 11-24 batch is 14 days old on the 8th and the rule needs **more than** 14, so it drains on the 9th. Live was 6 at send time, 7 after.)* **Deciding the re-entry now, because a decision made at 07:48 under a prompt is the one that defaults to "post the next three items", which is how the pile was built.**
 
 **Serve exactly one item: `QB-CV-0053`, in a NEW THREAD** (see the read-state check above — the last three messages in the old thread were never opened) — the magnitude-versus-phase picture from `03`, figure inline in the email body. Chosen against the whole unlocked pool on four criteria: **a genuine ten-second look · one sharp answer · self-contained, needing no recall of earlier material · and counter-intuitive enough to be worth opening** — *the magnitude panel is the one that looks informative and is the one you could throw away.* The alternatives each fail one: `0075` needs `0074`'s curve, `0067` needs the factorisation, `0068` means reading four diagrams and their axes, `0047` and `0063` are multi-part.
 
@@ -215,6 +215,10 @@ comm -23 <(grep -oE 'source: QB-CV-[0-9]+' study/mocks/mock-03-cv-oral.md | grep
   1. **He answers anything.** Then serve normally again, graded against the flags.
   2. **The pile drains to ≤3** by the 14-day rule — the 11-24 batch of three ages out on **8 Dec**, so this lifts on its own then even in total silence.
   3. **A dated delivery comes due** — `mock-03-cv-oral.md` **~20 Dec**, then `ANCHORS-CV.md` **~21 Dec** (order reversed 4 Dec; see the mock's row). These go regardless; they are not questions and not subject to this.
+
+  **✅ RELEASED 2026-12-08 — QB-CV-0053 sent, new thread `1a2546a6424d0e0b`.**
+
+  *And the release exposed an off-by-one in this very paragraph.* It said the 11-24 batch **"ages out on 8 Dec"**, so condition 2 would be met today. **Derived instead of quoted, as the prompt insists: on 8 Dec those three are exactly 14 days old, and the rule is *unanswered **more than** 14 days stops counting* — so live was 6, not 3, and they drain tomorrow.** Condition 2 was **not** met. *What released the posture was the unconditional date, doing exactly the job it was written for.* **Had I quoted this file I would have logged "live=3" and been wrong.**
 
   **Unconditional release: 8 Dec**, per the rule that a conditional hold whose condition may never occur is a permanent hold in disguise. *(A freeze declared 14 Nov ran "until after the debrief" and the debrief never came.)*
 
