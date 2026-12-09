@@ -120,7 +120,15 @@ Titles with no body are figures. Render them, **look**, and mine. Dividers and t
 
 **And both deliverables inherit the hole.** `ANCHORS-CV.md` states its coverage in **flags**; `mock-03` draws from the **bank**. Neither is wrong, and **neither would notice if the oral opened on the pinhole model or the fundamental matrix.**
 
-**Closing it, most-examinable first.** `14_CameraModels` **done 8 Dec** — the projection formula, single-view ambiguity, the units of 𝑓. `15_MVG` **done 8 Dec** — the epipolar constraint's necessary-not-sufficient caveat, and E vs F with the degrees-of-freedom count. `12_Videos` **done 9 Dec** — the aliasing chain's fifth appearance (the lecturer calls the ideas *"familiar"* himself) and factorised attention's complexity. `13_Tracking` **done 9 Dec** — the aperture problem read off the motion constraint equation, and the lecturer's own correspondence synthesis. **Remaining: `01_Introduction` only** — a course overview and the likeliest of the five to be low-yield, *but that is a prediction, and the deck-06 p18 lesson says render before writing anything off*.
+**Closing it, most-examinable first.** `14_CameraModels` **done 8 Dec** — the projection formula, single-view ambiguity, the units of 𝑓. `15_MVG` **done 8 Dec** — the epipolar constraint's necessary-not-sufficient caveat, and E vs F with the degrees-of-freedom count. `12_Videos` **done 9 Dec** — the aliasing chain's fifth appearance (the lecturer calls the ideas *"familiar"* himself) and factorised attention's complexity. `13_Tracking` **done 9 Dec**. **`01_Introduction` done 9 Dec — and my prediction about it was badly wrong.**
+
+**✅ CLOSED 2026-12-09. All 20 decks have items.** Check it rather than trust this sentence — empty output passes:
+```
+comm -23 <(ls study/cache/cv/ | sed 's/\..*$//' | sort -u) \
+         <(grep -oE '`[0-9]{2}_[A-Za-z]+`' study/question-banks/cv.md | tr -d '`' | sort -u)
+```
+
+**The last deck was the one I had written off.** This file predicted `01_Introduction` would be *"a course overview, the one of the five likely to be genuinely low-yield"* — hedged with *"but that is a prediction, and the deck-06 p18 lesson says render before writing it off."* **It is 77 slides, the largest deck in the course, and not an overview at all:** a full technical history carrying **the rendering equation and the BRDF — the only physics-of-light content anywhere in the bank** — plus NeRF, Gaussian splatting, shape-from-shading, intrinsic images, photometric stereo, structure-from-motion and ICP. *Second time that rule has caught a wrong write-off; the first cost one slide, this one would have cost seventy-seven.* — a course overview and the likeliest of the five to be low-yield, *but that is a prediction, and the deck-06 p18 lesson says render before writing anything off*.
 
 ## Open on the record (mine, not his)
 
