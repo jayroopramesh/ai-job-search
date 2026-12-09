@@ -120,7 +120,7 @@ Titles with no body are figures. Render them, **look**, and mine. Dividers and t
 
 **And both deliverables inherit the hole.** `ANCHORS-CV.md` states its coverage in **flags**; `mock-03` draws from the **bank**. Neither is wrong, and **neither would notice if the oral opened on the pinhole model or the fundamental matrix.**
 
-**Closing it, most-examinable first.** `14_CameraModels` **done 8 Dec** — the projection formula, single-view ambiguity, the units of 𝑓. `15_MVG` **done 8 Dec** — the epipolar constraint's necessary-not-sufficient caveat, and E vs F with the degrees-of-freedom count. **Remaining: `12_Videos`, `13_Tracking`, `01_Introduction` last** — a course overview and the likeliest of the five to be low-yield, *but that is a prediction, and the deck-06 p18 lesson says render before writing anything off*.
+**Closing it, most-examinable first.** `14_CameraModels` **done 8 Dec** — the projection formula, single-view ambiguity, the units of 𝑓. `15_MVG` **done 8 Dec** — the epipolar constraint's necessary-not-sufficient caveat, and E vs F with the degrees-of-freedom count. `12_Videos` **done 9 Dec** — the aliasing chain's fifth appearance (the lecturer calls the ideas *"familiar"* himself) and factorised attention's complexity. **Remaining: `13_Tracking`, then `01_Introduction` last** — a course overview and the likeliest of the five to be low-yield, *but that is a prediction, and the deck-06 p18 lesson says render before writing anything off*.
 
 ## Open on the record (mine, not his)
 
@@ -195,6 +195,14 @@ Titles with no body are figures. Render them, **look**, and mine. Dividers and t
 **Release in full:** if he answers anything, resume normal serving graded against the flags, and this rate limit ends the same day.
 
 **The email body is drafted and committed at `study/outbox/reentry-8dec.md`** — written 6 Dec so Tuesday is one call rather than a composition. *It was first written into the scratchpad, which a restart can clear and which already lost a rendered PDF this week; **a dated deliverable does not live in volatile storage**, so it moved into the repo.* Send with the figure **inline in the body** (`study/figures/qb-cv-0053-magnitude-phase.png`), not as a link or an attachment, and remember the Gmail gotcha above: a file by reference needs `replyToMessageId` plus an explicit `to`, never `replyThreadId`.
+
+## The "Waiting on you" tile is only as fresh as the last window that bothered — 2026-12-09
+
+**`refresh-tiles.sh` derives five of its six tiles from source** — it counts log rows, greps the question banks. **"Waiting on you" is the exception: it reads a number a human typed into `student_progress.md`.** Today it said **7** while the live queue derived to **4**, because the 11-24 batch aged out this morning and nothing recomputes that automatically.
+
+*The script's own header says "a tile you bump by hand is the same fault with a nicer font". **This tile is bumped by hand one level down**, which is the same fault wearing the script as a disguise.*
+
+**Not fixed properly today, and the reason is honest:** the posting dates live in English inside the ledger sentence, so deriving the live count needs them held as data, which is a change to how the ledger is written rather than a change to the script. **Corrected to 4 by hand and flagged here.** *Until it is derived, the live count must be recomputed from posting dates every window — which the prompts already say, and which is the only reason this was caught.*
 
 ## Mock reservation locks — added 2026-12-06
 
