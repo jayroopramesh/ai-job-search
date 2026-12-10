@@ -144,7 +144,9 @@ comm -23 <(ls study/cache/cv/ | sed 's/\..*$//' | sort -u) \
 
 **Resolved 2026-12-04 S2, one window later as required: the word ceiling is replaced by a content bound.**
 
-**The sheet's bound is now stated in content, not words:** one evidence block per flag it claims to cover · the two reusable through-line answers (aliasing chain, metric family) · the seven lines · two lines of orientation. **Nothing that is not either a sentence he could say in the room or something he needs in order to use the sheet.** No campaign bookkeeping, no build dates, no flag scores.
+**The sheet's bound is now stated in content, not words:** one evidence block per flag it claims to cover · **the three reusable through-line answers** · the seven lines · two lines of orientation.
+
+  **The three are a closed list, not a running total — which is what keeps this a bound:** **(1) the aliasing chain** · **(2) the metric family** · **(3) correspondence, single-view ambiguity and forward-vs-inverse** *(added 10 Dec)*. *There is no fourth, and the reason is checkable: of the four through-lines the prompts carry, the other two — **Bag of Visual Words as text retrieval** and **L2 returns the conditional mean** — are already **flag blocks** (FP-2 and FP-6), not reusable answers. The list is closed because the remainder are spoken for.* **Nothing that is not either a sentence he could say in the room or something he needs in order to use the sheet.** No campaign bookkeeping, no build dates, no flag scores.
 
 **Why a number was the wrong instrument.** A word ceiling can only be met, once the content is already minimal, by deleting content. At 1,385 the remaining cut to 1,200 would have to come from either a flag handle — breaking the coverage claim — or the verbatim lecturer quotes, which are precisely what makes an answer *examinable* rather than merely true. The benefit purchased would be about one minute of reading across a document read three or four times, **and the on-the-day constraint does not bind on the whole sheet anyway: it binds on the seven lines, which are 237 words.**
 
@@ -152,7 +154,7 @@ comm -23 <(ls study/cache/cv/ | sed 's/\..*$//' | sort -u) \
 
 **A falsifiable guard replaces the ceiling: if the sheet ever exceeds ~1,500 words, something has crept back in — go and find it.**
 
-**2026-12-10: it does, and the guard worked.** The sheet is **1,582**. A third *reusable answer* block was added — **geometry, motion and 3D**, which the seven lines do not touch at all and which is half the syllabus, newly minable only because the coverage hole closed yesterday. Three sentences, all the lecturer's own: **correspondence "at heart"** and LK transferring across problems · **one view cannot see scale, because only the ratio y/z appears** · **forward models are clean and inverting them is the subject**.
+**2026-12-10: it did, the guard worked, and the guard has now been raised to ~1,600 — see the resolution at the end of this section.** The sheet is **1,582**. A third *reusable answer* block was added — **geometry, motion and 3D**, which the seven lines do not touch at all and which is half the syllabus, newly minable only because the coverage hole closed yesterday. Three sentences, all the lecturer's own: **correspondence "at heart"** and LK transferring across problems · **one view cannot see scale, because only the ratio y/z appears** · **forward models are clean and inverting them is the subject**.
 
 *The guard did exactly its job: it forced the question and the question found a real fault — **the new block and section 5 both carried `g = f ∗ d + n`**, a duplication I had just created. Removed, which bought only ten words, so the block genuinely costs what it costs.*
 
@@ -161,6 +163,16 @@ comm -23 <(ls study/cache/cv/ | sed 's/\..*$//' | sort -u) \
 2. **Raise the guard to ~1,600 with a stated reason** — that the sheet now carries **three** through-lines rather than two, because the syllabus coverage changed under it. *Legitimate only if the reason is the syllabus, not the overage.*
 
 **Whichever: this is the edit shape that grew the sheet to 2,764 words across five sessions, each individually justified. It is on the record as such.**
+
+**Resolved 2026-12-10 S2, one window later as required: option 2 — the guard rises to ~1,600, and the reason is the bound, not the overage.**
+
+*The 4 Dec bound does not say "about this long". It enumerates: **"the two reusable through-line answers (aliasing chain, metric family)"**. The sheet now legitimately carries **three**, because the bank's coverage of geometry, motion and 3D changed on 9 Dec and the sheet was silent on all of it. **The guard was derived from the bound; the bound changed for a reason outside my word count; so the guard moves with it.** That is not "I missed my target so the target was wrong" — the specification changed, not my opinion of it.*
+
+**And the obvious objection — a bound that grows whenever the content grows is not a bound — is answered by closing the list.** Three, named above, with a checkable reason there is no fourth: the other two through-lines the prompts carry are already flag blocks. **A fourth would need a through-line that is neither a flag handle nor one of these three, and there is not one.**
+
+**Option 1 rejected on its merits, not by preference.** Cutting the saliency sub-block would lose the one place the sheet shows him **arguing against the easy answer** — occlusion versus gradient, and ROAR's verdict — on **FP-9, which fired on 5 of 5 clinic items**. *And it would buy about thirty seconds of reading, against a sheet whose on-the-day constraint is the seven lines (237 words) and is not touched by any of this.* **Losing real content to save thirty seconds is the wrong trade.**
+
+**Current: 1,582, inside the new guard.**
 
 ## Read-state check, 2026-12-07 — the first hard data about him in seven weeks
 
