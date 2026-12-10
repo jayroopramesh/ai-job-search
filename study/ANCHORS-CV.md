@@ -93,6 +93,16 @@ Accuracy → precision/recall → Dice → IoU → FID. **Each exists because th
 
 ---
 
+## The half the seven lines do not touch — geometry, motion, 3D *(reusable answer, not a flag)*
+
+**If the oral opens on cameras, stereo, flow or tracking, three sentences cover it — all three the lecturer's own.**
+
+> **It is all correspondence.** `13` closes by saying most of the subject is correspondence *"at heart"* — flow, stereo, tracking, retrieval, multi-view. ***Find the same thing, seen twice.*** And the algorithms transfer: Lucas–Kanade went flow → templates → richer warps → learned features, so **LK is an alignment method that optical flow happened to need first.**
+> **One view cannot see scale.** In `14`'s projection **y′ = f·y/z only the ratio y/z appears**, so scaling object and distance together changes nothing in the image. The fix is not a better camera — **it is a second view.**
+> **Forward models are clean; inverting them is the subject.** `01`'s rendering equation is exact going forwards and ill-posed going back — **the same shape as the blur in 5 above.** *Graphics does scene → image; vision does the other direction.*
+
+---
+
 ## Three more, briefly — **FP-1, FP-5, FP-7**
 
 **Unscaled features — FP-1.** `06`'s toy embedding counts blue and green pixels — shared scale — *until one axis becomes image width.* Then its squared difference dominates `(x₁−y₁)² + (x₂−y₂)²` and size decides the neighbour. **You already said this unprompted in IntroML** — *"income decides, it's several magnitudes higher, age gets drowned out"* — reuse it, do not re-derive it.

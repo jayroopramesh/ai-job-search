@@ -150,7 +150,17 @@ comm -23 <(ls study/cache/cv/ | sed 's/\..*$//' | sort -u) \
 
 **Stated plainly, because I am the one who missed the target:** I cannot fully rule out that this is motivated reasoning. Two things argue against it. The deferral was real — the decision was made in a different window from the miss. And **the new rule is stricter where it matters**: it requires every block to be sayable and every coverage claim to be checkable, which is how, in this same window, it caught that my own cut had stripped the FP tags out of the body while leaving `Covered: FP-9/1/2/4/5/6/7` standing in the header. *The reader could no longer check the claim.* Every section is now tagged with the flag it carries, and the claim verifies: claimed FP-9/1/2/4/5/6/7, tagged in body FP-1, 2, 4, 5, 6, 7, 9.
 
-**A falsifiable guard replaces the ceiling: if the sheet ever exceeds ~1,500 words, something has crept back in — go and find it.** Current: **1,385**.
+**A falsifiable guard replaces the ceiling: if the sheet ever exceeds ~1,500 words, something has crept back in — go and find it.**
+
+**2026-12-10: it does, and the guard worked.** The sheet is **1,582**. A third *reusable answer* block was added — **geometry, motion and 3D**, which the seven lines do not touch at all and which is half the syllabus, newly minable only because the coverage hole closed yesterday. Three sentences, all the lecturer's own: **correspondence "at heart"** and LK transferring across problems · **one view cannot see scale, because only the ratio y/z appears** · **forward models are clean and inverting them is the subject**.
+
+*The guard did exactly its job: it forced the question and the question found a real fault — **the new block and section 5 both carried `g = f ∗ d + n`**, a duplication I had just created. Removed, which bought only ten words, so the block genuinely costs what it costs.*
+
+**Not resolved in the window that caused it**, per the 4 Dec precedent — *"I missed my target so the target was wrong" is indistinguishable from motivated reasoning when said by the one who missed.* **Two candidates for the next window, and it must pick one or explicitly raise the guard with a reason:**
+1. **Cut the saliency sub-block in section 1–2** (occlusion / gradient / ROAR, ~90 words). It answers *"how would you show it"* — a follow-up that may never be asked — inside the sheet's largest block. **But it survived the 4 Dec cut on a considered judgement, so removing it now is trading an old decision for a new one.**
+2. **Raise the guard to ~1,600 with a stated reason** — that the sheet now carries **three** through-lines rather than two, because the syllabus coverage changed under it. *Legitimate only if the reason is the syllabus, not the overage.*
+
+**Whichever: this is the edit shape that grew the sheet to 2,764 words across five sessions, each individually justified. It is on the record as such.**
 
 ## Read-state check, 2026-12-07 — the first hard data about him in seven weeks
 
