@@ -81,6 +81,26 @@ if s != before:
     io.open(d, 'w', encoding='utf-8').write(s)
 print(f'  {"Day markers":<18} Day {day} · {left} days to {exam} · {stamp}')
 
+# RELATIVE TIME — "(N days ago" after a done-assessment date.
+# These rotted silently for ~17 days while every absolute marker stayed green:
+# the guard below only ever knew about "Day N". A phrase that ages is a marker.
+MONTHS = {m: i + 1 for i, m in enumerate(
+    ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'])}
+
+def _ago(m):
+    d = datetime.date(today.year, MONTHS[m.group(3)], int(m.group(2)))
+    if d > today:                      # a date later in the year is last year's
+        d = datetime.date(today.year - 1, d.month, d.day)
+    return f'{m.group(1)}{(today - d).days} days ago'
+
+before_rel = s2 = s
+s2 = re.sub(r'(<b class="mono">\w{3} (\d{1,2}) (\w{3})</b> · <b>done</b> <span style="opacity:\.6">\()\d+ days ago',
+            _ago, s2)
+if s2 != before_rel:
+    io.open(d, 'w', encoding='utf-8').write(s2)
+s = s2
+print(f'  {"Relative markers":<18} re-derived from the dates beside them')
+
 # GUARD — anything the patches could not reach
 bad = []
 for n in set(re.findall(r'Day (\d+)', s)):
@@ -92,6 +112,8 @@ for n in set(re.findall(r'(\d+) / 100 days', s)):
 for iso in set(re.findall(r'(\d{4}-\d{2}-\d{2}) · Day', s)):
     if iso != today.isoformat():
         bad.append(f'stale footer date {iso}')
+for phr in set(re.findall(r'\b(?:five|four|three|two|six|seven|eight|nine|ten)\s+weeks?\s+(?:out|away|from)', s)):
+    bad.append(f'hand-written relative span "{phr}" — spell it as a date or a derived number')
 if bad:
     print('\n  !! STALE DAY MARKERS THE PATCHES COULD NOT REACH:')
     for b in bad: print(f'     - {b}')

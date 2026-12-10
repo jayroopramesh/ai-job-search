@@ -226,6 +226,30 @@ comm -23 <(ls study/cache/cv/ | sed 's/\..*$//' | sort -u) \
 
 **The email body is drafted and committed at `study/outbox/reentry-8dec.md`** — written 6 Dec so Tuesday is one call rather than a composition. *It was first written into the scratchpad, which a restart can clear and which already lost a rendered PDF this week; **a dated deliverable does not live in volatile storage**, so it moved into the repo.* Send with the figure **inline in the body** (`study/figures/qb-cv-0053-magnitude-phase.png`), not as a link or an attachment, and remember the Gmail gotcha above: a file by reference needs `replyToMessageId` plus an explicit `to`, never `replyThreadId`.
 
+## 11 Dec follow-on — decided 2026-12-10 (D85, S3), so that window executes rather than deliberates
+
+**Checked thread `1a2546a6424d0e0b` at the end of D85: still `messageCount: 1`. No reply — 54 days.** The 8 Dec message again carries **no `UNREAD`**, consistent with the twelve-hour check. *Same caveat as then: opened is evidence, not proof, and one mailbox flag is not a student.*
+
+**Send on 11 Dec: the answer to `QB-CV-0053` part (b), plus `QB-CV-0052` part (b) as the single follow-on.** Threaded reply into `1a2546a6424d0e0b`, **no attachment** — the figure is three messages up and is referenced in words. *That drops the inline-image step, which is the only mechanism in this campaign that has failed twice.* Body drafted and committed at **`study/outbox/followon-11dec.md`**.
+
+**On sending (b) unprompted, which breaks a conditional I set three days ago.** The 8 Dec email said the mechanism comes back *if he answers*. It was written to invert the usual direction — he gets something for replying rather than being asked for more. **He did not reply, and the conditional is being broken deliberately rather than quietly.** *Held to, it means he received a question on 8 December and never receives its answer; the nudge was never worth more than the content it was withholding, and the exam is close enough that the answer decays.* **The email says this in its first two lines rather than pretending the condition was met.** The one real cost — teaching the channel that answers arrive regardless — is accepted, because the measured failure here is **the pile**, and an answer is the one email that adds nothing to it.
+
+**Why `0052` (b) and not `0054`, `0051`, or `0052` entire.** It threads off what he already has: **0053's magnitude panel visibly carries a cross**, and 28–29 is the deck's own rule for reading exactly that. It is **one line to answer**, a forced-choice direction — the shape that catches FP-5 — and the deck flags its own answer with exclamation marks. *`0054` is two "why" paragraphs, heavier than the item it follows; `0051` is the same shape but connects to nothing he is holding; `0052` (a) — centre-packed spectrum means a smooth image — is the duller half, and the item's own note says the direction-of-variation phrase **is** the item.*
+
+**Checked and rejected: building the follow-on around *why* the cross is there.** It was the obvious question from the figure. **The honest answer is the DFT's wrap-around boundary discontinuity, and deck `03` never teaches it** — asking it would have breached *"only the information in the Drive folder"* while looking like close reading. **The cross stays a bridge, not a question.** *Caught by rendering the figure before writing the question rather than after.*
+
+**Live count on 11 Dec derives to 2**, not 4: `0020`/`0029` (26 Nov) pass 14 days tomorrow and age out; `0042` (27 Nov) is at exactly 14 and drains on the 12th; `0053` is 3 days old. **Recompute, never quote — this is the line the off-by-one lived in.**
+
+**The rate limit is unchanged and this send is on its cadence, not an exception to it:** 0053 on the 8th, one item on the 11th, ~3 days. **Review still ~20 Dec with the mock.**
+
+## A phrase that ages is a marker, and the guard did not know it — 2026-12-10
+
+**Three days after the day-marker guard was written and failure-tested, the dashboard was stale again** — in the one class of marker it could not see. Six tiles green, `Day 85` correct, footer date correct, and meanwhile: **AUS "7 days ago" (24) · DL4H "3 days ago" (20) · "CV is five weeks out" (15 days) · "no new questions are going out at the moment" and "that hold lifts by itself on 8 Dec"** — *future tense about a thing that had already happened, with `QB-CV-0053` sent two days before.* **The top card was frozen around 23 Nov.**
+
+**The guard checked `Day N`, `N / 100 days` and the footer ISO date — all absolute.** *A relative phrase ages without changing, so nothing that compares it to today existed; the page could sit indefinitely at "7 days ago" while every check passed.* **This is the 7 Dec lesson recurring one level down: the green lines were again taken as evidence the page was fine, and this time I had written the lines myself.**
+
+**Fixed at both levels, because a guard that only complains leaves the work undone.** `(N days ago` beside a dated assessment is now **derived** from that date. A hand-written span — *"five weeks out"*, *"three weeks away"* — is **caught and exits 1**, because there is no honest way to derive prose. **Failure-tested to the same standard as the first guard:** rotted `7 days ago` → silently re-derived to 24 · planted *"three weeks away"* → exit 1 · after reverting, **byte-identical**. *It also caught my own first repair, "about two weeks out", which was the same rotting shape in new paint — the guard earning its place within a minute of existing.*
+
 ## The "Waiting on you" tile is only as fresh as the last window that bothered — 2026-12-09
 
 **`refresh-tiles.sh` derives five of its six tiles from source** — it counts log rows, greps the question banks. **"Waiting on you" is the exception: it reads a number a human typed into `student_progress.md`.** Today it said **7** while the live queue derived to **4**, because the 11-24 batch aged out this morning and nothing recomputes that automatically.
