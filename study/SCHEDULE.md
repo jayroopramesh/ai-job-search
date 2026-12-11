@@ -174,6 +174,24 @@ comm -23 <(ls study/cache/cv/ | sed 's/\..*$//' | sort -u) \
 
 **Current: 1,582, inside the new guard.**
 
+## Mock item 9 was aimed at the wrong argument — 2026-12-11 (D86, S2)
+
+**The day's email was spent in S1, so no serving. Used the window on the mock's sources instead, nine days before it posts.** Of its ten, **six carried no verification marker**, and five of those quote a deck in italics. **All ten now verified against the PDFs.**
+
+**Five came back clean** (`0021` deck 03 slide 3 · `0023` deck 11 slide 5 · `0038` deck 05 slide 50 · `0039` slides 42–43 · `0041` slide 44) with two small repairs: `0038`'s quote had dropped **"(and a large dataset)"** — a condition on the claim, elided inside quotation marks — and `0041` had *"e.g. a homography"* against the deck's *"e.g. homography"*.
+
+**`0038` (c) was a scoring hazard.** It asks what the sparsity remark adds, and wanted an **evidential** answer (two images sharing a zero is not evidence they are alike). **The deck's very next bullet gives its own reason, and it is efficiency** — *"Sparse vectors can be stored and compared efficiently."* *He reads the slide, answers "efficiency", and is marked wrong against me.* Now takes the deck's answer first and mine as the addition, with both marked correct.
+
+**`0030` — mock item 9 — was aimed at an argument this course does not make, and has been rewritten.** It wanted the **label-validity** point: that *recidivism* is measured as **re-arrest**, so it records policing as much as offending. **True, famous, and not in `20`.** The deck frames the outcome as *"commit another crime"* and treats it as ground truth; **its entire COMPAS argument is error-metric disparity** — the same confusion matrix shown three times, error rates **36.2% vs 33.0%** (*"similar"*), false-positive rates **44.9% vs 23.5%** (***"1.9x higher"***), then *"it does not use race as an input!"* answered by the deck's own heading **"No Fairness Through Unawareness"** (slide 18: a dropped feature is rebuilt from proxies, *"e.g. zip code"*). **All four slides PDF-verified.**
+
+***This is the documented worst failure in its most dangerous form — right about the field, wrong about the source, and not wearing quotation marks, so no quote-check would ever have caught it.*** **It would have marked him down for giving his own course's answer.** The old version is kept on the item, labelled, because the error is more instructive than its absence.
+
+**The rewrite created an overlap it did not have before, and the mock says so.** Served `QB-CV-0029` already states that the error rates fall differently across groups, so item 9 now **leads with "No Fairness Through Unawareness"**, which `0029` never touches, and puts the metric-blindness reading in the probe. *Item, answer key and the cold-set caveat were all three updated in the same breath — the sibling rule, applied to the artefact that has most often broken it.*
+
+**`ANCHORS-CV.md` checked and clean** — its COMPAS block carries `0029`'s calibration answer, not the re-arrest claim, so nothing propagated there.
+
+**Declined to add "No Fairness Through Unawareness" to the sheet, and this is logged as the override it is.** It is the deck's own named concept and would be a good anchor. **But the sheet's bound is one evidence block per flag claimed, and FP-4 already has one** (undefined precision, then COMPAS). At 1,582 against a ~1,600 guard the line would fit on arithmetic and fail on the rule — *and "individually justified addition" is the exact edit shape recorded as having grown this sheet to 2,764 words across five sessions.* **The content's home is the bank and the mock, where it now is.**
+
 ## Read-state check, 2026-12-07 — the first hard data about him in seven weeks
 
 **I have asserted "no reply since 17 Oct" in every window for weeks and had never once opened the thread.** Did it today, as a pre-flight for tomorrow's send. Two results, and the second is the important one.
