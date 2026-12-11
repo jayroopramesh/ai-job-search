@@ -54,7 +54,7 @@ Classify boats vs deer by **nearest neighbour** in that 2-D space.
 **(b)** Say the fix and say what it does.
 > **(a)** The width axis has a far larger numeric range, so its squared difference **dominates the sum** and the neighbour ranking is decided almost entirely by image size — the blue-pixel evidence is drowned out. **(b)** Scale the features (min–max or standardisation) so each contributes comparably. *This is his own 23 Sep mechanism — "income decides, it's several magnitudes higher" — in CV's clothing. If it comes out complete here, that is FP-1's second clean pass on a new day and a new format.*
 
-### QB-CV-0008 · [OXFORD] · forced-choice direction, **FP-4 re-attack** · `06_Classification` — "Precision and Recall" · not yet asked · **✅ VERIFIED 2026-11-27 (slide 14: all four lines verbatim)**
+### QB-CV-0008 · [OXFORD] · forced-choice direction, **FP-4 re-attack** · `06_Classification` — "Precision and Recall" · **SERVED 11-24** · **✅ VERIFIED 2026-11-27 (slide 14: all four lines verbatim)**
 The deck: *"Accuracy can be misleading when the label distribution is skewed. In a dataset where 90% of samples are of class 0, you can obtain 90% accuracy by always predicting 0."* And it gives **Precision = TP/(TP+FP)**, **Recall = TP/(TP+FN)**.
 **(a)** For that always-predict-0 classifier, what are precision and recall **on class 1**? One of them is awkward to state — say which and why.
 **(b)** Which denominator is "everything I flagged" and which is "everything that was really there"?
@@ -135,7 +135,7 @@ The deck, verbatim: *"Convolution in the spatial domain translates to multiplica
 **(b)** So why is a blur the right tool for the job?
 > **(a)** You multiply the image's spectrum by a mask that is 1 below the cutoff and 0 above it — the unwanted frequencies are **multiplied by zero**, i.e. genuinely deleted rather than hidden. **(b)** Because by this theorem, multiplying the spectrum by a low-pass mask *is* convolving the image with the mask's inverse transform — and that spatial kernel is a blur. **A blur is a low-pass filter; those are two descriptions of one operation.**
 
-### QB-CV-0020 · [OXFORD] · forced choice, "why bother with the other domain" · `03_FourierTransforms` — "Convolution theorem" / "2D convolution theorem example" · not yet asked
+### QB-CV-0020 · [OXFORD] · forced choice, "why bother with the other domain" · `03_FourierTransforms` — "Convolution theorem" / "2D convolution theorem example" · **SERVED 11-26**
 You need to convolve a large image with a large kernel.
 **Which domain, and what decides it?**
 > Frequency. Spatial convolution costs roughly (image pixels × kernel pixels); in frequency it is **two transforms, one elementwise multiply, one inverse transform**. The crossover is kernel size: tiny kernels are cheaper convolved directly, large ones are far cheaper multiplied. **The theorem is not just an identity, it is a performance decision** — and saying which way it goes *and why* is the mechanism.
@@ -190,7 +190,7 @@ COMPAS predicts recidivism, and the deck notes its scores **influenced criminal 
 **(b)** Which error does a longer sentence follow from, and which denominator is it in?
 > **(a)** False positive: predicted to re-offend, **did not** — a person punished for a crime they were never going to commit. False negative: predicted safe, did re-offend. **(b)** The harm from the sentencing decision follows the **false positive**, which sits in precision's denominator (TP+FP, "everything I flagged"). *Third course, same two denominators he swapped twice on D1 — and here naming the wrong one gets the ethics of the case backwards, which is why this is the version worth remembering.*
 
-### QB-CV-0029 · [OXFORD] · interview-style, the impossibility · `20_EthicsPrivacy` — "Case Study: COMPAS" (ProPublica, >7000 people, Broward County) · not yet asked
+### QB-CV-0029 · [OXFORD] · interview-style, the impossibility · `20_EthicsPrivacy` — "Case Study: COMPAS" (ProPublica, >7000 people, Broward County) · **SERVED 11-26**
 ProPublica analysed COMPAS scores for over 7,000 arrests and found the error rates fell differently across groups; the vendor replied that the scores were **calibrated** — a given score meant the same re-offence probability for everyone.
 **Both claims were true. How?**
 > Because they are **different fairness criteria, and when base rates differ between groups they cannot both hold.** Calibration fixes *what a score means*; equal false-positive rates fix *who bears the cost of being wrong*. Satisfy one and the other must break. **So "is this model fair?" has no answer until you say which definition you mean** — and the choice is a decision about who absorbs the error, which is a question for the people affected, not a hyperparameter. *If an examiner asks one ethics question, it is likely to be this one, and the answer that scores is naming the trade-off rather than picking a side.*
@@ -204,7 +204,7 @@ A common defence: *"the model isn't biased, it just learns from the data."*
 
 *`09_VisualizationUnderstanding` and `16_GenerativeModels` are **overlap** decks — they were named in "all 8 overlap decks mined" on 18 Nov and have produced zero items until now. Both are among the most valuable in the course. 09 is **FP-9 pointed at a model**; 16 contains the item that reads the L1/L2 anchor from the other side, which is the **seventh cross-course link**.*
 
-### QB-CV-0031 · [OXFORD] · mechanism, **FP-9 in a mirror** · `09_VisualizationUnderstanding` — "Clever Hans" / "Does the model know what a horse is?" · not yet asked
+### QB-CV-0031 · [OXFORD] · mechanism, **FP-9 in a mirror** · `09_VisualizationUnderstanding` — "Clever Hans" / "Does the model know what a horse is?" · **SERVED 11-24**
 The deck tells the story of **Clever Hans** (a German horse, 1895–1916, that appeared to do arithmetic) and then shows a PASCAL VOC horse classifier with high accuracy whose **average** heatmap, over all horse images, is a warm band along the **bottom edge** with its hottest point in the **bottom-left corner** — exactly where a **copyright watermark** sits — and **no horse-shaped structure at all.** *(Figure inspected 2026-11-26. The single-image heatmap is messier, with some warmth on the horse itself; the **average** one is the clean evidence, and it is what `study/figures/qb-cv-0042-horse-heatmap.png` shows.)*
 **(a)** What was actually wrong with the Clever Hans conclusion?
 **(b)** What does the heatmap say about the classifier?
@@ -292,7 +292,7 @@ Brute-force matching: *"for each descriptor in the first image, return the one w
 
 *`study/figures/` now exists. Picture questions are a listed §3 format that had never once been used in the CV era, and they are plausibly the format most likely to get a reply from someone long silent: a ten-second look rather than a paragraph. The figure below was pulled from the real PDF, **rendered, looked at, and cropped so the slide's own answer line is not visible.***
 
-### QB-CV-0042 · [OXFORD] · **picture question — FP-9, the dominant flag** · `09_VisualizationUnderstanding` — "Does the model know what a horse is?", slide 9 · **✅ VERIFIED against the PDF 2026-11-26, figure rendered and inspected** · not yet asked
+### QB-CV-0042 · [OXFORD] · **picture question — FP-9, the dominant flag** · `09_VisualizationUnderstanding` — "Does the model know what a horse is?", slide 9 · **✅ VERIFIED against the PDF 2026-11-26, figure rendered and inspected** · **SERVED 11-27**
 **Figure:** `study/figures/qb-cv-0042-horse-heatmap.png` — the slide's three panels (input · heatmap for "horse" · average heatmap over all horse images), **cropped above the deck's own answer line.** Send with `SendUserFile`.
 The classifier scores **high accuracy** on this dataset. The deck asks: *"Evaluation accuracy is high — does that mean yes?"*
 **(a)** Look at the **third** panel — the average heatmap across *all* horse images. Describe where the model is looking. What is **not** there?
@@ -375,14 +375,14 @@ Two slides, each posing its own question over an image/magnitude pair.
 > **(a)** The deck's answer: **"inverse effect for the magnitude."** Make the image **bigger** and its spectrum gets **smaller/more compact** — stretching in space compresses in frequency, and vice versa. *Intuition: a feature spread over more pixels varies more slowly, which is a lower frequency.* **(b)** The deck's answer: **"rotates the same way."** Rotation is the one that does **not** invert.
 > *Both are one-word answers and both are directions, which is exactly the shape that catches FP-5. **Scale inverts, rotation does not** — and knowing which of two similar-looking transforms flips is worth more than being able to define either.*
 
-### QB-CV-0052 · [OXFORD] · forced-choice direction, reading a spectrum · `03_FourierTransforms` — "Interpreting DFTs", slides 28–29 · **✅ VERIFIED 2026-11-30** · not yet asked
+### QB-CV-0052 · [OXFORD] · forced-choice direction, reading a spectrum · `03_FourierTransforms` — "Interpreting DFTs", slides 28–29 · **✅ VERIFIED 2026-11-30** · **SERVED 12-11 — part (b) only** *(the horizontal-stripes direction; (a) held back as the duller half)*
 The deck gives two reading rules. Slide 29: *"Away from the centre: high-frequency details. Close to the centre: low frequencies."* Slide 28 pairs an image of **horizontal lines** with its magnitude, annotated *"horizontal (!) lines → vertical (!) lines"*.
 **(a)** A spectrum with almost all its energy packed near the centre — what does the image look like?
 **(b)** An image of horizontal stripes produces what in the magnitude image, and why the exclamation marks?
 > **(a)** **Smooth / blurry.** Little energy away from the centre means little high-frequency content, so no sharp edges or fine texture. **(b)** A **vertical** streak. The exclamation marks flag the thing people get backwards: **the spectrum is rotated 90° relative to the structure**, because horizontal stripes vary *vertically* — you walk down the image to cross them — and frequency measures the direction of **variation**, not the direction the lines point.
 > *Say "the direction of variation", not "the direction of the lines". That one phrase is the whole item.*
 
-### QB-CV-0053 · [OXFORD] · **picture question** · `03_FourierTransforms` — "Real Images", slide 26 · **✅ VERIFIED — figure rendered and inspected 2026-11-30** · not yet asked
+### QB-CV-0053 · [OXFORD] · **picture question** · `03_FourierTransforms` — "Real Images", slide 26 · **✅ VERIFIED — figure rendered and inspected 2026-11-30** · **SERVED 12-08 — part (a); answer to (b) sent 12-11, unprompted** *(header still carried the unserved sentinel three days after it went out — the ledger knew, the bank did not)*
 **Figure:** `study/figures/qb-cv-0053-magnitude-phase.png` — the slide shows one photo and its two spectral components side by side, labelled **image · magnitude · phase**. Send inline. *(The slide gives no answer, so no crop is needed — and note it states nothing in text at all, which is why this was missed for nine days.)*
 **(a)** The magnitude panel is mostly dark with a bright centre and a faint cross. The phase panel looks like structured noise. **Which of the two would you rather keep, if you had to reconstruct the photo from one of them?**
 **(b)** Say why, in terms of what each one encodes.

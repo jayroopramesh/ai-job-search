@@ -1,4 +1,9 @@
-DRAFT email body for 11 Dec (D86, S1). Decided 2026-12-10 (D85, S3).
+SENT 2026-12-11 (S1 window) — threaded reply into 1a2546a6424d0e0b,
+message 1a263dd7fe8059c7. Kept as the record of what went out.
+One correction applied at send time: the draft said "still open from Monday";
+8 Dec was a Tuesday. Caught by checking the weekday rather than trusting the word.
+
+(was: DRAFT email body for 11 Dec (D86, S1). Decided 2026-12-10 (D85, S3).)
 
 SEND AS A THREADED REPLY into 1a2546a6424d0e0b.
   replyToMessageId: 1a2546a6424d0e0b   (the 8 Dec message; thread has exactly one)
@@ -49,7 +54,7 @@ The deck puts exclamation marks on its own answer, which is a fair sign
 it is the thing people get backwards. One word again, and this time the
 why comes back regardless.
 
-Still open from Monday, and I cannot settle it myself: is the CV oral
+Still open from Tuesday, and I cannot settle it myself: is the CV oral
 really Friday 25 December? That is Christmas Day. The mock (~20 Dec) and
 the anchor sheet (~21 Dec) are both written and both timed off that
 date, so if it is wrong they are aimed at the wrong week.
