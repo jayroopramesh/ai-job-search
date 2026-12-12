@@ -192,6 +192,20 @@ comm -23 <(ls study/cache/cv/ | sed 's/\..*$//' | sort -u) \
 
 **Declined to add "No Fairness Through Unawareness" to the sheet, and this is logged as the override it is.** It is the deck's own named concept and would be a good anchor. **But the sheet's bound is one evidence block per flag claimed, and FP-4 already has one** (undefined precision, then COMPAS). At 1,582 against a ~1,600 guard the line would fit on arithmetic and fail on the rule — *and "individually justified addition" is the exact edit shape recorded as having grown this sheet to 2,764 words across five sessions.* **The content's home is the bank and the mock, where it now is.**
 
+## ⏸️ HELD BY HIM — 2026-12-12. All three tutor tasks DISABLED.
+
+**His words, the first since 2026-10-17: *"hold this, since i havent done ahything."*** **All three triggers set `enabled: false` and verified — a list of enabled tasks now returns empty.** *Disabled, not deleted: run history and prompts are intact and one word restarts them.*
+
+**This closes the scope question that has been open since 23 Nov** — (a) keep · (b) lighter · (c) pause — which silence had been defaulting to (a). **He chose (c), and he chose it himself, which is exactly why the default was written as "keep" rather than "stop".** *The default was never meant to outlast him saying otherwise.*
+
+**NOTHING IS SENT WHILE THIS HOLDS.** No questions, no email, no mock, no sheet. **The ~20 Dec mock and ~21 Dec anchor sheet are cancelled as scheduled deliveries** and revert to what they already are: finished artefacts waiting to be asked for.
+
+**Everything is preserved and nothing needs rebuilding:** 88 CV items across all 20 decks, all ten mock sources PDF-verified, `mock-03-cv-oral.md` and `ANCHORS-CV.md` both ship-ready, 18 figures, the dashboard, and the full log.
+
+**What is still true and is his to decide, stated once and not chased:** the CV oral is recorded as **Fri 25 Dec**, which is **13 days out and never confirmed** — and the two artefacts aimed at it are written and can go within a day of one word. *Said once here, because a hold he asked for is not an opening to keep asking.*
+
+**To restart:** re-enable any or all of `trig_01JX3K7gn4PRnC5oV6W8qLWd` (S1), `trig_01BEPvDzuHsjGPATbheaZ5Np` (S2), `trig_01NSbTxSfqhoSxSR7ghHJZpJ` (S3) — or just say so here.
+
 ## The reply sat unread while the new thread did not — 2026-12-12 (D87, S3)
 
 **Three windows did not run.** 11 Dec S3, and 12 Dec S1 and S2, fired into a session whose worker was down and arrived together at 18:52 on the 12th, 24h / 12h / 7h stale. **One window was run, not four** — a missed window is not a debt that accrues, and back-filling three would have meant three decisions taken at once by someone with no new information. *Recorded here because an unexplained gap in the log is indistinguishable from a decision not to act, and **inaction is unfalsifiable**.*
