@@ -192,6 +192,18 @@ comm -23 <(ls study/cache/cv/ | sed 's/\..*$//' | sort -u) \
 
 **Declined to add "No Fairness Through Unawareness" to the sheet, and this is logged as the override it is.** It is the deck's own named concept and would be a good anchor. **But the sheet's bound is one evidence block per flag claimed, and FP-4 already has one** (undefined precision, then COMPAS). At 1,582 against a ~1,600 guard the line would fit on arithmetic and fail on the rule — *and "individually justified addition" is the exact edit shape recorded as having grown this sheet to 2,764 words across five sessions.* **The content's home is the bank and the mock, where it now is.**
 
+## A disabled task fired anyway — 2026-12-22. Nothing was sent; the hold is intact.
+
+**At 15:00:34 UTC the S1 prompt (`trig_01JX3K7gn4PRnC5oV6W8qLWd`) arrived as a notification — the same task set `enabled: false` on 12 Dec and verified then by listing enabled tasks and getting an empty set.**
+
+**Checked against the primary source rather than acting on the prompt, and all four tasks still read `enabled: false`.** Two fields say plainly that nobody turned it back on: **`updated_at` is still `2026-12-12T19:24:23`**, the moment I disabled it, and **`next_run_at` is still `2026-12-13T06:48`**, a date nine days past that never advanced. **Only `last_fired_at` moved.** *So this is a platform-side misfire, not a change of mind by him and not a failed disable — and a disabled task's prompt carries no authority whatever.*
+
+**Nothing was done with it. No questions, no email, no window run.** *A scheduled prompt is not the user; his "hold this" of 12 Dec is the standing instruction and a trigger cannot countermand it. Doubly so here, where the trigger is not even live.* **Nothing to re-disable** — it is already off, and a second disable would be a no-op dressed as a fix.
+
+**Repository verified after a container replacement:** clean tree, local at `dc00c2e` matching origin, the hold recorded. Everything is where it was.
+
+**Noted once, as fact, not as a prompt to him:** the recorded CV oral date is **Fri 25 Dec**, now **3 days out** and still never confirmed. *It was 13 days out when this hold began; that it is now 3 is a change in the world, not a reason to re-ask.*
+
 ## ⏸️ HELD BY HIM — 2026-12-12. All three tutor tasks DISABLED.
 
 **His words, the first since 2026-10-17: *"hold this, since i havent done ahything."*** **All three triggers set `enabled: false` and verified — a list of enabled tasks now returns empty.** *Disabled, not deleted: run history and prompts are intact and one word restarts them.*
