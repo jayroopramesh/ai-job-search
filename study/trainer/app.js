@@ -37,9 +37,18 @@ const rich=s=>String(s??'').split(/(\$[^$\n]+\$)/).map((x,i)=>i%2?tex(x.slice(1,
 function typeset(root=document){
   if(!window.katex) return;
   for(const e of root.querySelectorAll('.tex:not([data-ok])')) try{
-    e.innerHTML=katex.renderToString(e.dataset.t,{displayMode:e.classList.contains('big'),strict:'ignore'}); e.dataset.ok=1;
+    e.innerHTML=katex.renderToString(e.dataset.t,{displayMode:e.classList.contains('big'),strict:'ignore'}); e.dataset.ok=1; fit(e);
   }catch{}
 }
+// a formula wider than its box is made smaller, down to 60%; anything longer scrolls inside the box
+function fit(e){
+  const f=e.closest('.f'); if(!f) return;
+  e.style.fontSize='';
+  const room=f.clientWidth-32, wide=[...e.querySelectorAll('.base')].reduce((t,b)=>t+b.getBoundingClientRect().width,0);
+  if(wide>room) e.style.fontSize=`${Math.max(.6,.98*room/wide)}em`;
+}
+const refit=()=>document.querySelectorAll('.f .tex[data-ok]').forEach(fit);
+document.fonts?.addEventListener('loadingdone',refit); addEventListener('resize',refit);
 {const k=document.createElement('script');k.src='https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js';k.onload=()=>typeset();document.head.append(k)}
 
 /* ---------- saving: one write at a time per document, newest wins, nothing before the first full read ---------- */
@@ -104,7 +113,7 @@ function pick(){
   const soon=all.filter(c=>/learning/.test(P[c.id]?.state)&&dayOf(P[c.id].last)===d).sort((a,b)=>P[a.id].due-P[b.id].due);
   const back=soon.find(c=>c.id!==last);
   if(back&&(P[back.id].due<=now||soon.length>=left)) return back;
-  const rest=all.filter(c=>!soon.includes(c)&&(isNew(c)||P[c.id].due<=now)), L=log();
+  const open=all.filter(c=>!soon.includes(c)&&(isNew(c)||P[c.id].due<=now)), rest=open.length>1?open.filter(c=>c.id!==last):open, L=log();
   const count=k=>L.filter(e=>BY[e.c]?.course===k).length+[...busy.values()].filter(j=>j.c.course===k).length;
   const share=k=>weight(k)/(2*count(k)+1);
   const course=[...new Set(rest.map(c=>c.course))].sort((a,b)=>share(b)-share(a))[0];
@@ -121,6 +130,7 @@ const chance=c=>{const p=P[c.id];return p?.s?recall(Math.max(0,today()-dayOf(p.l
 
 function next(){
   hush(); $('#late').hidden=true;
+  if(cur?.err&&!cur.v) busy.delete(cur.c.id); // left unmarked: it counts as not asked
   const c=pick();
   if(c){last=c.id;ask(c)}else finished();
   bar(); scrollTo({top:0});
@@ -136,11 +146,11 @@ function ask(c,draft){
   $('#reply').innerHTML=(cur.kind==='tap'
     ?`<div class="opts" role="group" aria-labelledby="q">${cur.order.map((i,n)=>`<button type="button" data-do="choose:${i}"><b aria-hidden="true">${n+1}</b><span>${rich(a.opts[i])}</span></button>`).join('')}</div>`
     :`<textarea id="said" aria-labelledby="q" placeholder="Answer as you would out loud, in a sentence or two." maxlength="3000"></textarea>
-      <div class="row" style="margin-top:12px"><button class="btn go" type="button" data-do="check">Check my answer</button><button class="btn" id="mic" type="button" data-do="mic" aria-pressed="false" ${dict?'':'hidden'}>Dictate</button></div>`)
+      <div class="row" style="margin-top:12px"><button class="btn go" type="button" data-do="check">Check my answer</button><button class="btn" id="mic" type="button" data-do="mic" aria-pressed="false" ${dict?'':'hidden'}>Dictate</button><span id="micnote" class="soft" role="status"></span></div>`)
     +`<div class="row apart"><button class="link" type="button" data-do="dunno">I don’t know</button><button class="link" type="button" data-do="skip">Skip for today</button></div>`;
   typeset($('#card'));
   const box=$('#said');
-  if(box){box.value=draft?.text||'';box.oninput=keepDraft;if(matchMedia('(pointer:fine)').matches)box.focus({preventScroll:true})}
+  if(box){box.value=draft?.text||'';box.oninput=()=>{base=box.value.trim();keepDraft()};if(matchMedia('(pointer:fine)').matches)box.focus({preventScroll:true})}
 }
 function frame(j,why){
   const c=j.c, el=$('#card'); delete el.dataset.end;
@@ -237,10 +247,10 @@ function parse(text){
   const o={}; let k='';
   for(const line of text.split('\n')){
     const m=/^\W*(VERDICT|MISTAKE|REMEMBER|ANGLE)\W*?:\W*?(\S.*)?$/i.exec(line);
-    if(m){k=m[1].toLowerCase();o[k]=m[2]||''}else if(k&&line.trim())o[k]=(o[k]+' '+line.trim()).trim();
+    if(m){k=m[1].toLowerCase();o[k]=(m[2]||'').replace(/^\*+\s+/,'')}else if(k&&line.trim())o[k]=(o[k]+' '+line.trim()).trim();
   }
   const v=(o.verdict||'').toLowerCase();
-  o.v=/wrong|incorrect/.test(v)?'wrong':/part/.test(v)?'partly':/right|correct/.test(v)?'right':'';
+  o.v=/wrong|incorrect|\bnot\b/.test(v)?'wrong':/part/.test(v)?'partly':/right|correct/.test(v)?'right':'';
   if(/^(none|n\/?a|-)?\W*$/i.test(o.angle||'')) o.angle='';
   return o;
 }
@@ -251,7 +261,7 @@ async function mark(j){
     sample??=await (window.claude?.use?.('sample')??null);
     if(!sample) throw {code:'not_granted'};
     j.ctl=new AbortController();
-    const {text}=await sample(prompt(j),{signal:j.ctl.signal,onText:u=>{if(!j.v){j.text=u.text;show(j)}}});
+    const {text}=await sample(prompt(j),{signal:j.ctl.signal,cache:!j.again,onText:u=>{if(!j.v){j.text=u.text;show(j)}}});
     const r=parse(text); if(!r.v) throw {code:'unclear'};
     if(j.v) return;
     settle(j,r.v,{miss:r.mistake,keep:r.remember,nq:r.angle});
@@ -266,7 +276,7 @@ async function mark(j){
   if(!cur&&S.ready&&$('#card').dataset.end) finished();
   bar();
 }
-const WHY={rate_limited:'Claude has reached a usage limit, so it can’t mark this one.',session_expired:'You’ve been signed out of Claude, so it can’t mark this one.',refused:'Claude didn’t mark this one.',unclear:'Claude’s marking came back unreadable.'};
+const WHY={rate_limited:'Claude has reached a usage limit, so it can’t mark this one.',session_expired:'You’ve been signed out of Claude, so it can’t mark this one.',refused:'Claude didn’t mark this one.',unclear:'Claude’s marking came back unreadable.',empty_completion:'Claude’s marking came back empty.'};
 function selfMark(v){const j=cur;if(!j||j.v||j.stage!=='done') return;settle(j,v,{});j.ctl?.abort();show(j)}
 function late(j){
   const el=$('#late'); el.hidden=false;
@@ -356,14 +366,18 @@ function report(){
 let dict=null, listening=false, base='';
 (window.claude?.use?.('dictation')??Promise.resolve(null)).then(d=>{
   if(!d) return; dict=d; if($('#mic')) $('#mic').hidden=false;
-  const put=(t,fix)=>{const b=$('#said');if(!b||cur?.stage!=='ask')return;b.value=(base+' '+t).trim();if(fix)base=b.value;keepDraft()};
+  const put=(t,fix)=>{const b=$('#said');if(!b||cur?.stage!=='ask')return;b.value=`${base} ${t.trim()}`.trim();if(fix)base=b.value;keepDraft()};
   d.onPartial(({text})=>put(text)); d.onFinal(({text})=>put(text,true));
   d.onState(({state})=>{listening=state!=='idle';const m=$('#mic');if(m){m.setAttribute('aria-pressed',listening);m.textContent=listening?'Stop dictating':'Dictate'}});
 },()=>{});
 function mic(){
   if(listening) return void dict.stop().catch(()=>{});
   base=$('#said').value.trim();
-  dict.start().catch(e=>{if(e?.code==='not_granted'){dict=null;$('#mic').hidden=true}});
+  $('#micnote').textContent='';
+  dict.start().catch(e=>{
+    if(e?.code==='not_granted'||e?.code==='unavailable'){dict=null;if($('#mic'))$('#mic').hidden=true}
+    if(!/^(stopped|dismissed)$/.test(e?.code)&&$('#micnote')) $('#micnote').textContent=dict?'Dictation didn’t start. Try again in a moment, or type.':'Dictation isn’t available here, so type your answer.';
+  });
 }
 const hush=()=>{if(listening)dict?.stop().catch(()=>{})};
 
@@ -417,8 +431,9 @@ function showToday(){
 }
 
 /* ---------- progress ---------- */
+const needsWork=()=>CARDS.filter(c=>S.on[c.course]&&!P[c.id]?.off&&P[c.id]?.h?.length&&(P[c.id].h.at(-1).v!=='right'||P[c.id].lapses>1)).sort((a,b)=>P[b.id].last-P[a.id].last);
 function progress(){
-  const seen=c=>!!P[c.id]?.state, weak=CARDS.filter(c=>S.on[c.course]&&!P[c.id]?.off&&P[c.id]?.h?.length&&(P[c.id].h.at(-1).v!=='right'||P[c.id].lapses>1)).sort((a,b)=>P[b.id].last-P[a.id].last);
+  const seen=c=>!!P[c.id]?.state, weak=needsWork();
   const days=[...Array(14)].map((_,i)=>today()-13+i), top=Math.max(1,...days.map(d=>DAYS[dateKey(d)]?.a.length||0));
   $('#v-progress').innerHTML=`<div class="sheet" style="margin-top:14px">
   <section><h2>What you would recall today</h2>${Object.keys(NAME).map(k=>{const all=CARDS.filter(c=>c.course===k),s=all.filter(seen),r=Math.round(s.reduce((t,c)=>t+chance(c),0)),n=daysTo(k);
@@ -434,7 +449,7 @@ function progress(){
   $('#goal').onchange=e=>{S={...S,goal:+e.target.value};target=Math.max(S.goal,extra?target:0);saveSettings();bar()};
   $('#mail').onchange=e=>{S={...S,mail:e.target.checked};saveSettings()};
 }
-function drill(){focus=CARDS.filter(c=>S.on[c.course]&&!P[c.id]?.off&&P[c.id]?.h?.length&&(P[c.id].h.at(-1).v!=='right'||P[c.id].lapses>1)).sort((a,b)=>P[b.id].last-P[a.id].last).slice(0,12).map(c=>c.id);go('practice');next()}
+function drill(){focus=needsWork().slice(0,12).map(c=>c.id);go('practice');next()}
 
 /* ---------- all cards ---------- */
 const F={q:'',course:'',state:''};
@@ -480,7 +495,7 @@ addEventListener('hashchange',route);
 const DO={
   choose:x=>choose(+x), check, dunno, next, mic, regrade, grade, talk, report, begin, drill, more:goOn, today:showToday,
   skip(){if(cur?.stage!=='ask')return;const id=cur.c.id;P[id]={...P[id],skip:today()};save('cards/'+id,P[id]);dropDraft();next()},
-  self:selfMark, retry(){const j=cur;busy.set(j.c.id,j);mark(j)}, say:q=>follow(q), note(){noteFn?.()}, close(){box.close()},
+  self:selfMark, retry(){const j=cur;j.again=true;busy.set(j.c.id,j);mark(j)}, say:q=>follow(q), note(){noteFn?.()}, close(){box.close()},
   zoom:n=>openBox(`<div><img src="img/${esc(n)}" alt="Figure from the lecture slides"></div>`,'zoom'),
   attempt(id){const c=BY[id],h=P[id]?.h?.at(-1);if(c&&h)openBox(`<h2>${esc(c.topic)}</h2>${attempt(c,h)}`)},
   now(id){focus=[id];go('practice');next()},
@@ -513,7 +528,7 @@ async function loadCards(){
 }
 let store;
 async function start(hot){
-  $('#wait').textContent='One moment.';
+  if(!$('#wait')) $('#card').innerHTML='<div class="top"><b>Opening your cards</b></div><div class="body"><p id="wait">One moment.</p></div>';
   try{await Promise.all([loadCards(),store??=openStore()])}catch{$('#card').innerHTML='<div class="top"><b>The cards didn’t load</b></div><div class="body"><p>Check your connection and try again.</p><button class="btn go" type="button" data-do="load">Try again</button></div>';return}
   target=Math.max(S.goal,hot?.target||0); extra=!!hot?.extra;
   chips(); bar(); route();
