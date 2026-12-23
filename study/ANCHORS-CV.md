@@ -42,7 +42,9 @@
 
 On always-predict-0 with 90% class 0: recall on class 1 is **0**, precision **0/0, undefined**. *You cannot be wrong about predictions you never make.*
 
-`20` runs **COMPAS** — recidivism scores that influenced sentences — then recaps the confusion matrix. **These denominators decide bail.** The likely question: ProPublica found unequal error rates, the vendor said the scores were *calibrated*, **and both were true.**
+`20` runs **COMPAS** — recidivism scores that influenced sentences — then recaps the confusion matrix. **These denominators decide bail.** The lecture's own argument: the error rates are similar for black and white defendants (36.2% and 33.0%), but the **false-positive rate** is 1.9 times higher for black defendants and the **false-negative rate** 1.7 times higher for white defendants. Defendants care about the first, judges about the second. And leaving race out doesn't help, because zip code can stand in for it: *"No Fairness Through Unawareness"*.
+
+Background from outside the course: the vendor replied that the scores were *calibrated*, **and both were true.**
 
 > *"Different fairness criteria, and when base rates differ they cannot both hold. Calibration fixes what a score means; equal false-positive rates fix who bears the cost of being wrong. 'Is this fair' has no answer until you say which — and that is about who absorbs the error, not a hyperparameter."*
 
@@ -50,11 +52,13 @@ On always-predict-0 with 90% class 0: recall on class 1 is **0**, precision **0/
 
 ## 4 · L2, from both sides — **FP-6**
 
-`18`, under its own heading *"Inherent Ambiguity"*: colorization comes out washed-out. A grey car could have been red *or* blue, so the truth is one sample from a **multimodal** distribution and squared error returns the **conditional mean** — red and blue average to grey-brown.
+`18`, under its own heading *"Inherent Ambiguity"*: colorization comes out washed-out. A grey car could have been red *or* blue, so the truth is one sample from a **multimodal** distribution and squared error returns the **conditional mean** — red and blue average to a dull purple.
 
 But `16` trains diffusion with what it calls a **"simple L2 loss."** Resolving that apparent contradiction is the item that separates memorising from understanding:
 
-> *"The diffusion target is the specific noise that was actually added — one known value, not an ambiguous one — so the conditional mean **is** right. The multimodality lives in the iteration, not the loss. The rule was never 'L2 is bad': it is that L2 returns the conditional mean, which is correct precisely when the target is single-peaked. Diffusion engineered its target to be single-peaked; colorization did not."*
+> *"Squared error always returns the average of the plausible answers. In colorization there are several peaks, so the average is a colour nobody would choose. In diffusion each step is a small correction whose answer has nearly a single peak, so the average **is** right. The many different images come from repeating the step with fresh noise. The rule was never 'L2 is bad': it is right when the target has one peak."*
+
+*Not the reason, though I first wrote it here: "it predicts the noise that was added, which is one known value". Many noises fit one noisy image, so the network averages there too.*
 
 ---
 
@@ -105,7 +109,7 @@ Accuracy → precision/recall → Dice → IoU → FID. **Each exists because th
 
 ## Three more, briefly — **FP-1, FP-5, FP-7**
 
-**Unscaled features — FP-1.** `06`'s toy embedding counts blue and green pixels — shared scale — *until one axis becomes image width.* Then its squared difference dominates `(x₁−y₁)² + (x₂−y₂)²` and size decides the neighbour. **You already said this unprompted in IntroML** — *"income decides, it's several magnitudes higher, age gets drowned out"* — reuse it, do not re-derive it.
+**Unscaled features — FP-1.** `06`'s toy embedding counts blue and green pixels — shared scale — *until one axis becomes image width.* A pixel count can reach about a million and a width about a thousand, so the **count's** squared difference dominates `(x₁−y₁)² + (x₂−y₂)²` and the width hardly matters. *(Corrected 23 Dec: I had this backwards.)* **You already said this unprompted in IntroML** — *"income decides, it's several magnitudes higher, age gets drowned out"* — reuse it, do not re-derive it.
 
 **Arrows — FP-5.** Subsample without a low-pass → **aliasing** · heavy-tailed noise → **L1** · impurity goes **down** in children · small object → Dice/IoU **down** for a fixed boundary error.
 

@@ -1,5 +1,7 @@
 # Student Progress — Jayroop
 
+> **Retired on 2026-12-23 and kept as a record. Don't follow it.** Practice now happens on the trainer page; see `study/README.md`.
+
 > **Dates, due items, artefact states and standing decisions live in `study/SCHEDULE.md`** — the single source of truth, created 2026-11-25 after nine corrections reached some artefacts and not their siblings. The three trigger prompts carry none of it and point there. **Edit `SCHEDULE.md`, not the prompts.**
 
 Campaign: **2026-09-17 (D1) → 2026-12-25 (D100)** · 🎤 **[AUS] IntroML Mon 16 Nov** · 🎤 **[OXFORD] DL4H Fri 20 Nov** · 🎤 **[OXFORD] CV Fri 25 Dec**

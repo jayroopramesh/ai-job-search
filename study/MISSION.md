@@ -14,7 +14,7 @@ Jayroop is interviewing for two positions within the next month. One interview p
 ## Constraints
 - **🎤 ASSESSMENT DATES (fixed):** **[AUS] IntroML — Mon 16 Nov 2026.** **[OXFORD] DL4H — Fri 20 Nov 2026.** **[OXFORD] CV — Fri 25 Dec 2026.**
 - **Campaign:** Day 1 = 2026-09-17 → Day 99 = 2026-12-25, built backwards from those three dates. CV is now its own assessment with a dedicated 34-day block after the Oxford interview, not a squeezed side-track.
-- **4 quiz windows/day**, ~15 minutes each: review / new material / interleaved gauntlet / flag clinic + teach-back
+- Practice happens on the trainer page (since 2026-12-23), about 15 minutes a day, whenever it suits. See `README.md`.
 - **Source of truth: ONLY the Drive folder materials** (see RESOURCES.md). No outside syllabus creep; new Drive uploads are ingested automatically.
 - Methods: spaced repetition, active recall, testing effect, interleaving, Feynman technique (per the teach skill + FASTER framework)
 

@@ -1,5 +1,7 @@
 # SYLLABUS — 98-Day Campaign to Three Assessments
 
+> **Retired on 2026-12-23 and kept as a record. Don't follow it.** Practice now happens on the trainer page; see `study/README.md`.
+
 > **🎤 HARD DATES** — **[AUS] IntroML: Mon 16 Nov 2026** (D61) · **[OXFORD] DL4H: Fri 20 Nov 2026** (D65) · **[OXFORD] CV: Fri 25 Dec 2026** (D100) *(all three corrected 2026-11-12 — they read D60/D64/D99, an off-by-one from differencing the dates instead of counting inclusively from D1 = 17 Sep. The same error set the dashboard progress bar's denominator to 99.)*
 > D1 = 17 Sep 2026. Everything below is built backwards from those three dates.
 > This replaces the old 28-day sprint: the dates moved out by ~5 weeks on 2026-09-18, and CV decoupled from the DL4H panel into its own assessment.

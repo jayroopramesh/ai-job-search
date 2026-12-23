@@ -1,5 +1,7 @@
 # SCHEDULE — the single source of truth for what is due when
 
+> **Retired on 2026-12-23 and kept as a record. Don't follow it.** Practice now happens on the trainer page; see `study/README.md`.
+
 **Why this file exists.** Nine times this month a correction landed in some artefacts and not its siblings, because the same instruction existed as three copies inside three trigger prompts. *"Store the pointer, not the value"* was written for **numbers**; this file extends it to **dates and decisions**. The prompts now point here. **Edit this file, not the prompts.**
 
 **And the ordering lesson that produced it:** on 25 Nov the delivery-timing decision was written into `TUTOR.md`, `student_progress.md` and the dashboard — and *not* into the three prompts, which is where it would have acted. **The trigger prompt is the only artefact that starts a window's reasoning. A fix that reaches the documentation and not the prompt has reached the places where it matters least.**
@@ -194,6 +196,8 @@ comm -23 <(ls study/cache/cv/ | sed 's/\..*$//' | sort -u) \
 
 ## The S1 task was run BY HAND during the hold — 2026-12-23, 22:31 UTC
 
+> **Correction, 2026-12-23:** "yesterday's misfire" was most likely also a run by hand. See the next section.
+
 **Different from yesterday's misfire, and the difference is stated on the notification itself: *"This task was run by hand, not at its scheduled time. Its schedule is unchanged."*** *Yesterday's carried no such marker and every timestamp said platform fault. This one says a person pressed run.*
 
 **Still did not email and did not run the window.** **A hand-run of a stored prompt is a signal, not words.** *His standing instruction is "hold this" of 12 Dec, and the stored prompt's own content — "EMAIL him the questions" — is exactly the outward action a trigger may not authorise on its own.* **The cost is asymmetric: asking costs minutes, and emailing against a hold he asked for breaks the one thing he has actually told me.**
@@ -205,6 +209,8 @@ comm -23 <(ls study/cache/cv/ | sed 's/\..*$//' | sort -u) \
 **Asked him in chat instead, where he evidently is, with the recorded oral date now two days out and both artefacts finished.** *Nothing is sent until he says so.*
 
 ## A disabled task fired anyway — 2026-12-22. Nothing was sent; the hold is intact.
+
+> **Correction, 2026-12-23: this was most likely not a platform fault.** I wrote that below, and told Jayroop so, without evidence. The task ran at 15:00 UTC while its schedule says 06:48, so the schedule didn't start it. The next evening the same task was switched on at 22:31:56 and ran at 22:31:58, minutes before Jayroop wrote in the chat. Someone pressing Run explains both. The record below stands, except for its conclusion.
 
 **At 15:00:34 UTC the S1 prompt (`trig_01JX3K7gn4PRnC5oV6W8qLWd`) arrived as a notification — the same task set `enabled: false` on 12 Dec and verified then by listing enabled tasks and getting an empty set.**
 

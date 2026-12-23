@@ -1,6 +1,25 @@
 # Question Bank — IntroML (CMP 466) · [AUS]
 <!-- Appended by tutor sessions. Format: see README.md. -->
 
+## Corrections, 2026-12-23
+
+Found while turning this bank into cards. The cards in `study/trainer/cards.json` already have the correct version. The items below keep their old wording and are marked in their heading.
+
+| Item | It says | Correct |
+|---|---|---|
+| 0017, 0021 | Slide 24. | Slide 23. |
+| 0018 | The slide plots farthest ÷ nearest, falling to 1. | It plots nearest ÷ farthest, rising to 1. The meaning of 1 is the same. |
+| 0020 | Slide 19. | Slide 20. |
+| 0032 | (1,0) is the ideal point. | Only because this slide writes (TPR, FPR). With FPR on the horizontal axis, as usual, the ideal is (0,1), the top-left corner. |
+| 0034 | AUC survives class imbalance because it has no threshold. | It does because TPR and FPR are each computed within one class, so the class ratio drops out. |
+| 0037 | Dividing by P(S) = 1/20 makes the result smaller still. | It makes it 20 times larger. The result is tiny because of the prior alone. |
+| 0040 | Squaring breaks the tie because it is convex. | Absolute error is convex too. Squared error is strictly convex, and that is why only one line is best. |
+| 0047 | Both steps decrease the error. | Neither step can raise it. It may stay the same. |
+| 0050 | Standardising leaves the ordinary values their spread. | An extreme outlier inflates the standard deviation as well. Standardising is disturbed less, not untouched. |
+| 0051 | The deck lists four problems. | Five: noise and outliers, wrong data, fake data, missing values, duplicate data. |
+
+---
+
 ### QB-INTROML-0001 · [AUS] · intuition · deck 3 KNN p.13–17 · first asked 2026-09-17
 Q: KNN on raw `age` (20–60) and `loan amount` ($18k–$220k), no preprocessing. Which feature decides every neighbour, and why does the other barely matter?
 A: Loan amount. Euclidean distance squares raw differences, so a loan gap of tens of thousands utterly swamps an age gap of tens — age contributes ~nothing to the ranking. Fix: scale features (deck uses min-max; time series standardised to mean 0, sd 1). Nothing to do with correlation between the features.
@@ -93,12 +112,12 @@ A: (a) meaningless — ZIP is **nominal**, only distinctness holds, so mode is t
 Asked: 2026-09-18 🟡 (all three sorted correctly and volunteered mode for ZIP; but labelled weight "interval (no absolute zero)" — kg has a true zero and is ratio)
 Linked flag: FP-8, FP-5
 
-### QB-INTROML-0017 · [AUS] · pre-test (lazy learning) · deck 3 KNN p.24 · asked 2026-09-22
+### QB-INTROML-0017 · [AUS] · pre-test (lazy learning) · deck 3 KNN p.24 · asked 2026-09-22 · **see Corrections at the top**
 Q: KNN is called a **lazy learner**. Where does the computational work happen, and name one practical cost that follows from that.
 A: There is **no explicit learning step** — building the model is fast because nothing is built; all the work is deferred to **prediction time**, where distances to every training record must be computed. Costs the deck lists: computationally expensive at prediction, scaling with dataset size *and* feature count; sensitive to the proximity measure and to unscaled data; redundant/irrelevant attributes cause problems; missing attributes are hard to handle. Contrast: eager learners do the work once during training. (His own margin note here: *"Prediction you do work → lazy learner → Don't prepare ahead of time. Other Alg, Prepare model during training"*.)
 Asked: 2026-09-22 → answered 2026-09-23 ❌ (described what KNN computes and drifted to dimensionality; never reached "prediction time / no training step". **His own margin note on this slide has the answer** — annotation paradox, 4th instance)
 
-### QB-INTROML-0018 · [AUS] · structural reading (curse of dimensionality) · deck 3 KNN p.22 · asked 2026-09-22
+### QB-INTROML-0018 · [AUS] · structural reading (curse of dimensionality) · deck 3 KNN p.22 · asked 2026-09-22 · **see Corrections at the top**
 Q: The deck plots the ratio **(distance to the farthest point) / (distance to the nearest point)** as the number of features grows. Low dimensions: the ratio is large. High dimensions: it approaches **1**. Say what a ratio of 1 means for KNN's ability to do its job — no arithmetic, just read the quantity.
 A: A ratio of 1 means the nearest and farthest points are **the same distance away** — every point is roughly equidistant, so "nearest" stops picking anything out. KNN's entire mechanism is ranking neighbours by distance, and at ratio 1 there is no ranking left to read: the distances no longer distinguish, so the k it selects are arbitrary rather than similar. Cause per the deck: volume grows exponentially with dimension, data becomes sparse, and "closeness" degrades. Deck's remedy: feature selection / dimensionality reduction (his margin note: *"with kNN feature Selection"*, *"samples become equidistant"*).
 Asked: 2026-09-22 → answered 2026-09-23 🟡 (*"no difference between the neighbors close or far"* — the reading is right; the consequence for KNN's job, that the ranking then carries no information and the k chosen are arbitrary, was not stated)
@@ -110,12 +129,12 @@ A: The **income** term. Income differences run to tens of thousands while age di
 Asked: 2026-09-23 ✅ (*"Income decides, it's several magnitudes higher. Age is too small and will get drowned out without scaling."* — **first complete mechanism after four attempts**)
 Linked flag: FP-1 (1/3) · note: this is the format to reuse for every mechanism from now on
 
-### QB-INTROML-0020 · [AUS] · pre-test · deck 3 KNN p.19 · asked 2026-09-23
+### QB-INTROML-0020 · [AUS] · pre-test · deck 3 KNN p.19 · asked 2026-09-23 · **see Corrections at the top**
 Q: KNN for **regression**: which steps are identical to classification, and which one changes?
 A: **Identical:** compute the distance to every training record, then identify the k nearest neighbours. **Changed:** the aggregation step — instead of a majority vote over neighbour *labels*, take the **mean (or median)** of the neighbours' *target values*, and that average is the prediction. Everything upstream of the aggregation is the same algorithm; only how the neighbours are combined differs.
 Asked: 2026-09-23 — standing (third of the three pre-tests withdrawn 09-21; the other two returned 09-22)
 
-### QB-INTROML-0021 · [AUS] · contrast (lazy-learner re-frame) · deck 3 KNN p.24 · asked 2026-09-24
+### QB-INTROML-0021 · [AUS] · contrast (lazy-learner re-frame) · deck 3 KNN p.24 · asked 2026-09-24 · **see Corrections at the top**
 Q: A decision tree and a KNN classifier are both given the same 100,000-row training set. One takes a long time to *train* and is then fast at *prediction*; the other is the reverse. Which is which, and what is each one actually doing during its slow phase?
 A: **Decision tree = eager.** Slow to train: it searches splits over the whole dataset up front and compiles a model. Prediction is then a handful of comparisons down the tree — near-instant. **KNN = lazy.** Training is instant because **there is no training step at all** — it just stores the data. The cost lands entirely at prediction, where it must compute the distance from the query point to every stored record and then rank them, which scales with both n and d. Deck's framing: "no explicit learning step; the work is done during the prediction phase."
 Asked: 2026-09-24 — standing (re-frame after 09-23 ❌, where "where does the work happen" drew a description of what KNN computes)
@@ -167,7 +186,7 @@ A: The numerator carries the **product** $rp$, so if either term goes to zero th
 Q: 1000 patients, 10 have the disease. A model predicts "healthy" for every single one. Its accuracy is **99%**. Without computing anything further: what are its recall and precision **on the disease class**, and what does this say about accuracy as a metric?
 A: **Recall on the disease class = 0** (it caught none of the 10). **Precision is undefined** — it never made a positive prediction, so the denominator $TP+FP$ is zero. Accuracy is 99% because it is dominated by the 990 negatives it got right for free. Under class imbalance, **accuracy measures the majority class and little else** — which is precisely why the deck introduces precision, recall, F-measure and ROC as "alternative measures".
 
-### QB-INTROML-0032 · [AUS] · identify-the-point · deck 6 Class Imbalance — "ROC Curve" · first asked 2026-10-18 (banked, unasked)
+### QB-INTROML-0032 · [AUS] · identify-the-point · deck 6 Class Imbalance — "ROC Curve" · first asked 2026-10-18 (banked, unasked) · **see Corrections at the top**
 Q: The ROC plane plots **TPR against FPR**. Name what sits at each of these: **(0,0)**, **(1,1)**, **(1,0)**, and the **diagonal**.
 A: **(0,0)** — declare everything **negative** (catch nothing, raise no alarms). **(1,1)** — declare everything **positive** (catch everything, alarm on everyone). **(1,0)** — the **ideal**: every positive caught, no false alarms. **The diagonal** — **random guessing**; a model on that line carries no information, and anything below it is worse than a coin.
 
@@ -175,7 +194,7 @@ A: **(0,0)** — declare everything **negative** (catch nothing, raise no alarms
 Q: The deck says a classifier that returns **only the predicted class** gives a **single point** in ROC space, and that to draw a *curve* the classifier must produce **continuous-valued output**. Why — where does the curve actually come from?
 A: The curve is swept out by **varying the decision threshold**. A continuous score (a probability, a distance) can be cut at any threshold, and each threshold yields a different (FPR, TPR) pair — lower the bar and both rise together. A hard class label has already had the threshold applied and thrown the score away, so there is nothing left to vary: one model, one operating point. **The ROC curve is a picture of one model at every threshold**, not of many models.
 
-### QB-INTROML-0034 · [AUS] · say-it-precisely · deck 6 Class Imbalance — "AUC" · first asked 2026-10-18 (banked, unasked)
+### QB-INTROML-0034 · [AUS] · say-it-precisely · deck 6 Class Imbalance — "AUC" · first asked 2026-10-18 (banked, unasked) · **see Corrections at the top**
 Q: AUC = 0.7. Complete the deck's own sentence: "there is a 70% chance that the model will ______". The precise wording matters here — it is a very easy one to say loosely in an oral.
 A: "...a 70% chance that the model will be able to **distinguish between the positive class and the negative class**." Said properly: given one random positive and one random negative, there is a 70% chance the model **scores the positive higher**. It is **not** "70% accurate" and **not** "70% of predictions are right" — AUC is about **ranking**, and it is threshold-free, which is exactly why it survives class imbalance where accuracy does not.
 
@@ -187,7 +206,7 @@ A: **(3).** The other three are the algorithm working as intended; (3) is the de
 Q: *"You've built a classifier for a rare condition and it reports 97% accuracy. Walk me through what you'd check before believing it."* Then the follow-up you should expect: *"Suppose precision is high and recall is poor — what do you change?"*
 A: **First:** the base rate. If the condition occurs in 3% of cases, 97% accuracy is exactly what predicting "no" every time achieves — so look at the **confusion matrix**, not the headline, and read **precision and recall on the minority class**. Then **F-measure** for a single number that cannot be gamed by one component, and **ROC/AUC** for threshold-free ranking quality. **Follow-up:** high precision, poor recall means the model is **too conservative** — when it flags, it is right, but it is flagging too little. **Lower the decision threshold** (move up the ROC curve, accepting more FP), and address the imbalance itself in training. Say the direction out loud: you are trading precision away to buy recall, and that trade is only correct because a miss costs more than a false alarm.
 
-### QB-INTROML-0037 · [AUS] · **formula-reading (base rates)** · deck 7 Naive Bayes — "Example of Bayes Theorem" · first asked 2026-10-18 (banked, unasked)
+### QB-INTROML-0037 · [AUS] · **formula-reading (base rates)** · deck 7 Naive Bayes — "Example of Bayes Theorem" · first asked 2026-10-18 (banked, unasked) · **see Corrections at the top**
 Q: $P(M\mid S) = \frac{P(S\mid M)\,P(M)}{P(S)}$. Meningitis causes a stiff neck **50%** of the time, yet the deck's answer for $P(M\mid S)$ comes out around **0.0002**. Don't compute — point at the term responsible, and say what the clinical lesson is.
 A: **$P(M) = 1/50{,}000$** — the **prior**, the base rate. A likelihood of 0.5 sounds damning but it only ever *multiplies* a prior that is already minuscule, and the denominator $P(S)=1/20$ (stiff necks are common) divides it further. The lesson is **base-rate neglect**: "this symptom appears in half of all cases" says almost nothing about whether *this patient* has the disease when the disease is rare. Same structure as a screening test with a great sensitivity and a terrible positive predictive value — and the same reason accuracy misleads under class imbalance (deck 6).
 
@@ -200,7 +219,7 @@ Q: Two spam features: **(A)** "contains the word *deal*" and "contains the word 
 A: **(A).** When features are correlated, multiplying treats one piece of evidence as **two independent pieces**, so the model **double-counts** it and the posterior becomes **over-confident** — pushed too hard toward whichever class that evidence favours. The direction matters: Naive Bayes' probability *estimates* become badly calibrated, but the **ranking** often survives, which is why it still classifies well while its confidence numbers should not be trusted. **(B)** is the case the assumption was written for.
 Linked flag: FP-5 (directional inversion — this is a deliberate "which way does it break" item)
 
-### QB-INTROML-0040 · [AUS] · **formula-reading (the deck's own worked comparison)** · deck 8 Regression I — "Why Sum of Squared Error (SSE)?" · first asked 2026-10-18 (banked, unasked)
+### QB-INTROML-0040 · [AUS] · **formula-reading (the deck's own worked comparison)** · deck 8 Regression I — "Why Sum of Squared Error (SSE)?" · first asked 2026-10-18 (banked, unasked) · **see Corrections at the top**
 Q: The deck compares two candidate regression lines. Under **$\sum|\text{error}|$** both score **4** — a tie. Under **$\sum(\text{error})^2$** the blue line scores **10** and the orange **8**. Why does squaring break the tie, and what property does that give least squares that absolute error lacks?
 A: Squaring is **convex and grows faster than linearly**, so it **penalises one large error far more than several small ones**. Absolute error is indifferent between $|1|+|3|$ and $|2|+|2|$ — both are 4 — while squaring prefers the balanced split ($4+4=8$ beats $1+9=10$). The property gained: **a unique solution.** Many lines can minimise $\sum|\text{error}|$; only one minimises $\sum(\text{error})^2$. The deck's phrasing: *"there can be multiple lines that minimise $\sum|\text{error}|$, but only one will minimise $\sum(\text{error})^2$."* The cost is sensitivity to outliers — the same squaring that buys uniqueness lets one bad point drag the line.
 
@@ -230,7 +249,7 @@ A: **Why it works anyway:** the assumption damages the **calibration** of the pr
 Q: Two clusterings of the same patients. **(A)** every patient lands in exactly one of 4 groups. **(B)** a nested tree you can cut at any level to get 2, 5 or 20 groups. Name each type, and say which one forces you to commit to the number of clusters **before** you look at the result.
 A: **(A) partitional** — a division of the objects into non-overlapping subsets, one cluster each. **(B) hierarchical** — a set of **nested** clusters organised as a tree, read off a dendrogram. **(A) forces the commitment**: K-means needs K specified up front. The deck is candid that this "can be a drawback, but you get to try more K and choose the best performance." Hierarchical defers the choice to *after* the computation — you build the tree once and cut it wherever you like.
 
-### QB-INTROML-0047 · [AUS] · **mechanism** · deck 13 Cluster Analysis I — "K-means Clustering" · first asked 2026-10-19 (banked, unasked)
+### QB-INTROML-0047 · [AUS] · **mechanism** · deck 13 Cluster Analysis I — "K-means Clustering" · first asked 2026-10-19 (banked, unasked) · **see Corrections at the top**
 Q: K-means in the deck's own two steps: each point goes to the cluster with the **closest centroid**, then centroids are **recomputed**. Why does repeating those two steps make things better rather than wandering — what is each step doing to the same quantity?
 A: Both steps **decrease the within-cluster SSE**, and neither can increase it. **Assignment:** moving a point to a nearer centroid can only shorten its squared distance. **Update:** the mean is the point that minimises summed squared distance to a set, so recomputing the centroid can only shorten the total for that cluster. A quantity that never rises and is bounded below must settle, which is why K-means **converges**. What it does *not* guarantee is converging to the best answer — it finds a local minimum, and which one depends on the **initial centroids**, which the deck notes are chosen randomly.
 
@@ -242,12 +261,12 @@ A: **Core point:** has at least **MinPts** points within distance **Eps** — it
 Q: *"You have patient data with two long curved cohorts and a handful of recording errors scattered far from everything. Would you reach for K-means or DBSCAN, and why?"*
 A: **DBSCAN**, on two counts the deck makes explicitly. **Shape:** density-based clustering discovers clusters of **arbitrary shape**, because a cluster is a maximal set of density-connected points rather than a ball around a centroid — K-means, assigning by distance to a centre, carves space into convex regions and will cut a long curve in half. **Outliers:** DBSCAN **labels noise points as noise**, whereas K-means must assign *every* point to some cluster, so the scattered errors get forced into a cohort and drag its centroid with them. The costs to say out loud: DBSCAN needs Eps and MinPts rather than K, and it struggles when real clusters have very different densities.
 
-### QB-INTROML-0050 · [AUS] · forced choice (direction) · deck 2 Data — "Attribute Transformation" · first asked 2026-10-19 (banked, unasked)
+### QB-INTROML-0050 · [AUS] · forced choice (direction) · deck 2 Data — "Attribute Transformation" · first asked 2026-10-19 (banked, unasked) · **see Corrections at the top**
 Q: Min-max scaling maps a feature to $[0,1]$; standardisation maps it to mean 0, sd 1. One of the two is badly disturbed by a single extreme outlier. **Which, and in which direction does the damage go?**
 A: **Min-max.** Its denominator is $\max - \min$, so one extreme value **sets the range**: every other point gets **compressed into a narrow band near zero**, and the feature loses its ability to discriminate between the ordinary cases — which is the opposite of what scaling was for. Standardisation uses the mean and standard deviation, which an outlier shifts but does not hand control of, so the bulk of the data keeps its spread. The direction is the memorable part: the outlier does not get flattened, **everything else does**.
 Linked flag: FP-1 / FP-5 (scaling again, as a direction question)
 
-### QB-INTROML-0051 · [AUS] · the four problems · deck 2 Data — "What kinds of data quality problems?" · first asked 2026-10-19 (banked, unasked)
+### QB-INTROML-0051 · [AUS] · the four problems · deck 2 Data — "What kinds of data quality problems?" · first asked 2026-10-19 (banked, unasked) · **see Corrections at the top**
 Q: The deck lists four categories of data quality problem. Name all four, and for **missing values** give the two responses it mentions.
 A: **Noise and outliers · missing values · duplicate data ·** and **inconsistent/wrong values** (the deck's data-entry and sensor-failure examples). For missing values the two responses are **impute** — fill the missing entries so the rest of the record stays usable — or **drop**, either the record or, when a column has so many missing values that imputing would invent most of it, the whole attribute. Worth adding in an oral: imputation is not free, it injects your assumption about the missing mechanism into the data.
 

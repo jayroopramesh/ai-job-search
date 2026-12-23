@@ -1,5 +1,7 @@
 # TUTOR.md — Interview Tutor Protocol
 
+> **Retired on 2026-12-23 and kept as a record. Don't follow it.** Practice now happens on the trainer page; see `study/README.md`.
+
 This is the operating manual for the stateful tutor. Every scheduled wake ("Tutor wake") and every ad-hoc study request follows this protocol. It combines Matt Pocock's **teach** skill (stateful workspace: MISSION.md, learning-records/, lessons/, GLOSSARY.md, NOTES.md — see `.claude/skills/teach/`) with the **learn-faster-kit** FASTER framework in exam mode (`study/.learning/`).
 
 ## §0 Bootstrap (self-heal — run first on every wake)

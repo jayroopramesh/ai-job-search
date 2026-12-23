@@ -1,14 +1,16 @@
 ---
 name: tutor
-description: Run an interview-prep tutoring session (spaced review, new material, or interleaved gauntlet) for Jayroop's ML/DL4H/CV courses. Use for any study, quiz, flashcard, revision, or interview-practice request, or when a scheduled tutor wake fires.
-argument-hint: "[w1|w2|w3|mock|retro] (optional — defaults to whatever is due)"
+description: Interview practice for Jayroop's ML, DL4H and CV courses. Points to the Study HQ trainer page, and runs a quiz or mock interview in the chat when asked. Use for any study, quiz, flashcard, revision, or interview-practice request, or when the study trainer task fires.
+argument-hint: "[quiz|mock|fix <card id>] (optional)"
 ---
 
-Follow the full protocol in `study/TUTOR.md` (repo root). In short:
+Practice happens on the trainer page, Study HQ: https://claude.ai/artifact/1AVC1zvbbrLdKpV1CQU5TW. It asks, marks, explains and schedules by itself. `study/README.md` says what is where.
 
-1. **Bootstrap** per TUTOR.md §0 (self-heal workspace, read `study/student_progress.md`, push-notify the window).
-2. Pick the session type from the argument, the time of day, or whatever is due: W1 spaced review + Drive sync · W2 new material (per `study/SYLLABUS.md`) · W3 interleaved gauntlet + flag attack · Saturday mock · Sunday retro.
-3. Quiz interactively — small numbered batches, wait for answers, grade with citations. Formats and rules: TUTOR.md §3. Audience tags: `[AUS]` IntroML, `[OXFORD]` DL4H+CV.
-4. Update ledger + 🚩 flags (§4–§5), then persist everything (§8): student_progress.md, question banks, commit+push, republish the Study HQ artifact.
+- **Practice in general:** give the link and how many cards are due. Read the page's `cards` collection and `settings/main` with the claude-artifacts database tools.
+- **A quiz or mock interview in the chat:** take the questions from `study/trainer/cards.json`, cards that are due first. Ask one at a time and wait for the answer. Say what was wrong, why, and what is right. For a mock, ask the follow-ups an examiner would ask and hold the feedback until the end. Say beforehand that answers given in the chat don't change the due dates on the page.
+- **A wrong or unclear card:** follow "Fix a card" in `study/trainer-tools/SPEC.md`.
+- **The scheduled morning run:** follow its own prompt. Never email or post study questions.
 
-Related tools installed in this repo: teach skill (`.claude/skills/teach/` — workspace conventions used by `study/`), grilling skill (mock-interview pressure), learn-faster-kit commands (`/learn`, `/review`, `/progress`, `/generate-exam`) with state in `study/.learning/`.
+Rules for every question: only the course files in the Drive folder, no calculations, explain the formula, and bring a missed idea back from another angle.
+
+`study/TUTOR.md` and `study/SCHEDULE.md` describe an earlier process. Don't follow them.

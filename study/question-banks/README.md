@@ -1,5 +1,7 @@
 # Question Banks
 
+> Raw material only since 2026-12-23. The questions in use are the cards in `study/trainer/cards.json`. Each file starts with the errors found in it. The figures these items name (`study/figures/*.png`) were never committed; the same pictures are in `study/trainer/img/`.
+
 One file per course. Questions are generated **just-in-time** from the Drive decks during sessions (TUTOR.md §1), then archived here so they are never re-asked verbatim and so mocks can sample from history.
 
 Entry format (append-only, one block per item):

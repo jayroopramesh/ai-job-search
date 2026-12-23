@@ -1,7 +1,36 @@
 # Question Bank — Computer Vision · [OXFORD]
 <!-- Appended by tutor sessions. Sprint: overlap decks only (02, 06, 07, 08, 09, 16, 17, 18); full course in phase 2. -->
 
-> ⚠️ **EMPTY as of 2026-11-11 (D56) — flagged, not forgotten.** 20 CV decks are cached in `study/cache/cv/`; **zero questions are banked here.** The campaign is scheduled to turn CV-only on **20 Nov** and the assessment is **25 Dec (T-44)**, so this is not yet late — but it is the one genuinely hollow artefact on the board, and it was found by an audit that initially *passed* it, because the file exists. Mining starts 20 Nov per SYLLABUS Block 5; the eight overlap decks (02, 06, 07, 08, 09, 16, 17, 18) are the first targets since they were taught in Blocks 1–2 and are half-warm. Recorded here so that the first CV window does not arrive expecting a bank that was never written.
+## Corrections, 2026-12-23
+
+Found while turning this bank into cards. The cards in `study/trainer/cards.json` already have the correct version. The items below keep their old wording and are marked in their heading.
+
+| Item | It says | Correct |
+|---|---|---|
+| 0003 | A finished pixel grid has no frequency content. | It has: the discrete Fourier transform shows it. What a grid cannot show is what the scene contained above the limit. |
+| 0007 | (a) The image width dominates the squared distance. | **Backwards.** A count of blue pixels can reach about a million, a width about a thousand. The count dominates and the width hardly matters. The fix (scaling) is right. |
+| 0010, 0021 | Detail smaller than a patch cannot be recovered. | Too strong. The linear layer sees every pixel of a patch, so fine detail can survive inside the token. What gets coarser is the grid of positions. |
+| 0011 | `Attn(Q,K,V) = softmax(QKᵀ/√d)` | The last factor is missing: `softmax(QKᵀ/√d) V`. |
+| 0014 | (b) Red and blue average to a grey-brown. | To a dull purple. |
+| 0017 | The lecture calls the vector a "transcript". | No. "Transcript" on that slide is the output of a speech example. |
+| 0025, 0026 | The blur kernel changes from `d` to `h` halfway. | It is `d` throughout: `ℱ{g} = ℱ{f}·ℱ{d} + ℱ{n}`. |
+| 0028 | (b) False positives belong to the denominator of precision. | They are also in the false-positive rate, FP/(FP+TN), and that is the number the lecture uses for COMPAS. |
+| 0029 | The lecture presents the reply that the scores were calibrated. | The slides only compare error rates. Calibration is outside knowledge, so the card asks about the two error rates on slides 8 to 11 instead. |
+| 0031, 0042 | The heatmap is a warm band along the bottom edge. | It is hottest in the bottom-left corner. There is no clear band. |
+| 0035 | Diffusion avoids the average because the target is one known noise sample. | Not the reason. Many noises fit one noisy image, so the network returns an average here too. It works because each step is small and its answer has nearly a single peak. |
+| 0036 | The latent space is 3 × H × W. | That is the image. The latent is D × H′ × W′, for example D = 4 and a quarter of the height and width. |
+| 0052 | The slide says "horizontal (!) lines → vertical (!) lines". | The label is only "horizontal (!) lines", and it points at the vertical streak. |
+| 0054 | (a) The join lines give a few isolated peaks. | A whole column of peaks. |
+| 0060 | *b* is the predicted box and *b̂* the true one. | The other way round: *b* is the true box, *b̂* the predicted one. |
+| 0062 | (b) An error of 10 px is the whole of a 20 px box. | It is half of it. |
+| 0063 | The bottom row is recognisable because HOG keeps only orientation. | The HOG dashes are drawn over a dimmed copy of the photo, so that row proves nothing of the kind. |
+| 0065, 0072 | A transformer is permutation-invariant. | Shuffling the tokens shuffles the outputs in the same way (equivariant). It does not leave them unchanged. |
+| 0067 | (b) The view widens downwards and to the left. | It grows upwards. Everything to the left is covered. To the right it gains only one step for each row up, which draws the staircase. |
+| 0068 | (b) With a batch of one there is nothing to average over. | In a CNN there are still all the positions of that image. The statistics are noisy, not missing. |
+| 0070 | (c) The last step is about 3 points, and in relative terms progress is not slowing. | The last step is about 0.6 points, from about 3.6% to 3.0%. Progress slowed in relative terms too. |
+| 0076 | (b) Nothing in the first noise predicts the outcome. | Too strong. The start has some influence, and in a sampler without fresh noise it decides everything. |
+| 0083 | (b) Motion faster than half the frame rate cannot be captured. | The limit is on how often a movement repeats per second, not on how fast something moves. |
+| 0085 | The energy contains (∇Iᵀ𝝁 − ∂I/∂t)². | The slide prints the minus, but its own constraint gives (∇Iᵀ𝝁 + ∂I/∂t)². Probably a slip on the slide. |
 
 ---
 
@@ -20,7 +49,7 @@ The deck's fix: *before* sampling, remove all frequencies greater than half the 
 **Why is throwing information away the better option?** Answer as a mechanism, not "because aliasing is bad."
 > Because the high frequencies are not merely lost when you subsample — they are **re-encoded as false low frequencies** that are indistinguishable from real signal, so they corrupt the data you kept. Blurring first **deletes** them; subsampling without it **disguises** them. A known absence beats an unrecognisable lie.
 
-### QB-CV-0003 · [OXFORD] · forced choice · `02_Filtering` — "Sampling and reconstruction" / "Images as Functions" · not yet asked
+### QB-CV-0003 · [OXFORD] · forced choice · `02_Filtering` — "Sampling and reconstruction" / "Images as Functions" · not yet asked · **see Corrections at the top**
 The deck frames an image two ways: as a grid of pixels, and as a **function**.
 Which framing do you need to state the sampling theorem at all, and why can't the other one express it?
 > The function view. Sampling theory is about **frequency content**, which only exists for a continuous signal being measured at intervals; a finished pixel grid is already the *result* of sampling and has no notion of what was lost. You cannot talk about exceeding a limit from inside the thing the limit produced.
@@ -47,7 +76,7 @@ Max-pooling, 2×2 window, stride 2 — the deck's common case.
 
 *`06_Classification` turned out to carry **nearest-neighbour, embeddings and precision/recall** — which means three of his nine measured flags (FP-1, FP-2, FP-4) can be re-attacked in a third course, using CV's own artefacts instead of IntroML's. That is worth more than generic CV coverage: a flag re-attacked from an unused angle is the one thing the flag protocol actually requires, and these angles have never been used.*
 
-### QB-CV-0007 · [OXFORD] · formula-reading, **FP-1 re-attack from a new course** · `06_Classification` — "Embedding Function Example", slide 12 · **✅ VERIFIED against the PDF 2026-11-27** · served 11-24
+### QB-CV-0007 · [OXFORD] · formula-reading, **FP-1 re-attack from a new course** · `06_Classification` — "Embedding Function Example", slide 12 · **✅ VERIFIED against the PDF 2026-11-27** · served 11-24 · **see Corrections at the top**
 The deck's toy embedding, in its own words: *"We count the number of blue and green pixels. **`φ: ℝ^(H×W×3) → ℝ²`** is easy to visualise. We classify boats vs deer."* *(The deck's symbol is **φ**. Nearest-neighbour classification is taught on its slides 8–11, just before this one; **pairing it with this embedding is my construction, not a line in the deck** — though the deck's own axes are "Blue pixels" against "Green pixels", so a distance in that plane is exactly what it invites.)*
 Classify boats vs deer by **nearest neighbour** in that 2-D space.
 **(a)** Both coordinates are pixel *counts*, so they share a scale. Now replace one axis with **image width in pixels** and keep the other as a blue-pixel count. What happens to the nearest-neighbour decision, and which term in the squared distance tells you?
@@ -66,14 +95,14 @@ The deck splits it explicitly. **Training:** precompute embeddings of all traini
 **(b)** The deck calls the training step "precompute". Is anything actually **learned** there?
 > **(a)** Testing. Every query must be compared against the training set, so cost scales with dataset size at *prediction* time — which is what the kd-tree exists to blunt, by making the lookup sub-linear instead of a full scan. **(b)** No parameters are fitted: "training" here is **storage plus indexing**, which is exactly why it is called a lazy learner. *Third angle on the item he did not answer on 23 Sep (LR-0002), and this time the deck hands him the two-phase split rather than asking for it.*
 
-### QB-CV-0010 · [OXFORD] · mechanism, "why patches" · `08_Transformers` — "CNNs to Transformers" (ViT, Dosovitskiy 2021) · not yet asked
+### QB-CV-0010 · [OXFORD] · mechanism, "why patches" · `08_Transformers` — "CNNs to Transformers" (ViT, Dosovitskiy 2021) · not yet asked · **see Corrections at the top**
 The paper title the deck leads with: ***"An image is worth 16×16 words."***
 **(a)** Why cut the image into patches at all, rather than feeding pixels as tokens?
 **(b)** Connect this to `QB-CV-0005`. What have you done to the spatial sampling rate, and what is the standing warning?
 > **(a)** Attention cost grows quadratically in the number of tokens, so pixels-as-tokens is intractable; a patch is a token-sized unit that keeps the sequence short enough. **(b)** Patching is **subsampling with a stride equal to the patch size** — so the aliasing warning from the filtering deck applies here too, and fine detail smaller than a patch cannot be recovered downstream. **That makes three decks saying one thing: stride, patching and subsampling are the same operation under different names.**
 > ⚠️ **Shares an answer with QB-CV-0012.** *"Attention cost is quadratic in the number of tokens, which is why ViT patches first"* answers **0010(a)** and **0012(b)**. They are different questions, but a pass on both is **one measurement, not two** — do not log them as independent evidence, and serve them well apart.
 
-### QB-CV-0011 · 🔒 **RESERVED — mock #3 item 7; do not serve before the mock is posted** · [OXFORD] · structural, the asymmetry · `08_Transformers` — "Attention", slide 14 · **✅ VERIFIED against the PDF 2026-11-26** · not yet asked
+### QB-CV-0011 · 🔒 **RESERVED — mock #3 item 7; do not serve before the mock is posted** · [OXFORD] · structural, the asymmetry · `08_Transformers` — "Attention", slide 14 · **✅ VERIFIED against the PDF 2026-11-26** · not yet asked · **see Corrections at the top**
 **Your deck writes all three the same:** *"A query function `Q: ℝ^d → ℝ^d` · A key function `K: ℝ^d → ℝ^d` · A value function `V: ℝ^d → ℝ^d`"*, and later `Attn(Q,K,V) = softmax(QKᵀ/√d)`. The original Transformer instead gives query and key a shared width `d_k` and the value its own `d_v`.
 **(a)** Which of the three comes from the token doing the looking, and which come from the tokens being looked at?
 **(b)** One of those two dimension choices is **forced** and the other is **free**. Which is which, and what forces it?
@@ -98,7 +127,7 @@ The deck's list of what self-supervision has to do ends on a blunt one: *"Often:
 **(b)** Give a concrete trivial solution for a pretext task of your choice.
 > **(a)** Because the pretext task is a **proxy** — you only care about the representation it forces the network to build, so any shortcut that solves the pretext *without* building that representation defeats the entire point while still minimising the loss. The loss cannot tell you this happened. **(b)** E.g. inpainting where the mask boundary leaks colour statistics, so the model interpolates edges rather than learning objects; or a rotation-prediction task on images with visible watermarks or sky-at-top priors.
 
-### QB-CV-0014 · [OXFORD] · mechanism, **FP-6/FP-5 re-attack in a third setting** · `18_Unsupervised` — "Inherent Ambiguity" / "Failure Cases" · not yet asked
+### QB-CV-0014 · [OXFORD] · mechanism, **FP-6/FP-5 re-attack in a third setting** · `18_Unsupervised` — "Inherent Ambiguity" / "Failure Cases" · not yet asked · **see Corrections at the top**
 Colorization from greyscale. The deck shows **Prediction** beside **Ground Truth** under the heading *Inherent Ambiguity*, and the predictions come out **washed out**.
 **(a)** A grey car could plausibly have been red or blue. What does that make the ground-truth colour, statistically?
 **(b)** Train this with a squared-error loss. What colour does the model produce for that car, and **why is that the loss's fault rather than the model's?**
@@ -114,7 +143,7 @@ Handcrafted features *"(almost) worked"* for image retrieval, structure-from-mot
 **Say what that sentence means.** The lazy answer is "deep learning is better" — that is a label, not a mechanism.
 > Finding individual discriminative cues by hand was often possible; **combining** them was not. Any rule you write to weigh cue A against cue B is itself a representation of the problem, of roughly the same difficulty as the one you were trying to avoid — so hand-design just relocates the hard part instead of removing it. **Learning wins because it learns the fusion**, not because any single learned feature beats a hand-designed one.
 
-### QB-CV-0017 · [OXFORD] · structural · `17_RepresentationLearning` — "Representation Mathematical Model" / "Representations" · not yet asked
+### QB-CV-0017 · [OXFORD] · structural · `17_RepresentationLearning` — "Representation Mathematical Model" / "Representations" · not yet asked · **see Corrections at the top**
 The deck pairs an image with a vector of numbers and calls the vector a *"transcript"*, then feeds it to e.g. a classifier.
 **(a)** What is the representation's job, stated so that it does not mention neural networks?
 **(b)** Two different images of the same cat should give what, and two images of different animals should give what?
@@ -140,7 +169,7 @@ You need to convolve a large image with a large kernel.
 **Which domain, and what decides it?**
 > Frequency. Spatial convolution costs roughly (image pixels × kernel pixels); in frequency it is **two transforms, one elementwise multiply, one inverse transform**. The crossover is kernel size: tiny kernels are cheaper convolved directly, large ones are far cheaper multiplied. **The theorem is not just an identity, it is a performance decision** — and saying which way it goes *and why* is the mechanism.
 
-### QB-CV-0021 · 🔒 **RESERVED — mock #3 item 1; do not serve before the mock is posted** · [OXFORD] · interview-style, the four-deck chain · `03_FourierTransforms` — "Observation 1", **slide 3** · **✅ VERIFIED against the PDF 2026-12-11** · not yet asked
+### QB-CV-0021 · 🔒 **RESERVED — mock #3 item 1; do not serve before the mock is posted** · [OXFORD] · interview-style, the four-deck chain · `03_FourierTransforms` — "Observation 1", **slide 3** · **✅ VERIFIED against the PDF 2026-12-11** · not yet asked · **see Corrections at the top**
 The deck opens by pointing back: *"From lecture 02: down-sampling leads to aliasing."*
 **Tell the whole story across the course in four steps**, naming where each piece comes from.
 > **02** states the constraint (Nyquist: sample at ≥ 2× the max frequency, or high content masquerades as low — aliasing). **03** supplies the tool (convolution theorem: a blur *is* a low-pass, so you can delete the offending frequencies before sampling). **07** performs the operation without naming it (stride > 1 **is** subsampling — so stride without a blur aliases). **08** performs it again at a coarser grain (ViT patching is subsampling with stride = patch size, and detail below patch scale is unrecoverable). **One constraint, one tool, two silent applications.** *This is the single most reusable answer in the CV material, and the lecturer draws the first link himself.*
@@ -167,13 +196,13 @@ The naive approach: *"Slide a window over the whole image. Classify the centre p
 
 *`04_Restoration` is the **fifth deck in the Fourier chain** and the one that shows why the chain has a limit. `20_EthicsPrivacy` turns out to be **FP-4 with stakes** — it recaps the same confusion matrix he has twice swapped, in a case where a false positive is a longer prison sentence. That is the sixth cross-course link, and the most likely thing an examiner opens an ethics question with.*
 
-### QB-CV-0025 · 🔒 **RESERVED — mock #3 item 3; do not serve before the mock is posted** · [OXFORD] · formula-reading, extends the chain · `04_Restoration` — "Modelling Degradation" / "Degradation Model" · not yet asked · **✅ VERIFIED 2026-11-26 (kernel is `d`; corrected)**
+### QB-CV-0025 · 🔒 **RESERVED — mock #3 item 3; do not serve before the mock is posted** · [OXFORD] · formula-reading, extends the chain · `04_Restoration` — "Modelling Degradation" / "Degradation Model" · not yet asked · **✅ VERIFIED 2026-11-26 (kernel is `d`; corrected)** · **see Corrections at the top**
 The deck models an observed image as `g(x,y) = ∬ d(x−u, y−v) f(u,v) du dv + n(x,y)` — i.e. **`g = f ∗ d + n`**: the true image convolved with the kernel `d`, plus noise. *(The deck names the kernel **`d`**; much of the literature calls it `h`. Convolution commutes, so which factor carries the shift does not matter.)*
 **(a)** Name each of the four symbols.
 **(b)** By the convolution theorem (`03`), `ℱ{g} = ℱ{f}·ℱ{h} + ℱ{n}`. So restoring `f` looks like simple division. **Why is that a trap?**
 > **(a)** `g` observed, `f` true scene, `d` the blur kernel, `n` additive noise. **(b)** Because dividing by `ℱ{d}` also divides the **noise** by it — and `ℱ{d}` is near zero at high frequencies, exactly where a blur has destroyed information. Dividing a noise term by something near zero **amplifies it without bound**, so naive inverse filtering returns a picture of amplified noise. *This is the limit of the chain: `03`'s theorem says restoration is division, and `04` says the noise term is why you cannot just do it.*
 
-### QB-CV-0026 · [OXFORD] · definition + "why it matters" · `04_Restoration` — "Degradation Model" (PSF) · not yet asked
+### QB-CV-0026 · [OXFORD] · definition + "why it matters" · `04_Restoration` — "Degradation Model" (PSF) · not yet asked · **see Corrections at the top**
 The deck: *"`d(x,y)` is called the **impulse response** or **point spread function** of the imaging system."* **✅ VERIFIED against the PDF 2026-11-26** — the extraction rendered this symbol as an unreadable glyph and it was transcribed as `h` from convention.
 **(a)** What does the name *point spread function* literally describe?
 **(b)** Why does knowing `d` decide whether restoration is possible at all?
@@ -184,13 +213,13 @@ The deck adds its own hedge: *"This is only one way of modelling degradation. Ot
 **What is this model assuming?** Name two assumptions and say what each buys.
 > **Linearity and shift-invariance** (the same blur everywhere, so degradation is a convolution) and **additive, signal-independent noise.** They buy you the convolution theorem and therefore a frequency-domain solution. They fail for **spatially varying blur** (motion in part of the frame, depth-dependent defocus) and for **multiplicative or Poisson noise**, which is what low-light and medical imaging actually have. *Same shape as the Naive Bayes item in IntroML: an assumption that is obviously false, kept because of what it makes computable — and the answer is always what it buys versus where it breaks.*
 
-### QB-CV-0028 · [OXFORD] · **FP-4 re-attack, with stakes** · `20_EthicsPrivacy` — "Case Study: COMPAS" / "Recap: Error Metrics" · not yet asked
+### QB-CV-0028 · [OXFORD] · **FP-4 re-attack, with stakes** · `20_EthicsPrivacy` — "Case Study: COMPAS" / "Recap: Error Metrics" · not yet asked · **see Corrections at the top**
 COMPAS predicts recidivism, and the deck notes its scores **influenced criminal sentences** in New York, Wisconsin, California and Florida.
 **(a)** For this classifier, say in plain words what a **false positive** and a **false negative** each mean *to the person*.
 **(b)** Which error does a longer sentence follow from, and which denominator is it in?
 > **(a)** False positive: predicted to re-offend, **did not** — a person punished for a crime they were never going to commit. False negative: predicted safe, did re-offend. **(b)** The harm from the sentencing decision follows the **false positive**, which sits in precision's denominator (TP+FP, "everything I flagged"). *Third course, same two denominators he swapped twice on D1 — and here naming the wrong one gets the ethics of the case backwards, which is why this is the version worth remembering.*
 
-### QB-CV-0029 · [OXFORD] · interview-style, the impossibility · `20_EthicsPrivacy` — "Case Study: COMPAS" (ProPublica, >7000 people, Broward County) · **SERVED 11-26**
+### QB-CV-0029 · [OXFORD] · interview-style, the impossibility · `20_EthicsPrivacy` — "Case Study: COMPAS" (ProPublica, >7000 people, Broward County) · **SERVED 11-26** · **see Corrections at the top**
 ProPublica analysed COMPAS scores for over 7,000 arrests and found the error rates fell differently across groups; the vendor replied that the scores were **calibrated** — a given score meant the same re-offence probability for everyone.
 **Both claims were true. How?**
 > Because they are **different fairness criteria, and when base rates differ between groups they cannot both hold.** Calibration fixes *what a score means*; equal false-positive rates fix *who bears the cost of being wrong*. Satisfy one and the other must break. **So "is this model fair?" has no answer until you say which definition you mean** — and the choice is a decision about who absorbs the error, which is a question for the people affected, not a hyperparameter. *If an examiner asks one ethics question, it is likely to be this one, and the answer that scores is naming the trade-off rather than picking a side.*
@@ -213,7 +242,7 @@ Slide 17: ***"Surprising fact: COMPAS gives very different outcomes for white vs
 
 *`09_VisualizationUnderstanding` and `16_GenerativeModels` are **overlap** decks — they were named in "all 8 overlap decks mined" on 18 Nov and have produced zero items until now. Both are among the most valuable in the course. 09 is **FP-9 pointed at a model**; 16 contains the item that reads the L1/L2 anchor from the other side, which is the **seventh cross-course link**.*
 
-### QB-CV-0031 · [OXFORD] · mechanism, **FP-9 in a mirror** · `09_VisualizationUnderstanding` — "Clever Hans" / "Does the model know what a horse is?" · **SERVED 11-24**
+### QB-CV-0031 · [OXFORD] · mechanism, **FP-9 in a mirror** · `09_VisualizationUnderstanding` — "Clever Hans" / "Does the model know what a horse is?" · **SERVED 11-24** · **see Corrections at the top**
 The deck tells the story of **Clever Hans** (a German horse, 1895–1916, that appeared to do arithmetic) and then shows a PASCAL VOC horse classifier with high accuracy whose **average** heatmap, over all horse images, is a warm band along the **bottom edge** with its hottest point in the **bottom-left corner** — exactly where a **copyright watermark** sits — and **no horse-shaped structure at all.** *(Figure inspected 2026-11-26. The single-image heatmap is messier, with some warmth on the horse itself; the **average** one is the clean evidence, and it is what `study/figures/qb-cv-0042-horse-heatmap.png` shows.)*
 **(a)** What was actually wrong with the Clever Hans conclusion?
 **(b)** What does the heatmap say about the classifier?
@@ -242,14 +271,14 @@ The deck decomposes an image's likelihood by the chain rule: **`p(x) = Π_i p(x_
 > **(a)** Because the chain rule is an **identity** — every joint distribution factorises this way, with no assumption added. So modelling each conditional gives the exact likelihood, which you can maximise directly and, crucially, **evaluate on a test set**. **(b)** Generation is **sequential**: each pixel is conditioned on all the ones before it, so producing one image costs as many forward passes as there are pixels, and none of them can be done in parallel.
 > *Pair this with QB-CV-0036: both autoregressive models and diffusion buy quality by spending many passes per sample. Different reason, same bill.*
 
-### QB-CV-0035 · 🔒 **RESERVED — mock #3 item 5; do not serve before the mock is posted** · [OXFORD] · **the seventh cross-course link — the L2 anchor read from the other side** · `16_GenerativeModels` — "Training a diffusion model" · re-attacks FP-6 · not yet asked · **✅ VERIFIED 2026-11-26 (slide 31; network is `f`, corrected)**
+### QB-CV-0035 · 🔒 **RESERVED — mock #3 item 5; do not serve before the mock is posted** · [OXFORD] · **the seventh cross-course link — the L2 anchor read from the other side** · `16_GenerativeModels` — "Training a diffusion model" · re-attacks FP-6 · not yet asked · **✅ VERIFIED 2026-11-26 (slide 31; network is `f`, corrected)** · **see Corrections at the top**
 Diffusion trains with what the deck calls a **"simple L2 loss"**: the slide reads `Loss ‖f(x_t, t) − ε_t‖²₂` over training examples `(x_t, ε_t)`. **✅ VERIFIED against the PDF 2026-11-26** — *the deck names the network **`f`**; the DDPM paper writes `ε_θ`, and this item previously used that symbol as though it were the deck's.*
 But the colorization anchor (QB-CV-0014, and FP-6 on the flag sheet) says squared error **fails exactly when the target is ambiguous**, returning the mean of the modes and painting a colour nobody would choose.
 **Both statements are true. So why doesn't diffusion suffer the colorization problem?**
 > Because the regression target is **not an ambiguous image** — it is **the specific noise sample that was actually added** to make `x_t`. That is one known value, not one draw from a distribution over plausible answers, so **the conditional mean is the right thing to return.** The multimodality has not gone away; it lives in the **iteration**. Each reverse step is a small, nearly single-peaked correction, and the many plausible final images come from the chain of fresh samples (`z ~ N(0,I)` injected at each step), not from any one regression target.
 > **So the rule was never "L2 is bad."** It is: **L2 returns the conditional mean, which is correct precisely when the target is single-peaked.** Diffusion *engineered its target to be single-peaked*; colorization did not. **Same principle, opposite verdict** — and being able to say that is the difference between having memorised the anchor and understanding it.
 
-### QB-CV-0036 · [OXFORD] · structural, "name the axis" · `16_GenerativeModels` — "Sampling from a diffusion model", slide 32 / "Latent diffusion" · **✅ VERIFIED against the PDF 2026-11-27** · not yet asked
+### QB-CV-0036 · [OXFORD] · structural, "name the axis" · `16_GenerativeModels` — "Sampling from a diffusion model", slide 32 / "Latent diffusion" · **✅ VERIFIED against the PDF 2026-11-27** · not yet asked · **see Corrections at the top**
 The sampling loop runs `for t = T, …, 1`, and the deck states plainly: *"Evaluate diffusion model T times to generate one sample."* It then offers **latent diffusion** — compress the image first with a VQ-VAE and diffuse in a `3 × H × W` latent space — as the way to make it **cheaper**.
 **Which cost does latent diffusion reduce, and which does it leave untouched?**
 > It reduces the **cost per evaluation**: each of the T passes now runs on a small latent grid instead of full-resolution pixels. It does **not reduce T**, so the number of **sequential, un-parallelisable steps is unchanged** — the latency floor is still T model calls deep.
@@ -301,7 +330,7 @@ Brute-force matching: *"for each descriptor in the first image, return the one w
 
 *`study/figures/` now exists. Picture questions are a listed §3 format that had never once been used in the CV era, and they are plausibly the format most likely to get a reply from someone long silent: a ten-second look rather than a paragraph. The figure below was pulled from the real PDF, **rendered, looked at, and cropped so the slide's own answer line is not visible.***
 
-### QB-CV-0042 · [OXFORD] · **picture question — FP-9, the dominant flag** · `09_VisualizationUnderstanding` — "Does the model know what a horse is?", slide 9 · **✅ VERIFIED against the PDF 2026-11-26, figure rendered and inspected** · **SERVED 11-27**
+### QB-CV-0042 · [OXFORD] · **picture question — FP-9, the dominant flag** · `09_VisualizationUnderstanding` — "Does the model know what a horse is?", slide 9 · **✅ VERIFIED against the PDF 2026-11-26, figure rendered and inspected** · **SERVED 11-27** · **see Corrections at the top**
 **Figure:** `study/figures/qb-cv-0042-horse-heatmap.png` — the slide's three panels (input · heatmap for "horse" · average heatmap over all horse images), **cropped above the deck's own answer line.** Send with `SendUserFile`.
 The classifier scores **high accuracy** on this dataset. The deck asks: *"Evaluation accuracy is high — does that mean yes?"*
 **(a)** Look at the **third** panel — the average heatmap across *all* horse images. Describe where the model is looking. What is **not** there?
@@ -384,7 +413,7 @@ Two slides, each posing its own question over an image/magnitude pair.
 > **(a)** The deck's answer: **"inverse effect for the magnitude."** Make the image **bigger** and its spectrum gets **smaller/more compact** — stretching in space compresses in frequency, and vice versa. *Intuition: a feature spread over more pixels varies more slowly, which is a lower frequency.* **(b)** The deck's answer: **"rotates the same way."** Rotation is the one that does **not** invert.
 > *Both are one-word answers and both are directions, which is exactly the shape that catches FP-5. **Scale inverts, rotation does not** — and knowing which of two similar-looking transforms flips is worth more than being able to define either.*
 
-### QB-CV-0052 · [OXFORD] · forced-choice direction, reading a spectrum · `03_FourierTransforms` — "Interpreting DFTs", slides 28–29 · **✅ VERIFIED 2026-11-30** · **SERVED 12-11 — part (b) only** *(the horizontal-stripes direction; (a) held back as the duller half)*
+### QB-CV-0052 · [OXFORD] · forced-choice direction, reading a spectrum · `03_FourierTransforms` — "Interpreting DFTs", slides 28–29 · **✅ VERIFIED 2026-11-30** · **SERVED 12-11 — part (b) only** *(the horizontal-stripes direction; (a) held back as the duller half)* · **see Corrections at the top**
 The deck gives two reading rules. Slide 29: *"Away from the centre: high-frequency details. Close to the centre: low frequencies."* Slide 28 pairs an image of **horizontal lines** with its magnitude, annotated *"horizontal (!) lines → vertical (!) lines"*.
 **(a)** A spectrum with almost all its energy packed near the centre — what does the image look like?
 **(b)** An image of horizontal stripes produces what in the magnitude image, and why the exclamation marks?
@@ -398,7 +427,7 @@ The deck gives two reading rules. Slide 29: *"Away from the centre: high-frequen
 > **(a)** **The phase.** Reconstructing from magnitude alone gives an unrecognisable mess; reconstructing from phase alone (with flat magnitude) still shows the scene's edges and layout. **(b)** Magnitude says **how much** of each frequency is present — the overall energy distribution, which is broadly similar across natural photographs. Phase says **where** those frequencies sit relative to one another, and **alignment is what makes an edge**: structure lives in the phase.
 > *Worth having because it is counter-intuitive — the magnitude panel is the one that **looks** informative, and it is the one you could throw away.*
 
-### QB-CV-0054 · [OXFORD] · applied, "why does this work" · `03_FourierTransforms` — "Removing periodic patterns", slide 36 · **✅ VERIFIED 2026-11-30** · not yet asked
+### QB-CV-0054 · [OXFORD] · applied, "why does this work" · `03_FourierTransforms` — "Removing periodic patterns", slide 36 · **✅ VERIFIED 2026-11-30** · not yet asked · **see Corrections at the top**
 The deck takes a **lunar orbital image from 1966** marred by scanning **join lines**, shows its magnitude image, **removes isolated peaks** from the spectrum, and transforms back: *"join lines removed."*
 **(a)** Why do the join lines show up as a few **isolated peaks** rather than being spread through the spectrum?
 **(b)** So why can a blur not do this job?
@@ -448,7 +477,7 @@ The deck's pre-deep-learning detector: *"Objective: detect standing people • S
 > · HOG describes a **whole sliding window in a fixed upright orientation**, in order to have an SVM answer **person / not-person** — so it must *not* be rotation-invariant. An upright person is the thing you are detecting; the same gradients rotated 90° are a different answer.
 > **The transferable point: invariance is not a virtue in itself. It is chosen per task — you build in invariance to exactly the transformations that should not change your answer, and no others.**
 
-### QB-CV-0060 · [OXFORD] · **formula-reading, "what is each symbol for"** · `10_ObjectDetection` — "Multi-task loss", slide 45 · **✅ VERIFIED 2026-12-01** · not yet asked
+### QB-CV-0060 · [OXFORD] · **formula-reading, "what is each symbol for"** · `10_ObjectDetection` — "Multi-task loss", slide 45 · **✅ VERIFIED 2026-12-01** · not yet asked · **see Corrections at the top**
 The deck gives the detector's training objective as
 > **L(y, P, b, b̂) = −log P(y) + λ · 𝕀[y ≥ 1] · L_reg(b, b̂)**
 
@@ -470,7 +499,7 @@ Then the next design writes **f_I = FCN(I)**, and introduces **RoIPool**: *"Tran
 > **(b)** The **fully-connected classification and regression head**: it has a fixed number of input weights, so it requires a fixed-length input vector. Convolution will happily consume any input size; an FC layer will not. *This is the same constraint that fixes the input size of a classification CNN — it was always the FC layer, never the convolutions.*
 > *Worth noticing the price, which the deck names in a single word: **"Snapped"**. The region's boundary is **quantised to the feature grid**, so the patch you pool is not exactly the box you asked for — a misalignment that gets worse the more the network has downsampled.*
 
-### QB-CV-0062 · [OXFORD] · **interview-style with a follow-up chain — two design decisions, each with its reason on the slide** · `10_ObjectDetection` — "Two-Stage Detectors" slide 51, "Single Stage Detector: YOLO" slide 52, "YOLO – Training Loss" slide 54 · **✅ VERIFIED 2026-12-01** · not yet asked
+### QB-CV-0062 · [OXFORD] · **interview-style with a follow-up chain — two design decisions, each with its reason on the slide** · `10_ObjectDetection` — "Two-Stage Detectors" slide 51, "Single Stage Detector: YOLO" slide 52, "YOLO – Training Loss" slide 54 · **✅ VERIFIED 2026-12-01** · not yet asked · **see Corrections at the top**
 The deck sets up the move: *"So far: two-stage detectors. 1. Create proposals 2. Classify & update/move proposals. **Can we do it in one step?**"* — and answers with YOLO: *"**Divide the image into a coarse grid** and directly predict class label and a few candidate boxes **for each grid cell**."* Its loss slide then annotates two choices:
 > *"**Small deviations matter less for larger boxes than for smaller boxes**"* · *"**Down-weight loss from boxes that don't contain objects (λ_noobj = 0.5)**"*
 
@@ -481,7 +510,7 @@ The deck sets up the move: *"So far: two-stage detectors. 1. Create proposals 2.
 > **(b)** That a **fixed absolute error must be charged more heavily on a small box than a large one** — 10 px of slop on a 500 px box is nothing, on a 20 px box it is the whole object — whereas a plain squared error on width and height charges both identically. So the size term must be **compressed**: penalise the error in a **sublinear function** of the size rather than in the size itself, which makes the same absolute deviation cost more when the box is small.
 > *Oral caveat, and say it: the slide gives you the **principle**. The standard implementation of it is to regress **√w and √h** instead of w and h — if you name that, name it as the usual mechanism for the reason the slide states, not as something the slide says.*
 
-### QB-CV-0063 · [OXFORD] · **picture question** — `study/figures/qb-cv-0063-hog-examples.png` · `10_ObjectDetection` — "Examples", slide 11 (image from A. Zisserman) · **✅ VERIFIED 2026-12-01 (rendered and read)** · not yet asked
+### QB-CV-0063 · [OXFORD] · **picture question** — `study/figures/qb-cv-0063-hog-examples.png` · `10_ObjectDetection` — "Examples", slide 11 (image from A. Zisserman) · **✅ VERIFIED 2026-12-01 (rendered and read)** · not yet asked · **see Corrections at the top**
 Six pedestrian crops in three rows, labelled by the deck: **Image** · **Dominant gradient** (one green line segment per cell) · **HOG**.
 **(a)** Row 2 keeps one orientation per cell; row 3 keeps the HOG. What did row 2 throw away, and why is it worth the extra dimensions to keep it?
 **(b)** Look at where the green segments actually are in row 2 — they cover the pavement, the building edges and the grass about as densely as they cover the person. What does that tell you about what HOG is?
@@ -498,7 +527,7 @@ A feature-map volume with **one cell shaded red**; **four boxes** — orange, re
 > **(b)** Because objectness is asked **per anchor**, not per location — a tall narrow box and a wide short box at the same point are *different hypotheses* and must get different answers. Over an H×W feature map with *k* anchors that is **H×W×k objectness scores** (plus a box refinement each), a dense field of hypotheses produced by **one convolutional pass**, which is the entire economy of the design. **And note precisely what is being asked: *"anchor is object?"* — binary objectness, not class.** Deciding *which* class comes later, which is exactly what still makes this a **two-stage** detector.
 > **(c)** **No — it is the honest picture.** An anchor is a fixed-size box centred on a feature position, so positions near the border genuinely generate anchors hanging off the image. *(What implementations do about them — clip or discard — is standard practice, not something this slide says.)*
 
-### QB-CV-0065 · [OXFORD] · **picture question, interview-style with a follow-up chain — the capstone of the deck** — `study/figures/qb-cv-0065-detr.png` · `10_ObjectDetection` — "Detection Transformer (DETR)", slide 56 (N. Carion et al., ECCV 2020) · **✅ VERIFIED 2026-12-01 (rendered and read)** · not yet asked
+### QB-CV-0065 · [OXFORD] · **picture question, interview-style with a follow-up chain — the capstone of the deck** — `study/figures/qb-cv-0065-detr.png` · `10_ObjectDetection` — "Detection Transformer (DETR)", slide 56 (N. Carion et al., ECCV 2020) · **✅ VERIFIED 2026-12-01 (rendered and read)** · not yet asked · **see Corrections at the top**
 The slide is **a title, a citation and a figure** — there is no prose on it. The figure: `image → CNN → set of image features → transformer encoder-decoder → set of box predictions → bipartite matching loss`, with the detail panel underneath showing **backbone** (CNN features **+ positional encoding**) → **encoder** → **decoder**, fed by four coloured ***object queries*** → **prediction heads**, one **FFN per query**, emitting `class, box` / `no object` / `class, box` / `no object`. In the matching panel: three predicted boxes against two ground-truth gulls, with **two lines terminating at "no object (∅)"**.
 **(a)** Where did the anchors go?
 **(b)** What is the matching panel computing, and why must it be **one-to-one**?
@@ -523,7 +552,7 @@ with the lecturer's own three arrows: `1/D(u,v)` → **"Filter inversion"** · t
 > *Not a question, and you will not be asked to derive it: the slide-15 and slide-18 forms are the same filter, via `1/D = D*/|D|²` and `SNR = S/K`, in the **S = 1** case that slide 15's own last line calls the usual one. **Carry the sentence, not the algebra:** the Wiener filter is the naive inversion with a per-frequency volume knob.*
 > *Why this item exists: FP-9 fires when an answer restates the situation instead of naming a mechanism. Here the mechanism is a single bracket and the lecturer has already labelled it — "it handles noise better" scores nothing; **"as |D| → 0 the scaling factor goes to zero, so the frequency is dropped instead of amplified" is the answer.***
 
-### QB-CV-0067 · [OXFORD] · **picture question — the architecture quietly failing to deliver what the factorisation promised** — `study/figures/qb-cv-0067-blind-spot.png` · `16_GenerativeModels` — "Learning – CNN Receptive Field", slide 18 · **✅ VERIFIED 2026-12-01 (rendered and read)** · not yet asked
+### QB-CV-0067 · [OXFORD] · **picture question — the architecture quietly failing to deliver what the factorisation promised** — `study/figures/qb-cv-0067-blind-spot.png` · `16_GenerativeModels` — "Learning – CNN Receptive Field", slide 18 · **✅ VERIFIED 2026-12-01 (rendered and read)** · not yet asked · **see Corrections at the top**
 A pixelated face. The pixel being predicted is marked **x**. A large **green** region covers everything above x and the pixels to its left on its own row. A small **blue staircase** sits immediately to the upper-right of x, labelled by the deck with one arrow and two words: ***"blind spot"***.
 Four slides earlier the deck wrote the model's whole premise as `p(x₁) · p(x₂|x₁) · p(x₃|x₁,x₂) … p(x_N|x₁,…,x_{N−1})`.
 **(a)** What is green, what is blue, and why is blue a problem rather than a design choice?
@@ -534,7 +563,7 @@ Four slides earlier the deck wrote the model's whole premise as `p(x₁) · p(x�
 > **(c)** ***The factorisation promises conditioning on every previous pixel; the masked-convolution stack delivers conditioning on most of them, and the shortfall is a shape nobody chose.***
 > *This is the course's recurring theme in a new costume. Clever Hans: a number without a mechanism is worthless. ROAR: an explanation without a benchmark is worthless. Here: **a probabilistic model is only as honest as the architecture that implements it** — the equation was right and the network silently did something else. Note too that the fix is not more layers; more layers make the staircase longer, not shorter.*
 
-### QB-CV-0068 · [OXFORD] · **picture question, odd-one-out** — `study/figures/qb-cv-0068-normalisation.png` · `08_Transformers` — "Other Normalisation Layers", slide 32 (Wu and He, "Group Normalization", ECCV 2018) · **✅ VERIFIED 2026-12-02 (rendered and read)** · not yet asked
+### QB-CV-0068 · [OXFORD] · **picture question, odd-one-out** — `study/figures/qb-cv-0068-normalisation.png` · `08_Transformers` — "Other Normalisation Layers", slide 32 (Wu and He, "Group Normalization", ECCV 2018) · **✅ VERIFIED 2026-12-02 (rendered and read)** · not yet asked · **see Corrections at the top**
 Four cubes side by side — **Batch Norm · Layer Norm · Instance Norm · Group Norm**. Each has axes **H,W** (vertical), **C** (left) and **N** (depth), and a **blue region** marking the values averaged over to produce one mean and variance. *The slide is a title, a citation and this figure; it contains no other text.*
 **(a)** Three of the four share something the fourth does not. Which is the odd one out, and state the difference **as geometry**.
 **(b)** Give two practical consequences of that geometry.
@@ -553,7 +582,7 @@ Slide 32 gives the formula: **softmax_k(Ŷ, τ) = exp(Ŷ_k/τ) / Σ_j exp(Ŷ_j/�
 > **(b)** τ divides **the logits**, so it rescales **the gaps between them**. Small τ magnifies every gap, the exponential blows up the largest one, and it takes all the mass. Large τ shrinks every gap toward zero; when the exponents are all nearly equal the softmax of them is nearly uniform. *So temperature is not adding or removing information — it is restating the same gaps on a different scale.*
 > **(c)** ***The ranking.*** Class 4 is the tallest bar in all five panels, and class 0 is second in all five. **τ cannot change the prediction, only how confident it looks.** It matters because it separates two things that get conflated: **what the model picks** is temperature-independent, while **how sure it appears** is a dial someone chose. *Tie this to COMPAS (QB-CV-0029): a calibration claim is a claim about the probabilities, and the probabilities have a free parameter in them. "The model was 95% confident" is not fully a fact about the model.*
 
-### QB-CV-0070 · [OXFORD] · **picture question, read the scatter** — `study/figures/qb-cv-0070-imagenet.png` · `06_Classification` — "ImageNet Classification Challenge", slide 39 (A. Krizhevsky et al., 2012) · **✅ VERIFIED 2026-12-02 (rendered and read)** · not yet asked
+### QB-CV-0070 · [OXFORD] · **picture question, read the scatter** — `study/figures/qb-cv-0070-imagenet.png` · `06_Classification` — "ImageNet Classification Challenge", slide 39 (A. Krizhevsky et al., 2012) · **✅ VERIFIED 2026-12-02 (rendered and read)** · not yet asked · **see Corrections at the top**
 A scatter of ImageNet competition error rates, 2011 → 2016, one circle per entry. Two arrows: **"SIFT-based"** points at the *lowest* 2011 point (error roughly 0.26), and **"First *deep* method on this benchmark"** points at an isolated 2012 point at roughly 0.155 while **five other 2012 entries sit between about 0.26 and 0.34**.
 **(a)** State what the 2012 column shows, being careful about *which* 2011 point the first arrow picks out.
 **(b)** There is a second story in this chart that has nothing to do with any single point. What happens to the **spread** across the six years, and what does that mean?
@@ -569,7 +598,7 @@ Two panels of blue circles and orange triangles. **Left, "Linearly separable":**
 > **(a)** Because **one class is not contiguous**: orange occupies two separate regions with blue between them. No single hyperplane can carve out a middle band — any line that puts the left oranges on one side puts the right oranges on the same side as the blues. *The classes are perfectly distinguishable here; the **shape of the boundary** you are allowed to draw is what fails.*
 > **(b)** **Either, which is the point** — a nonlinear classifier can draw the band, or a different embedding can move the two orange clusters together and make the left panel out of the right one. So **"not linearly separable" is never a statement about the data alone; it is a statement about the data *in the space you chose to put it in*.** *Change the axes and the problem changes difficulty — which is exactly what QB-CV-0007 asks when it swaps a pixel count for an image width, and exactly what a learned embedding is for.*
 
-### QB-CV-0072 · 🔒 **RESERVED — hands over the answer to mock #3 item 1 (partial — the ViT-patching step); do not serve before the mock is posted** · [OXFORD] · **picture question with a follow-up chain — the fourth link in the aliasing chain, and a token that is not a patch** — `study/figures/qb-cv-0072-vit.png` · `08_Transformers` — "Vision Transformer", slide 35 (with slide 34: *"Split image into 16x16 patches. A linear layer that maps each patch to…"*) · **✅ VERIFIED 2026-12-02 (rendered and read)** · not yet asked
+### QB-CV-0072 · 🔒 **RESERVED — hands over the answer to mock #3 item 1 (partial — the ViT-patching step); do not serve before the mock is posted** · [OXFORD] · **picture question with a follow-up chain — the fourth link in the aliasing chain, and a token that is not a patch** — `study/figures/qb-cv-0072-vit.png` · `08_Transformers` — "Vision Transformer", slide 35 (with slide 34: *"Split image into 16x16 patches. A linear layer that maps each patch to…"*) · **✅ VERIFIED 2026-12-02 (rendered and read)** · not yet asked · **see Corrections at the top**
 The ViT figure: an image tiled into patches → **"Linear Projection of Flattened Patches"** → tokens **0–9** under the label **"Patch + Position Embedding"**, where token **0** carries an asterisk and the footnote ***"Extra learnable [class] embedding"*** → **Transformer Encoder** → **MLP Head** → Class. The encoder panel on the right repeats **L ×**: Norm → Multi-Head Attention → ⊕ → Norm → MLP → ⊕.
 **(a)** Token 0 is not a patch and carries no image content. Why does it exist?
 **(b)** The image became tokens through **one linear projection of flattened patches**. What was decided irreversibly at that step, and which earlier lecture does it echo?
@@ -611,7 +640,7 @@ The same formula over a strip of eleven images, **Step 0** (a car) through **Ste
 > **(b)** Because generation runs the chain **backwards from t = 1000**. The high-t steps are where the model commits to **global structure** — whether this is going to be a car at all — long before any detail exists. Get those wrong and nothing downstream recovers: **the model will denoise beautifully toward the wrong image.** *The steps where you can still see the car are the easy ones; they refine something already decided.*
 > **(c)** **Not trusting perception as a measurement.** *"It looks like noise" is a fact about human vision, not about information content* — and the course keeps making this move: **ROAR** says a saliency map that *looks* right is not thereby right; **Clever Hans** says a number that *looks* good need not mean what you think; and here, an image that *looks* empty is not. **Three different subjects, one habit: name the instrument before you trust the reading.**
 
-### QB-CV-0076 · 🔒 **RESERVED — hands over the answer to mock #3 item 5; do not serve before the mock is posted** · [OXFORD] · **picture question — where the choice actually gets made** — `study/figures/qb-cv-0076-flow.png` · `16_GenerativeModels` — "Flow between distributions", slide 25 (adapted from the CVPR 2022 diffusion tutorial) · **✅ VERIFIED 2026-12-03 (rendered and read)** · not yet asked · **deliberately does not re-ask QB-CV-0035 — see (c)**
+### QB-CV-0076 · 🔒 **RESERVED — hands over the answer to mock #3 item 5; do not serve before the mock is posted** · [OXFORD] · **picture question — where the choice actually gets made** — `study/figures/qb-cv-0076-flow.png` · `16_GenerativeModels` — "Flow between distributions", slide 25 (adapted from the CVPR 2022 diffusion tutorial) · **✅ VERIFIED 2026-12-03 (rendered and read)** · not yet asked · **deliberately does not re-ask QB-CV-0035 — see (c)** · **see Corrections at the top**
 A density heat-map with time running left to right, **x_T on the left and x_0 on the right**. On the left edge, a noise image feeds a **single broad Gaussian**. On the right edge, **three different cat photographs**, each with its own arrow into **one of three distinct peaks**. Across the middle run five or six wiggly stochastic trajectories: **bunched together on the left, fanned out into separate modes on the right.** A strip underneath shows one sample going `x_T → x_t → x_0`.
 **(a)** Name the two densities, and say why the whole scheme is built around the difference between them.
 **(b)** The trajectories begin bunched and end in three separate modes. **Where is it decided which mode a given sample ends up in?**
@@ -678,7 +707,7 @@ Calibrated: **𝒙′ᵀ𝑬𝒙 = 0**, where **𝒙norm = 𝑲⁻¹𝒙** and *
 > **(c)** **One to scale, one to rank.** `𝒙′ᵀ𝑭𝒙 = 0` is unchanged if you multiply **𝑭** by any non-zero constant, so **overall scale is meaningless** — that is one. And **𝑭 is singular**, det 𝑭 = 0 — that is the second. **9 − 1 − 1 = 7.**
 > ***And the rank-2 condition is not bookkeeping: it is why every epipolar line passes through the epipole.*** `𝑭𝒆 = 𝟎` says **𝒆** lies in F's null space, and *a full-rank 3×3 matrix has no null space to put it in.* **Singularity and the existence of epipoles are the same fact.**
 
-### QB-CV-0083 · [OXFORD] · **the aliasing chain's fifth appearance, and the lecturer flags it himself** · `12_Videos` — "Windowed Video Processing", slide 7 (with slides 3, 5) · **✅ VERIFIED 2026-12-09** · not yet asked · **first items from this deck**
+### QB-CV-0083 · [OXFORD] · **the aliasing chain's fifth appearance, and the lecturer flags it himself** · `12_Videos` — "Windowed Video Processing", slide 7 (with slides 3, 5) · **✅ VERIFIED 2026-12-09** · not yet asked · **first items from this deck** · **see Corrections at the top**
 Slide 3 sets it up: *"Sequence of frames: **T × 3 × H × W** · Frame rate: ~30 FPS"*; slide 5 gives the reason there is a problem at all — *"videos are big"*, HD running to gigabytes per minute. Then slide 7, in the deck's own words:
 > ***"Familiar ideas:*** *• **Subsampling** (now in time and space) · • **Sliding window** (now mostly in time) · • Share as much computation as possible to increase the efficiency."*
 
@@ -699,7 +728,7 @@ Slide 34 gives the trick: *"Attention: input/output **B × N × D** · **Samples
 > **(c)** **Direct interaction between arbitrary space–time pairs.** A spatial layer relates positions **within one frame**; a temporal layer relates **one position across frames**; neither relates *(t, h, w)* to *(t′, h′, w′)* in a single step. **Alternating them lets the information get there over depth instead of in one layer** — *you have not removed the interaction, you have made it take two hops and paid T-times less for it.*
 > *And note the implementation trick on slide 34, which is the kind of detail that shows you read the slide: **you factorise by reshaping.** Attention treats the batch dimension as independent, so you push whichever axis you are not attending over into the batch — the "factorisation" is a view of the tensor, not a new operator.*
 
-### QB-CV-0085 · [OXFORD] · **formula-reading — the aperture problem falls straight out of the equation, and the deck says so** · `13_Tracking` — "Optical Flow – The Beginnings", slides 18–19, 21 (Horn & Schunck, 1981) · **✅ VERIFIED 2026-12-09** · not yet asked · **first items from this deck**
+### QB-CV-0085 · [OXFORD] · **formula-reading — the aperture problem falls straight out of the equation, and the deck says so** · `13_Tracking` — "Optical Flow – The Beginnings", slides 18–19, 21 (Horn & Schunck, 1981) · **✅ VERIFIED 2026-12-09** · not yet asked · **first items from this deck** · **see Corrections at the top**
 Slide 18 derives it: assume **brightness constancy**, `I(x,y,t) = I(x+Δx, y+Δy, t+Δt)`, Taylor-expand for small motion, and you get the **motion constraint equation**
 > **∇Iᵀ 𝝁 = −∂I/∂t**, with **𝝁 = (Δx/Δt, Δy/Δt)ᵀ**.
 
