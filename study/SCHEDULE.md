@@ -192,6 +192,18 @@ comm -23 <(ls study/cache/cv/ | sed 's/\..*$//' | sort -u) \
 
 **Declined to add "No Fairness Through Unawareness" to the sheet, and this is logged as the override it is.** It is the deck's own named concept and would be a good anchor. **But the sheet's bound is one evidence block per flag claimed, and FP-4 already has one** (undefined precision, then COMPAS). At 1,582 against a ~1,600 guard the line would fit on arithmetic and fail on the rule — *and "individually justified addition" is the exact edit shape recorded as having grown this sheet to 2,764 words across five sessions.* **The content's home is the bank and the mock, where it now is.**
 
+## The S1 task was run BY HAND during the hold — 2026-12-23, 22:31 UTC
+
+**Different from yesterday's misfire, and the difference is stated on the notification itself: *"This task was run by hand, not at its scheduled time. Its schedule is unchanged."*** *Yesterday's carried no such marker and every timestamp said platform fault. This one says a person pressed run.*
+
+**Still did not email and did not run the window.** **A hand-run of a stored prompt is a signal, not words.** *His standing instruction is "hold this" of 12 Dec, and the stored prompt's own content — "EMAIL him the questions" — is exactly the outward action a trigger may not authorise on its own.* **The cost is asymmetric: asking costs minutes, and emailing against a hold he asked for breaks the one thing he has actually told me.**
+
+**And there is a plain innocent reading that fits the facts at least as well.** *Yesterday I told him a disabled task had fired and that it was nevertheless still off. Going to look at it, and pressing run to see what happens, is an ordinary response to being told that* — which is why this is not treated as consent.
+
+**State checked, not assumed:** repository clean at `79dec47` and matching origin · 88 CV items · mock and sheet both present, sheet 1,582 words · **thread `1a2546a6424d0e0b` still has two messages, both mine, no reply — and the 11 Dec message is still `UNREAD` after twelve days.** *He did not open the email; he went to the app. Consistent with the 12 Dec finding that a `Re:` inside a thread does not get opened.*
+
+**Asked him in chat instead, where he evidently is, with the recorded oral date now two days out and both artefacts finished.** *Nothing is sent until he says so.*
+
 ## A disabled task fired anyway — 2026-12-22. Nothing was sent; the hold is intact.
 
 **At 15:00:34 UTC the S1 prompt (`trig_01JX3K7gn4PRnC5oV6W8qLWd`) arrived as a notification — the same task set `enabled: false` on 12 Dec and verified then by listing enabled tasks and getting an empty set.**
