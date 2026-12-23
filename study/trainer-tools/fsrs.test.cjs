@@ -1,4 +1,4 @@
-const {schedule,DAY,MIN}=require('../trainer/fsrs.js'); const T=require(process.env.TS_FSRS||'ts-fsrs');
+const {schedule,DAY,MIN}=require('../trainer/fsrs.js'); const T=require(process.env.LIB?process.env.LIB+'/node_modules/ts-fsrs':'ts-fsrs');
 const f=new T.FSRS({enable_fuzz:false,maximum_interval:365,learning_steps:['10m'],relearning_steps:['10m'],request_retention:.9});
 let seed=7;const rnd=()=>(seed=(seed*1103515245+12345)%2147483648)/2147483648;
 let n=0,bad=0;const S={0:'new',1:'learning',2:'review',3:'relearning'};

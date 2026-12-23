@@ -230,10 +230,10 @@ ${j.said}
 """
 
 Choose the verdict.
-right: ${j.x?'it answers this question correctly, going by the reference answer. This question is narrower than the reference answer, so do not ask for points it does not ask about.':'every point the reference answer covers is there in substance, even in rough words.'}
+right: ${j.x?'it answers this question correctly, going by the reference answer. This question is narrower than the reference answer, so do not ask for points it does not ask about.':'every listed point that the question asks for is there in substance, even in rough words. Don’t mark them down for leaving out a point the question doesn’t ask for.'}
 partly: the main idea is right, but something needed is missing or vague.
 wrong: the main idea is missing, or a direction or cause is reversed, or it answers a different question.
-Mark only against the notes above. If they say something true that the notes don't mention, don't hold it against them. If they contradict the notes, say so.
+Mark only against the notes above. If they say something true that the notes don't mention, don't hold it against them. They never see these notes, so don’t mention notes, a list of points or a reference answer in your reply: say directly what is true.
 
 Reply with these lines and nothing else:
 VERDICT: right, partly or wrong
@@ -336,7 +336,7 @@ function grade(x){const [v,g]=x.split(',');settle(cur,v,{miss:cur.miss,keep:cur.
 let turns=[];
 function talk(){
   if($('#talk').innerHTML) return $('#askq').focus();
-  turns=[{role:'user',content:`You are helping someone who is preparing for a spoken exam understand one question. Stay with what the course notes say; if you go beyond them, say so in a few words. Answer in plain, short sentences, at most 120 words, with one concrete example when it helps. No calculations, no headings, no lists, no em dashes. Write maths in words or as simple TeX between single dollar signs.\n\n${about(cur)}\nTHEIR ANSWER\n${cur.said||'(they said they did not know)'}\n${cur.miss?`\nHOW IT WAS MARKED\n${WORD[cur.v]||''}. ${cur.miss}\n`:''}\nTheir follow-up question comes next.`}];
+  turns=[{role:'user',content:`You are helping someone who is preparing for a spoken exam understand one question. Stay with what the course notes below say. If you go beyond them, say in a few words that this isn’t in the course. Answer in plain, short sentences, at most 120 words, with one concrete example when it helps. No calculations, no headings, no lists, no em dashes. Write maths in words or as simple TeX between single dollar signs.\n\n${about(cur)}\nTHEIR ANSWER\n${cur.said||'(they said they did not know)'}\n${cur.miss?`\nHOW IT WAS MARKED\n${WORD[cur.v]||''}. ${cur.miss}\n`:''}\nTheir follow-up question comes next.`}];
   $('#talk').innerHTML=`<div id="thread"></div><div class="row" id="quick" style="margin-top:12px">${['Explain it more simply','Give me an example','What would an examiner ask next?'].map(q=>`<button class="link" type="button" data-do="say:${q}">${q}</button>`).join('')}</div>
     <form id="askform" class="row" style="flex-wrap:nowrap"><input type="text" id="askq" aria-label="Your question to Claude" placeholder="Your question" style="flex:1" maxlength="1000"><button class="btn">Ask</button></form>`;
   $('#askform').onsubmit=e=>{e.preventDefault();const q=$('#askq').value.trim();if(q)follow(q)};
