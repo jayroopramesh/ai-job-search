@@ -1,0 +1,1 @@
+const katex=require('katex');let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const bad=[];for(const [id,t,disp] of JSON.parse(s)){try{katex.renderToString(t,{displayMode:disp,throwOnError:true,strict:'ignore'})}catch(e){bad.push(`${id}: TeX "${t}": ${String(e.message).slice(0,120)}`)}}console.log(JSON.stringify(bad))});

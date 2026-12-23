@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study HQ</title>
+<meta name="claude:search" content="Practice page for spoken exams in computer vision, deep learning for healthcare and machine learning. It asks one question at a time. You tap, type or dictate an answer; Claude marks it and explains the mistake. Missed ideas come back as new questions, and every card is scheduled by spaced repetition, like Anki flashcards. A white index card on a blue desk, with a progress view and a searchable card list.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+<style>
+:root{color-scheme:light dark;
+--desk:light-dark(#2347c5,#0b1130);--under:light-dark(#b9c7f8,#2b3672);--under2:light-dark(#7f97ea,#1d2658);
+--card:light-dark(#fff,#19214a);--ink:light-dark(#111a3a,#eef1ff);--soft:light-dark(#535d87,#b0b9e0);--line:light-dark(#cdd7f7,#36417d);--tint:light-dark(#eef2ff,#232d5f);
+--rule:light-dark(#e0304c,#ff7288);--act:light-dark(#2347c5,#a5b6ff);--onact:light-dark(#fff,#0b1130);
+--right:light-dark(#08704a,#67dca9);--partly:light-dark(#874c00,#f6c06a);--wrong:light-dark(#b81a38,#ff97a7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+header,main{width:min(100% - 32px,760px);margin-inline:auto}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;padding-top:12px;color:#fff}
+h1{font-size:22px;line-height:1.2;margin:0}
+h2{font-size:clamp(21px,2.9vw,25px);line-height:1.32;margin:0 0 16px;text-wrap:pretty}
+h3{font-size:19px;line-height:1.35;margin:0 0 4px}
+h4{font-size:16px;margin:18px 0 2px}
+p{margin:0 0 12px}
+nav{display:flex;margin-right:-12px}
+nav a{color:#fff;text-decoration:none;padding:11px 12px;line-height:22px;border-radius:8px}
+nav a[aria-current]{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--act) 55%,transparent);outline-offset:2px}
+header :focus-visible,#today:focus-visible,#from :focus-visible{outline-color:#fff}
+h2:focus,h3:focus{outline:0}
+
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.btn{font-weight:700;min-height:46px;padding:10px 20px;border:1.5px solid var(--act);border-radius:8px;background:none;color:var(--act)}
+.btn.go{background:var(--act);color:var(--onact)}
+.btn:disabled{opacity:.55;cursor:default}
+.link{min-height:44px;padding:0 2px;border:0;background:none;color:var(--soft);font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.row.apart{justify-content:space-between}
+.soft{color:var(--soft);font-size:15px}
+input[type=text],input[type=search],input[type=date],select{min-height:46px;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);font-size:16px}
+input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--act);flex:none}
+
+#note{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:10px 0 0;padding:8px 14px;border-radius:8px;background:#fff;color:#111a3a;font-size:15px}
+#note button{border:0;background:none;color:#2347c5;font-weight:700;min-height:40px;padding:0;text-decoration:underline}
+#today{display:flex;align-items:center;gap:14px;width:100%;min-height:46px;padding:0;border:0;background:none;color:#fff;font-size:15px;text-align:left}
+#slots{flex:1;display:flex;gap:3px}
+#slots i{flex:1;height:9px;border-radius:3px;background:#ffffff3d}
+#slots .right{background:#86f0c2}#slots .partly{background:#ffd48a}#slots .wrong{background:#ffa3b3}#slots .wait{background:#fff}
+
+.sheet{background:var(--card);border-radius:10px;margin-bottom:34px}
+#card{box-shadow:0 8px 0 -3px var(--under),0 16px 0 -7px var(--under2)}
+.top{display:flex;justify-content:space-between;gap:14px;padding:13px 22px 9px;border-bottom:2px solid var(--rule);font-size:15px}
+.top span{color:var(--soft);text-align:right}
+.body{padding:20px 22px 20px}
+.f{overflow-x:auto;overflow-y:hidden;margin:0 0 16px;padding:14px 16px;border-radius:8px;background:var(--tint);text-align:center;font-size:18px}
+.tex:not([data-ok]){font-family:"STIX Two Math",Cambria,Georgia,serif;font-style:italic}
+.katex-display{margin:0}
+.fig{display:block;width:100%;margin:0 0 16px;padding:10px;border:1.5px solid var(--line);border-radius:8px;background:#fff;cursor:zoom-in}
+.fig img,.zoom img{display:block;margin:auto;max-width:100%;height:auto;max-height:380px;object-fit:contain}
+code{font-size:.92em;padding:1px 5px;border-radius:4px;background:var(--tint);overflow-wrap:anywhere}
+
+.opts{display:grid;gap:10px;margin-bottom:14px}
+.opts button{display:flex;gap:12px;align-items:baseline;min-height:50px;padding:11px 14px;border:1.5px solid var(--line);border-radius:8px;background:none;text-align:left}
+.opts button:not(:disabled):hover{border-color:var(--act);background:var(--tint)}
+.opts button:disabled{cursor:default;opacity:.62}
+.opts b{flex:none;width:1.2em;color:var(--act)}
+.opts .yes,.opts .no{opacity:1!important}
+.opts .yes{border-color:var(--right);background:color-mix(in srgb,var(--right) 12%,var(--card))}.opts .yes b{color:var(--right)}
+.opts .no{border-color:var(--wrong);background:color-mix(in srgb,var(--wrong) 10%,var(--card))}.opts .no b{color:var(--wrong)}
+#said{display:block;width:100%;min-height:123px;max-height:50vh;padding:0 13px;border:1.5px solid var(--line);border-radius:8px;line-height:30px;resize:vertical;field-sizing:content;background:repeating-linear-gradient(transparent 0 29px,var(--line) 29px 30px) local,var(--card)}
+#said::placeholder,input::placeholder{color:var(--soft);opacity:1}
+#mic[aria-pressed=true]{background:var(--rule);border-color:var(--rule);color:var(--onact)}
+
+.mark{margin:0 0 14px;scroll-margin:24px;padding:14px 16px;border-radius:8px;background:var(--tint)}
+.mark p:last-child{margin:0}
+.right>h3{color:var(--right)}.partly>h3{color:var(--partly)}.wrong>h3{color:var(--wrong)}
+.said{margin:0 0 14px;color:var(--soft);overflow-wrap:anywhere}
+.end{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+#thread p{margin:12px 0 0;overflow-wrap:anywhere}#thread .you{font-weight:700}
+#late{margin:-14px 0 14px;color:#fff;font-size:15px}#late button{color:#fff}
+#from{margin:0 0 40px;padding:0;border:0;color:#fff;font-size:15px}
+#from legend{padding:0;margin-bottom:8px}
+#from label{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:8px 14px;border:1.5px solid #ffffff66;border-radius:8px}
+#from label:has(:checked){background:#ffffff1f;border-color:#fff}
+#from input{accent-color:#fff}
+
+.prep{display:grid;gap:10px;margin:0 0 18px}
+.prep div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+.prep label{display:flex;align-items:center;gap:12px;min-height:46px}
+.sheet section{padding:20px 22px;border-top:1px solid var(--line)}.sheet section:first-child{border-top:0}
+.sheet h2{margin-bottom:12px;font-size:21px}
+.course{margin-bottom:18px}
+.bar{display:flex;height:14px;margin:6px 0;border-radius:4px;overflow:hidden;background:var(--tint)}
+.bar i{background:var(--act)}.bar i+i{background:color-mix(in srgb,var(--act) 38%,var(--tint))}
+.days{display:flex;gap:4px;align-items:flex-end;height:112px;margin-top:4px}
+.days div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px;color:var(--soft)}
+.days i{display:block}.days i:first-of-type{border-radius:3px 3px 0 0}
+i.right{background:var(--right)}i.partly{background:var(--partly)}i.wrong{background:var(--wrong)}
+.list{margin:0;padding:0;list-style:none}
+.list li,.list details{padding:12px 0;border-top:1px solid var(--line)}.list li:first-child,.list details:first-child{border-top:0}
+.list summary{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;min-height:28px;cursor:pointer;list-style:none}
+.list summary::-webkit-details-marker{display:none}
+.list summary b{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.list h4:first-of-type{margin-top:12px}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px}
+dialog{width:min(760px,calc(100% - 20px));max-height:88dvh;padding:18px 22px;border:0;border-radius:10px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#060a20b3}
+dialog.zoom{width:min(1240px,calc(100% - 16px));padding:12px;background:#fff;color:#111a3a}
+.zoom div{overflow:auto}.zoom img{max-width:none;max-height:none;width:max(100%,820px)}
+@media(max-width:600px){
+  body{font-size:16px}header,main{width:calc(100% - 24px)}h1{font-size:19px}nav{margin-right:-8px}nav a{padding:11px 8px;font-size:15px}
+  .top{padding:11px 16px 8px}.body,.sheet section{padding:16px}.tools{grid-template-columns:1fr 1fr}.tools input{grid-column:1/-1}.btn{padding:10px 16px}
+  .prep input[type=date]{width:150px}
+}
+@media(prefers-reduced-motion:no-preference){#card.in .body{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Study HQ</h1>
+  <nav aria-label="Views"><a href="#practice">Practice</a><a href="#progress">Progress</a><a href="#cards">Cards</a></nav>
+</header>
+<main>
+  <div id="note" role="status" hidden></div>
+  <section id="v-practice">
+    <button id="today" type="button" data-do="today"><span id="slots" aria-hidden="true"></span><span id="count">Today</span></button>
+    <article id="card" class="sheet"><div class="top"><b>Opening your cards</b></div><div class="body"><p id="wait">One moment.</p></div></article>
+    <div id="late" role="status" hidden></div>
+    <fieldset id="from" hidden><legend>Questions from</legend><div class="row" id="chips"></div></fieldset>
+  </section>
+  <section id="v-progress" hidden></section>
+  <section id="v-cards" hidden></section>
+</main>
+<dialog id="box" aria-label="Details"></dialog>
+<script src="fsrs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
